@@ -112,7 +112,7 @@ XRPL mainnet issued tokens live under `data/tokens/xrpl-0/<issuer>/<currency>/`.
 
 Every `info.json` includes `coingeckoId` (`string` or `null`). CoinGecko is used for id resolution and optional price hints. The catalog list, and on-chain name, symbol, and decimals, stay as curated.
 
-`coingeckoId` is the id that prices the token. A wrapped native coin uses the native coin's id, because it is redeemable 1:1: WFLR uses `flare-networks`, WETH uses `ethereum`, WBNB uses `binancecoin`, and WHYPE uses `hyperliquid`. USDT and USD₮0 use `tether`. These mappings are permanent and carry no flag.
+`coingeckoId` is the id that prices the token. A token with its own CoinGecko id uses it, as WETH uses `weth`. A wrapped native coin without one uses the native coin's id, because it is redeemable 1:1: WFLR uses `flare-networks` and WHYPE uses `hyperliquid`. USDT and USD₮0 use `tether`. These mappings carry no flag.
 
 `coingeckoOverride: true` marks a `coingeckoId` that is a stand-in until CoinGecko lists the token under its own id. FXRP outside Flare uses FXRP's own id `flare-bridged-xrp-flare` this way until a copy gets an id of its own, and Enosys's bridged ETH (eETH, exETH) uses `ethereum`. A weekly job looks for an own id for these tokens and for tokens whose `coingeckoId` is `null`. `coingeckoOverride` needs a string `coingeckoId`.
 
