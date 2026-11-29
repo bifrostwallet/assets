@@ -9,6 +9,7 @@ import {
   rpcUrlForChain,
   supportedTokenRpcChains,
 } from "../evmRpc.js";
+import { checkTransferFee, rpcTransferFeeChain, type TransferFeeChain } from "../feeOnTransfer.js";
 import { isMain } from "../isMain.js";
 import { fetchTokenLogo } from "../tokenLogo.js";
 import { assertCuratedName, assertCuratedSymbol, TokenMetadataError } from "../tokenSymbols.js";
@@ -20,16 +21,20 @@ import { isValidEvmAddress } from "../validate.js";
  *
  *   ./yarn add:token eip155-1 0x1f9840a85d5af5bf1d1762f925bdaddc4201f984
  *
- * Reads name, symbol, and decimals for that contract only. Logos come from
+ * Reads name, symbol, and decimals for that contract only, and simulates a
+ * transfer from a recent holder to mark fee-on-transfer tokens. Logos come from
  * CoinGecko, then Trust Wallet. Does not scan the rest of the catalog on-chain.
  */
 
-export const ADD_TOKEN_USAGE = `Usage: ./yarn add:token <chain> <address>
-Example: ./yarn add:token eip155-1 0x1f9840a85d5af5bf1d1762f925bdaddc4201f984`;
+export const ADD_TOKEN_USAGE = `Usage: ./yarn add:token <chain> <address> [holder]
+Example: ./yarn add:token eip155-1 0x1f9840a85d5af5bf1d1762f925bdaddc4201f984
+The optional holder is an address (a pool, for example) that holds the token,
+used to simulate a transfer when the token has no recent transfers.`;
 
 export type AddTokenInput = {
   chain: string;
   address: string;
+  holder?: string;
   root?: string;
   env?: NodeJS.ProcessEnv;
   fetchImpl?: typeof fetch;
@@ -39,6 +44,7 @@ export type AddTokenInput = {
     address: Hex;
   }) => Promise<Erc20Metadata>;
   convertLogo?: (bytes: Buffer) => Buffer;
+  transferFeeChain?: (args: { chainId: number; rpcUrl: string }) => TransferFeeChain;
 };
 
 type SymbolHit = { symbol: string; id: string };
@@ -128,6 +134,23 @@ export async function addToken(input: AddTokenInput): Promise<EvmToken> {
   console.info(`✅ Symbol: ${symbol}`);
   console.info(`✅ Decimals: ${metadata.decimals}`);
 
+  const feeChain = input.transferFeeChain
+    ? input.transferFeeChain({ chainId, rpcUrl })
+    : rpcTransferFeeChain(chainId, rpcUrl);
+  const holderInput = input.holder?.trim();
+  if (holderInput !== undefined && holderInput !== "" && !isValidEvmAddress(holderInput)) {
+    throw new Error(`Invalid holder address ${JSON.stringify(holderInput)}.`);
+  }
+  const knownHolders = holderInput ? [holderInput.toLowerCase() as Hex] : [];
+  const transferFee = await checkTransferFee(feeChain, address, knownHolders);
+  if (!transferFee.tested) {
+    console.warn(`⚠️ Transfer fee not checked: ${transferFee.reason}. Check it before listing.`);
+  } else if (transferFee.feeOnTransfer) {
+    console.info(`⚠️ Fee on transfer: ${transferFee.worstFeeBps / 100}% (marked feeOnTransfer)`);
+  } else {
+    console.info(`✅ No transfer fee (${transferFee.probes} simulated transfers)`);
+  }
+
   const logo = await fetchTokenLogo({
     chainId,
     address,
@@ -143,6 +166,7 @@ export async function addToken(input: AddTokenInput): Promise<EvmToken> {
     decimals: metadata.decimals,
     address,
     coingeckoId: logo.coingeckoId,
+    ...(transferFee.tested && transferFee.feeOnTransfer ? { feeOnTransfer: true as const } : {}),
     logoURL,
     logoHash,
   });
@@ -170,21 +194,22 @@ export async function addToken(input: AddTokenInput): Promise<EvmToken> {
 
 export async function runAddTokenCli(
   argv: string[],
-  overrides: Omit<AddTokenInput, "chain" | "address"> = {},
+  overrides: Omit<AddTokenInput, "chain" | "address" | "holder"> = {},
 ): Promise<void> {
   if (argv.length === 1 && (argv[0] === "--help" || argv[0] === "-h")) {
     console.info(ADD_TOKEN_USAGE);
     return;
   }
-  if (argv.length !== 2) {
+  if (argv.length !== 2 && argv.length !== 3) {
     console.error(ADD_TOKEN_USAGE);
     process.exitCode = 1;
     return;
   }
   const chain = argv[0] ?? "";
   const address = argv[1] ?? "";
+  const holder = argv[2];
   try {
-    await addToken({ chain, address, ...overrides });
+    await addToken({ chain, address, ...(holder ? { holder } : {}), ...overrides });
   } catch (error) {
     console.error(`❌ ${error instanceof Error ? error.message : String(error)}`);
     process.exitCode = 1;

@@ -35,6 +35,10 @@ export type EvmToken = {
   address: string | null;
   /** Required field — never omit. null = no CoinGecko mapping / no price feed */
   coingeckoId: string | null;
+  /** `coingeckoId` is a stand-in until CoinGecko lists this token under an id of its own */
+  coingeckoOverride?: true;
+  /** A transfer delivers less than the amount sent. Swap routing skips these tokens */
+  feeOnTransfer?: true;
   logoURL: string;
   logoHash: string;
 };
@@ -128,6 +132,16 @@ export function validateEvmToken(info: unknown): string[] {
   } else if (typeof record.coingeckoId === "string" && record.coingeckoId.trim() === "") {
     errors.push("coingeckoId string must be non-empty (or null)");
   }
+  if ("coingeckoOverride" in record) {
+    if (record.coingeckoOverride !== true) {
+      errors.push("coingeckoOverride must be true when present");
+    } else if (typeof record.coingeckoId !== "string") {
+      errors.push("coingeckoOverride needs a coingeckoId");
+    }
+  }
+  if ("feeOnTransfer" in record && record.feeOnTransfer !== true) {
+    errors.push("feeOnTransfer must be true when present");
+  }
   let folder = "";
   if (address === null) folder = "native";
   else if (typeof address === "string") folder = address;
@@ -151,6 +165,8 @@ export function sortEvmToken(token: EvmToken): EvmToken {
     decimals: token.decimals,
     address: token.address,
     coingeckoId: token.coingeckoId,
+    ...(token.coingeckoOverride === true ? { coingeckoOverride: true } : {}),
+    ...(token.feeOnTransfer === true ? { feeOnTransfer: true } : {}),
     logoURL: token.logoURL,
     logoHash: token.logoHash,
   };

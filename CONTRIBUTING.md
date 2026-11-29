@@ -112,13 +112,22 @@ XRPL mainnet issued tokens live under `data/tokens/xrpl-0/<issuer>/<currency>/`.
 
 Every `info.json` includes `coingeckoId` (`string` or `null`). CoinGecko is used for id resolution and optional price hints. The catalog list, and on-chain name, symbol, and decimals, stay as curated.
 
+`coingeckoId` is the id that prices the token. A token with its own CoinGecko id uses it, as WETH uses `weth`. A wrapped native coin without one uses the native coin's id, because it is redeemable 1:1: WFLR uses `flare-networks` and WHYPE uses `hyperliquid`. USDT and USD₮0 use `tether`. These mappings carry no flag.
+
+`coingeckoOverride: true` marks a `coingeckoId` that is a stand-in until CoinGecko lists the token under its own id. FXRP outside Flare uses FXRP's own id `flare-bridged-xrp-flare` this way until a copy gets an id of its own, and Enosys's bridged ETH (eETH, exETH) uses `ethereum`. A weekly job looks for an own id for these tokens and for tokens whose `coingeckoId` is `null`. `coingeckoOverride` needs a string `coingeckoId`.
+
+`feeOnTransfer: true` marks a token whose transfers deliver less than the amount sent. Swap routing in Bifrost Wallet skips these tokens. Leave the field out for a token without a transfer fee.
+
 Curators add one EVM token with the chain directory and the contract address:
 
 ```bash
 ./yarn add:token eip155-1 0x1f9840a85d5af5bf1d1762f925bdaddc4201f984
+./yarn add:token eip155-14 0x06fb7579e28e1ca55afa52272296a89a879d690a 0x<pool or holder>
 ```
 
 The command reads that token's name, symbol, and decimals from the chain's `*_NODE_URL`. It trims both strings, keeps internal spaces and `.`, and refuses an empty value, a bytes32 `name()` or `symbol()`, or a symbol already used on that chain. The logo comes from CoinGecko and is stored as 128×128 WebP at most 24 KB (`cwebp` from libwebp, same as dapp logos). It writes `info.json` and `logo.webp` for that address only, and leaves the rest of the catalog unread on-chain.
+
+It also simulates a transfer with `eth_call`, temporarily replacing the code of up to three recent holders (taken from `Transfer` logs) with a small probe that sends 1% of their balance and reads what the recipient receives. When the recipient gets less, it sets `feeOnTransfer: true`. A token without recent transfers cannot be checked that way. The command then warns, and you can pass a holder address, such as the token's main pool, as the third argument.
 
 ```bash
 ./yarn check:tokens -- --skip-onchain

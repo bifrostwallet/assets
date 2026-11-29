@@ -1274,6 +1274,10 @@ export interface EvmToken {
   address: string | null;
   /** Always present — string CoinGecko id, or null when unmapped / unpriced */
   coingeckoId: string | null;
+  /** \`coingeckoId\` is a stand-in until CoinGecko lists this token under an id of its own. */
+  coingeckoOverride?: true;
+  /** A transfer delivers less than the amount sent. Swap routing skips these tokens. */
+  feeOnTransfer?: true;
   /** Absolute logo URL for the baseURL passed to createAssets. */
   logoURL: string;
   logoHash: string;
