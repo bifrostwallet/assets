@@ -115,6 +115,7 @@ const CONFIRMED_CHAINS: Record<string, readonly string[]> = {
   "vaults-clearpool-finance": ["eip155:1", "eip155:14"],
   "xmagnetic-org": ["xrpl:0"],
   "xpmarket-com": ["xrpl:0"],
+  "xrptoolkit-com": ["xrpl:0"],
 };
 
 function getDappSlugs(): string[] {
@@ -219,6 +220,7 @@ describe("curated dapps", () => {
           "oracle-daemon-com",
           "au-cc",
           "bifrostwallet-com",
+          "xrptoolkit-com",
           "flare-network",
           "fsa-flare-network",
           "bithomp-com",

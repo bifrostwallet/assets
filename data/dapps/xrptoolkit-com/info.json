@@ -1,0 +1,8 @@
+{
+  "title": "XRP Toolkit",
+  "description": "Send, earn and manage assets on the XRP Ledger, including multi-signed accounts.",
+  "url": "https://www.xrptoolkit.com",
+  "logoURL": "dapps/xrptoolkit-com/logo.webp",
+  "logoHash": "eb6f31582dab87dbc42196bc0aa3ceef8313671d0bc6fab39cbcf41f8c730e4c",
+  "chains": ["xrpl:0"]
+}
