@@ -57,7 +57,7 @@ describe("contract catalog", { concurrency: false }, () => {
     assert.equal(count("bridge"), 10);
     assert.equal(count("lending"), 7);
     assert.equal(count("staking"), 1);
-    assert.equal(count("vault"), 2);
+    assert.equal(count("vault"), 5);
     assert.equal(count("yield-trading"), 3);
     assert.equal(count("perpetuals"), 3);
     assert.equal(count("predictions"), 0);
@@ -66,7 +66,7 @@ describe("contract catalog", { concurrency: false }, () => {
     assert.equal(count("fassets"), 24);
     assert.equal(count("rewards"), 7);
     assert.equal(count("other"), 2);
-    assert.equal(all.length, 76);
+    assert.equal(all.length, 79);
     const logoByProject = new Map<string, string>();
     for (const contract of all) {
       assert.equal(typeof contract.project, "string");
@@ -103,7 +103,7 @@ describe("contract catalog", { concurrency: false }, () => {
         else assert.equal(contract.logoHash, previous, contract.project);
       }
     }
-    assert.equal(logoByProject.size, 18);
+    assert.equal(logoByProject.size, 19);
     for (const category of CONTRACT_CATEGORIES) {
       assert.equal(CONTRACT_CATEGORY_LABELS[category].length > 0, true);
     }
@@ -136,10 +136,16 @@ describe("contract catalog", { concurrency: false }, () => {
     assert.equal(firelight?.project, "firelight-finance");
     assert.equal(firelight?.logoURL, "contracts/projects/firelight-finance/logo.webp");
 
+    const coreFxrp = getContract("eip155:14", "0x53184aDaBF312b490BF1EbcFdC896FEfF6019a14");
+    assert.equal(coreFxrp?.projectName, "Mystic");
+    assert.equal(coreFxrp?.contractName, "Core FXRP Vault");
+    assert.equal(coreFxrp?.category, "vault");
+    assert.equal(coreFxrp?.logoURL, "contracts/projects/app-mysticfinance-xyz/logo.webp");
+
     const upshift = getContract("eip155:14", "0x373D7d201C8134D4a2f7b5c63560da217e3dEA28");
     assert.equal(upshift?.contractName, "FXRP Vault");
     assert.equal(upshift?.category, "vault");
-    assert.equal(getContracts("eip155:14").length, 50);
+    assert.equal(getContracts("eip155:14").length, 53);
     assert.equal(getContracts("eip155:19").length, 19);
 
     assert.equal(getContract("eip155:14", "0x1D80c49BbBCd1C0911346656B529DF9E5c2F783d"), null);
