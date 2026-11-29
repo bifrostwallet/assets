@@ -662,6 +662,9 @@ describe("published package lookups", { concurrency: false }, () => {
     assert.equal(wflr?.feeOnTransfer, undefined);
     const poodle = assets.getToken("eip155:14", "0xC18f99CE6DD6278BE2D3f1e738Ed11623444aE33");
     assert.equal(poodle?.feeOnTransfer, true);
+    const declarations = fs.readFileSync(path.join(process.cwd(), "dist", "index.d.ts"), "utf8");
+    assert.match(declarations, /coingeckoOverride\?: true;/);
+    assert.match(declarations, /feeOnTransfer\?: true;/);
     const fxrpBase = assets.getToken("eip155:8453", "0xcE6170Ea245DC8d1f275A710a062b70F125F0110");
     assert.equal(fxrpBase?.coingeckoId, "flare-bridged-xrp-flare");
     assert.equal(fxrpBase?.coingeckoOverride, true);

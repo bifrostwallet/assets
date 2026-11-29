@@ -43,11 +43,14 @@ function balanceOfInto(offset: number): string[] {
   ];
 }
 
+const TRANSFER_RETURNED_NOTHING = 2;
+
 /**
  * Runtime code placed on a holder for one `eth_call`. Calldata is the token,
  * the recipient and the amount as three words. It returns four words: the
- * recipient balance before, the transfer return value, the recipient balance
- * after, and whether the transfer call succeeded.
+ * recipient balance before, the transfer return value (2 when the token
+ * returned no data), the recipient balance after, and whether the transfer
+ * call succeeded.
  */
 export const TRANSFER_PROBE_CODE: Hex = `0x${[
   ...balanceOfInto(0x80),
@@ -63,6 +66,9 @@ export const TRANSFER_PROBE_CODE: Hex = `0x${[
   push1(0x40),
   OP.CALLDATALOAD,
   push1(0x24),
+  OP.MSTORE,
+  push1(TRANSFER_RETURNED_NOTHING),
+  push1(0xa0),
   OP.MSTORE,
   push1(0x20),
   push1(0xa0),
@@ -98,8 +104,9 @@ export async function probeTransfer(
   const result = await call({ to: holder, data, code: TRANSFER_PROBE_CODE });
   if (!result || result.length !== 2 + 4 * 64) return null;
   const words = (result.slice(2).match(/.{64}/g) ?? []).map((word) => BigInt(`0x${word}`));
-  const [before, , after, success] = words;
+  const [before, returned, after, success] = words;
   if (before === undefined || after === undefined || success !== 1n) return null;
+  if (returned !== 1n && returned !== BigInt(TRANSFER_RETURNED_NOTHING)) return null;
   return { sent: amount, received: after - before };
 }
 
@@ -120,15 +127,19 @@ export async function checkTransferFee(
   token: Hex,
   knownHolders: readonly Hex[] = [],
 ): Promise<TransferFeeCheck> {
-  let candidates: Hex[];
+  let found: Hex[];
   try {
-    candidates = [...knownHolders, ...(await chain.recentRecipients(token))];
+    found = [...knownHolders, ...(await chain.recentRecipients(token))];
   } catch (error) {
-    return {
-      tested: false,
-      reason: `could not read recent transfers (${String(error).slice(0, 120)})`,
-    };
+    if (knownHolders.length === 0) {
+      return {
+        tested: false,
+        reason: `could not read recent transfers (${String(error).slice(0, 120)})`,
+      };
+    }
+    found = [...knownHolders];
   }
+  const candidates = [...new Set(found.map((address) => address.toLowerCase() as Hex))];
   const holders: { address: Hex; balance: bigint }[] = [];
   for (const address of candidates) {
     if (holders.length >= MAX_HOLDERS) break;
