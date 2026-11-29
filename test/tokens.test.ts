@@ -54,6 +54,25 @@ describe("EVM token validation", () => {
       ),
     );
     assert.deepEqual(validateEvmToken(evmToken({ extra: true })), []);
+    assert.deepEqual(
+      validateEvmToken(evmToken({ coingeckoOverride: true, feeOnTransfer: true })),
+      [],
+    );
+    assert.ok(
+      validateEvmToken(evmToken({ coingeckoOverride: false })).includes(
+        "coingeckoOverride must be true when present",
+      ),
+    );
+    assert.ok(
+      validateEvmToken(evmToken({ coingeckoId: null, coingeckoOverride: true })).includes(
+        "coingeckoOverride needs a coingeckoId",
+      ),
+    );
+    assert.ok(
+      validateEvmToken(evmToken({ feeOnTransfer: "yes" })).includes(
+        "feeOnTransfer must be true when present",
+      ),
+    );
     assert.ok(
       validateEvmToken(evmToken({ decimals: -1 })).some((error) => error === "invalid decimals"),
     );

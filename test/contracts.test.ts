@@ -658,6 +658,13 @@ describe("published package lookups", { concurrency: false }, () => {
     assert.equal(assets.getToken("xrpl:0", `${issuer}.${currency}`), null);
     const wflr = assets.getToken("eip155:14", "0x1D80c49BbBCd1C0911346656B529DF9E5c2F783d");
     assert.equal(wflr?.address, "0x1d80c49bbbcd1c0911346656b529df9e5c2f783d");
+    assert.equal(wflr?.coingeckoOverride, undefined);
+    assert.equal(wflr?.feeOnTransfer, undefined);
+    const poodle = assets.getToken("eip155:14", "0xC18f99CE6DD6278BE2D3f1e738Ed11623444aE33");
+    assert.equal(poodle?.feeOnTransfer, true);
+    const fxrpBase = assets.getToken("eip155:8453", "0xcE6170Ea245DC8d1f275A710a062b70F125F0110");
+    assert.equal(fxrpBase?.coingeckoId, "ripple");
+    assert.equal(fxrpBase?.coingeckoOverride, true);
     const xrpl = assets.getTokens("xrpl:0");
     assert.equal(xrpl.length, 18);
     assert.ok(
