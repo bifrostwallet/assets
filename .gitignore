@@ -79,4 +79,3 @@ cscope.out
 
 # Prefer .git-hooks/; common git-hook persistence drop.
 .husky/
-spectra-summary.md
