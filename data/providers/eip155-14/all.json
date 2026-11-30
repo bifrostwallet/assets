@@ -1493,7 +1493,7 @@
       "NodeID-3qpQ3cVcU8UxvmCtkwGV4ZB3RYcKoDBRn",
       "NodeID-7joNh7X4xsHBSXCpLQig22nSqU6xp41k8"
     ],
-    "listed": true,
+    "listed": false,
     "managementGroup": false,
     "domainLinked": false,
     "dualNetwork": true,
@@ -1639,7 +1639,7 @@
     "websiteURL": "https://luganodes.com",
     "links": {},
     "identityAddress": "0x3887d51081d03ee6b1ad8bd0dc4e2ec88683a109",
-    "delegationAddress": "0xb53f6cfab63cabfc255c702ebeb273510db541d7",
+    "delegationAddress": "0x993f570caaf74ba2ef2581bdb66ae2b77c90784c",
     "signingPolicyAddress": "0xd49fc3cdeeb888734734c485c4d1ca26372980e0",
     "submitAddress": "0x473620d640e7df8b36b6042b3ccb2891acf8bb0e",
     "submitSignaturesAddress": "0x8b821b7676f900f89fcc9fb1dd50696d0749c6af",
@@ -1997,7 +1997,7 @@
     ],
     "listed": true,
     "managementGroup": true,
-    "domainLinked": false,
+    "domainLinked": true,
     "dualNetwork": true,
     "firstTransaction": {
       "hash": "0x27d61c30c5a5c034a5756a624e4bfc1c38ec703f0461d35971f28a0bbda4a1fc",
