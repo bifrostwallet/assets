@@ -1982,7 +1982,10 @@
     "logoURL": "https://cdn.jsdelivr.net/gh/bifrostwallet/assets@main/data/providers/eip155-14/0x52d45fe5d1c5e4531b05aa224589c82f8a011fd9/logo.webp",
     "logoHash": "f90fc9c495b0fce4852f0bc065eaf574233e2f1e77ebb3f4225f46710bc6ef31",
     "websiteURL": "https://flarebus.com",
-    "links": {},
+    "links": {
+      "github": "https://github.com/Beltan",
+      "x": "https://x.com/flarebus"
+    },
     "identityAddress": "0x52d45fe5d1c5e4531b05aa224589c82f8a011fd9",
     "delegationAddress": "0x6c5c813dd19f071be0b6e83701955810f118e717",
     "signingPolicyAddress": "0xdce826ac4cad3e36df791163dac3b6d6707901c6",
@@ -1995,6 +1998,7 @@
       "NodeID-A3LxQME97LZCyiY6kAWnZ3SXkwJ82YDM9",
       "NodeID-PkR4UxQ6MVLQAZ7RmKd93eDmS8BtmYdLG"
     ],
+    "acknowledgedResponsibilities": true,
     "listed": true,
     "managementGroup": true,
     "domainLinked": true,
