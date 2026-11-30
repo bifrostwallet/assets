@@ -8,7 +8,7 @@ import {
   coingeckoIdSuggestions,
   reportCoingeckoIdSuggestions,
 } from "../src/coingeckoIds.js";
-import { removeToken } from "../src/script/tokenRemove.js";
+import { removeToken, runRemoveTokenCli } from "../src/script/tokenRemove.js";
 
 const CHAIN = "eip155-14";
 const MEME = "0x1111111111111111111111111111111111111111";
@@ -138,6 +138,19 @@ describe("remove:token", () => {
     fs.writeFileSync(path.join(other, "info.json"), JSON.stringify({ address: LISTED }));
     await removeToken({ chain: CHAIN, address: LISTED, root, fetchImpl: coinListFetch([]) });
     assert.equal(fs.existsSync(other), true);
+  });
+
+  test("skips the id check with --skip-id-check", async () => {
+    const root = fixture();
+    const fetchImpl = coinListFetch(COINS);
+    const info = mock.method(console, "info", () => {});
+    try {
+      await runRemoveTokenCli([CHAIN, LISTED, "--skip-id-check"], { root, fetchImpl });
+    } finally {
+      info.mock.restore();
+    }
+    assert.equal(fs.existsSync(path.join(root, "data", "tokens", CHAIN, LISTED)), false);
+    assert.equal((fetchImpl as unknown as { mock: { callCount(): number } }).mock.callCount(), 0);
   });
 
   test("refuses a token that is not in the catalog", async () => {

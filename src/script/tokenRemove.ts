@@ -3,6 +3,7 @@ import * as path from "node:path";
 import { reportCoingeckoIdSuggestions } from "../coingeckoIds.js";
 import { isMain } from "../isMain.js";
 import { isValidEvmAddress } from "../validate.js";
+import { SKIP_ID_CHECK_FLAG } from "./tokenAdd.js";
 
 /**
  * Remove one EVM token from the catalog, then list tokens on that chain whose
@@ -11,7 +12,7 @@ import { isValidEvmAddress } from "../validate.js";
  *   ./yarn remove:token eip155-14 0x06fb7579e28e1ca55afa52272296a89a879d690a
  */
 
-export const REMOVE_TOKEN_USAGE = `Usage: ./yarn remove:token <chain> <address>
+export const REMOVE_TOKEN_USAGE = `Usage: ./yarn remove:token <chain> <address> [--skip-id-check]
 Example: ./yarn remove:token eip155-14 0x06fb7579e28e1ca55afa52272296a89a879d690a`;
 
 function jsonFiles(dir: string): string[] {
@@ -38,6 +39,7 @@ export function filesReferencingToken(root: string, address: string): string[] {
 export async function removeToken(input: {
   chain: string;
   address: string;
+  skipIdCheck?: boolean;
   root?: string;
   fetchImpl?: typeof fetch;
 }): Promise<void> {
@@ -64,20 +66,24 @@ export async function removeToken(input: {
 
   fs.rmSync(tokenDir, { recursive: true, force: true });
   console.info(`🗑️ Removed ${path.relative(root, tokenDir)}`);
-  await reportCoingeckoIdSuggestions(chain, { root, fetchImpl: input.fetchImpl });
+  if (!input.skipIdCheck) {
+    await reportCoingeckoIdSuggestions(chain, { root, fetchImpl: input.fetchImpl });
+  }
 }
 
 export async function runRemoveTokenCli(
   argv: string[],
   overrides: { root?: string; fetchImpl?: typeof fetch } = {},
 ): Promise<void> {
-  if (argv.length !== 2) {
+  const skipIdCheck = argv.includes(SKIP_ID_CHECK_FLAG);
+  const args = argv.filter((arg) => arg !== SKIP_ID_CHECK_FLAG);
+  if (args.length !== 2 || args.some((arg) => arg.startsWith("--"))) {
     console.error(REMOVE_TOKEN_USAGE);
     process.exitCode = 1;
     return;
   }
   try {
-    await removeToken({ chain: argv[0] ?? "", address: argv[1] ?? "", ...overrides });
+    await removeToken({ chain: args[0] ?? "", address: args[1] ?? "", skipIdCheck, ...overrides });
   } catch (error) {
     console.error(`❌ ${error instanceof Error ? error.message : String(error)}`);
     process.exitCode = 1;
