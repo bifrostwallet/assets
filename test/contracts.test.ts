@@ -55,7 +55,7 @@ describe("contract catalog", { concurrency: false }, () => {
     assert.equal(count("dex"), 13);
     assert.equal(count("aggregator"), 4);
     assert.equal(count("bridge"), 10);
-    assert.equal(count("lending"), 7);
+    assert.equal(count("lending"), 20);
     assert.equal(count("staking"), 1);
     assert.equal(count("vault"), 5);
     assert.equal(count("yield-trading"), 3);
@@ -65,8 +65,8 @@ describe("contract catalog", { concurrency: false }, () => {
     assert.equal(count("governance"), 0);
     assert.equal(count("fassets"), 24);
     assert.equal(count("rewards"), 7);
-    assert.equal(count("other"), 2);
-    assert.equal(all.length, 79);
+    assert.equal(count("other"), 4);
+    assert.equal(all.length, 94);
     const logoByProject = new Map<string, string>();
     for (const contract of all) {
       assert.equal(typeof contract.project, "string");
@@ -103,7 +103,7 @@ describe("contract catalog", { concurrency: false }, () => {
         else assert.equal(contract.logoHash, previous, contract.project);
       }
     }
-    assert.equal(logoByProject.size, 19);
+    assert.equal(logoByProject.size, 20);
     for (const category of CONTRACT_CATEGORIES) {
       assert.equal(CONTRACT_CATEGORY_LABELS[category].length > 0, true);
     }
@@ -145,8 +145,8 @@ describe("contract catalog", { concurrency: false }, () => {
     const upshift = getContract("eip155:14", "0x373D7d201C8134D4a2f7b5c63560da217e3dEA28");
     assert.equal(upshift?.contractName, "FXRP Vault");
     assert.equal(upshift?.category, "vault");
-    assert.equal(getContracts("eip155:14").length, 53);
-    assert.equal(getContracts("eip155:19").length, 19);
+    assert.equal(getContracts("eip155:14").length, 67);
+    assert.equal(getContracts("eip155:19").length, 20);
 
     assert.equal(getContract("eip155:14", "0x1D80c49BbBCd1C0911346656B529DF9E5c2F783d"), null);
     assert.equal(getContract("eip155:19", "0x02f0826ef6aD107Cfc861152B32B52fD11BaB9ED"), null);
