@@ -15,6 +15,7 @@ Hand-edited catalog pull requests are closed. Providers and validators are submi
 
 - `./yarn add:token <chain> <address>` reads that token's name, symbol, and decimals from the chain RPC
 - `./yarn add:provider` and `./yarn add:dapp`
+- `./yarn sync:spectra` adds Spectra principal tokens on Flare that have not matured (also run nightly by the `Sync Spectra PTs` workflow)
 - `./yarn remove:provider` and `./yarn remove:dapp`
 - `./yarn check:tokens`, `check:providers`, `check:dapps`, and `check:contracts`
 - `./yarn verify:providers` and `./yarn verify:provider-domains`

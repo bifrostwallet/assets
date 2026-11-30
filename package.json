@@ -25,6 +25,7 @@
     "check:tokens": "tsc && ./yarn node build/src/script/checkTokens.js",
     "check:contracts": "tsc && ./yarn node build/src/script/checkContracts.js",
     "check:dapps": "tsc && ./yarn node build/src/script/checkDapps.js",
+    "sync:spectra": "tsc && ./yarn node build/src/script/syncSpectra.js",
     "refresh:providers": "tsc && ./yarn node build/src/script/refreshProviders.js",
     "pull:submissions": "tsc && ./yarn node build/src/script/pullSubmissions.js",
     "verify:no-contact-pii": "./scripts/security/verify-no-contact-pii.sh",
