@@ -24,6 +24,7 @@ import { TokenMetadataError } from "../src/tokenSymbols.js";
 import { readWebpDimensions } from "../src/webp.js";
 
 const CHAIN = "eip155-1";
+const COIN_LIST = "https://api.coingecko.com/api/v3/coins/list?include_platform=true";
 const USDC = "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
 const ADDED = "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
 const ONE_PIXEL_PNG = Buffer.from(
@@ -279,6 +280,7 @@ describe("add:token", () => {
         return jsonResponse({ id: "wrapped-example", image: { large: imageUrl } });
       }
       if (url === imageUrl) return new Response(ONE_PIXEL_PNG);
+      if (url === COIN_LIST) return jsonResponse([]);
       throw new Error(`unexpected fetch ${url}`);
     }) as typeof fetch;
     let reads = 0;
@@ -301,7 +303,7 @@ describe("add:token", () => {
     });
 
     assert.equal(reads, 1);
-    assert.deepEqual(calls, [coinGeckoContractUrl(1, ADDED), imageUrl]);
+    assert.deepEqual(calls, [coinGeckoContractUrl(1, ADDED), imageUrl, COIN_LIST]);
     assert.equal(token.symbol, "US D");
     assert.equal(token.name, "Wrapped Example");
     assert.equal(token.coingeckoId, "wrapped-example");

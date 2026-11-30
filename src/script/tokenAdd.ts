@@ -1,6 +1,7 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
 import type { Hex } from "viem";
+import { reportCoingeckoIdSuggestions } from "../coingeckoIds.js";
 import { sha256Hex, writeFormattedJson } from "../convert.js";
 import { type Erc20Metadata, readErc20MetadataFromRpc } from "../erc20Metadata.js";
 import {
@@ -24,6 +25,8 @@ import { isValidEvmAddress } from "../validate.js";
  * Reads name, symbol, and decimals for that contract only, and simulates a
  * transfer from a recent holder to mark fee-on-transfer tokens. Logos come from
  * CoinGecko, then Trust Wallet. Does not scan the rest of the catalog on-chain.
+ * Afterwards it lists tokens on that chain whose missing or stand-in CoinGecko
+ * id CoinGecko could now replace, without changing them.
  */
 
 export const ADD_TOKEN_USAGE = `Usage: ./yarn add:token <chain> <address> [holder]
@@ -189,6 +192,7 @@ export async function addToken(input: AddTokenInput): Promise<EvmToken> {
   console.info(`\n📁 Token information saved to: ${path.relative(root, infoPath)}`);
   console.info(`📁 Token logo saved to: ${path.relative(root, logoPath)}`);
   console.info("\n✅ Token added successfully!");
+  await reportCoingeckoIdSuggestions(chain, { root, fetchImpl: input.fetchImpl });
   return token;
 }
 

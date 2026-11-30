@@ -1,0 +1,92 @@
+import * as fs from "node:fs";
+import * as path from "node:path";
+import { reportCoingeckoIdSuggestions } from "../coingeckoIds.js";
+import { isMain } from "../isMain.js";
+import { isValidEvmAddress } from "../validate.js";
+
+/**
+ * Remove one EVM token from the catalog, then list tokens on that chain whose
+ * missing or stand-in CoinGecko id CoinGecko could now replace.
+ *
+ *   ./yarn remove:token eip155-14 0x06fb7579e28e1ca55afa52272296a89a879d690a
+ */
+
+export const REMOVE_TOKEN_USAGE = `Usage: ./yarn remove:token <chain> <address>
+Example: ./yarn remove:token eip155-14 0x06fb7579e28e1ca55afa52272296a89a879d690a`;
+
+function jsonFiles(dir: string): string[] {
+  const out: string[] = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...jsonFiles(full));
+    else if (entry.name.endsWith(".json")) out.push(full);
+  }
+  return out;
+}
+
+export function filesReferencingToken(root: string, address: string): string[] {
+  const dataDir = path.join(root, "data");
+  const needle = address.toLowerCase();
+  const sameAddress = `${path.sep}${needle}${path.sep}`;
+  return jsonFiles(dataDir)
+    .filter((file) => !file.toLowerCase().includes(sameAddress))
+    .filter((file) => fs.readFileSync(file, "utf8").toLowerCase().includes(needle))
+    .map((file) => path.relative(root, file))
+    .sort();
+}
+
+export async function removeToken(input: {
+  chain: string;
+  address: string;
+  root?: string;
+  fetchImpl?: typeof fetch;
+}): Promise<void> {
+  const root = input.root ?? process.cwd();
+  const chain = input.chain.trim();
+  const address = input.address.trim().toLowerCase();
+
+  if (!/^eip155-\d+$/.test(chain)) {
+    throw new Error(
+      `Unsupported chain ${JSON.stringify(chain)}. Use a catalog chain id such as eip155-1.`,
+    );
+  }
+  if (!isValidEvmAddress(address)) {
+    throw new Error(`Invalid contract address ${JSON.stringify(input.address)}.`);
+  }
+  const tokenDir = path.join(root, "data", "tokens", chain, address);
+  if (!fs.existsSync(path.join(tokenDir, "info.json"))) {
+    throw new Error(`No token ${address} on ${chain}.`);
+  }
+  const references = filesReferencingToken(root, address);
+  if (references.length > 0) {
+    throw new Error(`Other catalog files still use ${address}: ${references.join(", ")}`);
+  }
+
+  fs.rmSync(tokenDir, { recursive: true, force: true });
+  console.info(`🗑️ Removed ${path.relative(root, tokenDir)}`);
+  await reportCoingeckoIdSuggestions(chain, { root, fetchImpl: input.fetchImpl });
+}
+
+export async function runRemoveTokenCli(
+  argv: string[],
+  overrides: { root?: string; fetchImpl?: typeof fetch } = {},
+): Promise<void> {
+  if (argv.length !== 2) {
+    console.error(REMOVE_TOKEN_USAGE);
+    process.exitCode = 1;
+    return;
+  }
+  try {
+    await removeToken({ chain: argv[0] ?? "", address: argv[1] ?? "", ...overrides });
+  } catch (error) {
+    console.error(`❌ ${error instanceof Error ? error.message : String(error)}`);
+    process.exitCode = 1;
+  }
+}
+
+if (isMain(import.meta.url)) {
+  runRemoveTokenCli(process.argv.slice(2)).catch((error) => {
+    console.error(`❌ ${error instanceof Error ? error.message : String(error)}`);
+    process.exitCode = 1;
+  });
+}
