@@ -2,6 +2,7 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import { reportCoingeckoIdSuggestions } from "../coingeckoIds.js";
 import { isMain } from "../isMain.js";
+import { GRANDFATHERED_DUPLICATE_SYMBOLS } from "../tokenSymbols.js";
 import { isValidEvmAddress } from "../validate.js";
 import { SKIP_ID_CHECK_FLAG } from "./tokenAdd.js";
 
@@ -42,6 +43,18 @@ export function filesReferencingToken(root: string, chain: string, address: stri
     .sort();
 }
 
+export function grandfatheredSymbolFor(
+  chain: string,
+  address: string,
+  allowed: typeof GRANDFATHERED_DUPLICATE_SYMBOLS = GRANDFATHERED_DUPLICATE_SYMBOLS,
+): string | null {
+  const needle = address.toLowerCase();
+  for (const [symbol, ids] of Object.entries(allowed[chain] ?? {})) {
+    if (ids.some((id) => id.toLowerCase() === needle)) return symbol;
+  }
+  return null;
+}
+
 export async function removeToken(input: {
   chain: string;
   address: string;
@@ -60,6 +73,12 @@ export async function removeToken(input: {
   }
   if (!isValidEvmAddress(address)) {
     throw new Error(`Invalid contract address ${JSON.stringify(input.address)}.`);
+  }
+  const grandfathered = grandfatheredSymbolFor(chain, address);
+  if (grandfathered) {
+    throw new Error(
+      `${address} is in GRANDFATHERED_DUPLICATE_SYMBOLS for ${grandfathered} on ${chain} (src/tokenSymbols.ts). Remove it from that list in the same change.`,
+    );
   }
   const tokenDir = path.join(root, "data", "tokens", chain, address);
   if (!fs.existsSync(path.join(tokenDir, "info.json"))) {

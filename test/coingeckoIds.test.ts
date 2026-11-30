@@ -8,7 +8,12 @@ import {
   coingeckoIdSuggestions,
   reportCoingeckoIdSuggestions,
 } from "../src/coingeckoIds.js";
-import { removeToken, runRemoveTokenCli } from "../src/script/tokenRemove.js";
+import {
+  grandfatheredSymbolFor,
+  removeToken,
+  runRemoveTokenCli,
+} from "../src/script/tokenRemove.js";
+import { GRANDFATHERED_DUPLICATE_SYMBOLS } from "../src/tokenSymbols.js";
 
 const CHAIN = "eip155-14";
 const MEME = "0x1111111111111111111111111111111111111111";
@@ -160,6 +165,18 @@ describe("remove:token", () => {
     fs.writeFileSync(path.join(contracts, `${LISTED}.json`), JSON.stringify({ address: LISTED }));
     await removeToken({ chain: CHAIN, address: LISTED, root, fetchImpl: coinListFetch([]) });
     assert.equal(fs.existsSync(path.join(root, "data", "tokens", CHAIN, LISTED)), false);
+  });
+
+  test("refuses a token listed as an allowed duplicate symbol", async () => {
+    const [chain, symbols] = Object.entries(GRANDFATHERED_DUPLICATE_SYMBOLS)[0] ?? [];
+    const [symbol, ids] = Object.entries(symbols ?? {})[0] ?? [];
+    const address = ids?.[0];
+    assert.ok(chain && symbol && address);
+    assert.equal(grandfatheredSymbolFor(chain, address.toUpperCase().replace("0X", "0x")), symbol);
+    await assert.rejects(
+      removeToken({ chain, address, root: fixture(), fetchImpl: coinListFetch([]) }),
+      /GRANDFATHERED_DUPLICATE_SYMBOLS/,
+    );
   });
 
   test("refuses a token that is not in the catalog", async () => {
