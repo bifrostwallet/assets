@@ -153,6 +153,15 @@ describe("remove:token", () => {
     assert.equal((fetchImpl as unknown as { mock: { callCount(): number } }).mock.callCount(), 0);
   });
 
+  test("ignores a contract with the same address on another chain", async () => {
+    const root = fixture();
+    const contracts = path.join(root, "data", "contracts", "eip155-999");
+    fs.mkdirSync(contracts, { recursive: true });
+    fs.writeFileSync(path.join(contracts, `${LISTED}.json`), JSON.stringify({ address: LISTED }));
+    await removeToken({ chain: CHAIN, address: LISTED, root, fetchImpl: coinListFetch([]) });
+    assert.equal(fs.existsSync(path.join(root, "data", "tokens", CHAIN, LISTED)), false);
+  });
+
   test("refuses a token that is not in the catalog", async () => {
     await assert.rejects(
       removeToken({

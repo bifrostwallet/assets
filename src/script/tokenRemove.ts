@@ -25,12 +25,18 @@ function jsonFiles(dir: string): string[] {
   return out;
 }
 
-export function filesReferencingToken(root: string, address: string): string[] {
+export function filesReferencingToken(root: string, chain: string, address: string): string[] {
   const dataDir = path.join(root, "data");
   const needle = address.toLowerCase();
   const sameAddress = `${path.sep}${needle}${path.sep}`;
+  const otherChain = (file: string) =>
+    path
+      .relative(dataDir, file)
+      .split(path.sep)
+      .some((segment) => /^eip155-\d+$/.test(segment) && segment !== chain);
   return jsonFiles(dataDir)
     .filter((file) => !file.toLowerCase().includes(sameAddress))
+    .filter((file) => !otherChain(file))
     .filter((file) => fs.readFileSync(file, "utf8").toLowerCase().includes(needle))
     .map((file) => path.relative(root, file))
     .sort();
@@ -59,7 +65,7 @@ export async function removeToken(input: {
   if (!fs.existsSync(path.join(tokenDir, "info.json"))) {
     throw new Error(`No token ${address} on ${chain}.`);
   }
-  const references = filesReferencingToken(root, address);
+  const references = filesReferencingToken(root, chain, address);
   if (references.length > 0) {
     throw new Error(`Other catalog files still use ${address}: ${references.join(", ")}`);
   }
