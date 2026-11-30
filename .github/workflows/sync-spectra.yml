@@ -1,0 +1,79 @@
+name: Sync Spectra PTs
+
+# Nightly: adds every Spectra principal token on Flare that has not matured
+# and is missing from the catalog, on one pull request
+# (nightly/spectra-pts). Nothing in this job pushes to main. Curators review
+# before merge.
+
+on:
+  schedule:
+    - cron: "17 5 * * *" # daily 05:17 UTC
+  workflow_dispatch:
+
+permissions: {}
+
+env:
+  COREPACK_ENABLE: "0"
+
+jobs:
+  sync:
+    # workflow-lint: allow-persist-credentials: pushes the Spectra update branch and opens its pull request
+    name: Add new Spectra PTs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          token: ${{ github.token }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+
+      - name: Install dependencies
+        run: ./yarn install --immutable
+
+      - name: Add live Spectra PTs
+        run: ./yarn sync:spectra
+
+      - name: Publish summary
+        if: always()
+        run: |
+          if [ -f spectra-summary.md ]; then
+            cat spectra-summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Open or update pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add data/tokens/eip155-14/
+          if git diff --staged --quiet; then
+            echo "No new Spectra PTs; skipping pull request"
+            exit 0
+          fi
+
+          BRANCH=nightly/spectra-pts
+          git checkout -B "$BRANCH"
+          git commit -m "Add new Spectra principal tokens on Flare"
+          git fetch origin "$BRANCH" || true
+          git push -u origin "HEAD:refs/heads/$BRANCH" --force-with-lease
+
+          if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')" ]; then
+            gh pr create \
+              --base "$DEFAULT_BRANCH" \
+              --head "$BRANCH" \
+              --title "Add new Spectra principal tokens" \
+              --body-file spectra-summary.md
+          else
+            gh pr edit "$BRANCH" --body-file spectra-summary.md
+            echo "Updated existing pull request for $BRANCH"
+          fi

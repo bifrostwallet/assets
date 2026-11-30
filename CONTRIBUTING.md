@@ -133,6 +133,8 @@ To remove a token, run `./yarn remove:token <chain> <address>`. It refuses when 
 
 `add:token` also simulates a transfer with `eth_call`, temporarily replacing the code of up to three recent holders (taken from `Transfer` logs) with a small probe that sends 1% of their balance and reads what the recipient receives. When the recipient gets less, it sets `feeOnTransfer: true`. A token without recent transfers cannot be checked that way. The command then warns, and you can pass a holder address, such as the token's main pool, as the third argument.
 
+Spectra principal tokens (PTs) on Flare are added by `./yarn sync:spectra`, not `add:token`. It reads the Spectra registry on Flare and adds every PT that has not matured and is not in the catalog yet. Each one gets its on-chain name, symbol and decimals, no CoinGecko id, and the logo of the token it is a principal of (stXRP, or sFLR for the `sw-sFLR` wrapper). Matured PTs stay in the catalog until a curator removes them. The `Sync Spectra PTs` workflow runs it every night and opens or updates one pull request on `nightly/spectra-pts` when a new maturity appears.
+
 ```bash
 ./yarn check:tokens -- --skip-onchain
 ```

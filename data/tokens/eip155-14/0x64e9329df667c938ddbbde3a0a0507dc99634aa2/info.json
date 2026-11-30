@@ -1,0 +1,9 @@
+{
+  "name": "Principal Token: stXRP(FXRP) 2027/12/31",
+  "symbol": "PT-stXRP(FXRP)-2027/12/31",
+  "decimals": 6,
+  "address": "0x64e9329df667c938ddbbde3a0a0507dc99634aa2",
+  "coingeckoId": null,
+  "logoURL": "tokens/eip155-14/0x64e9329df667c938ddbbde3a0a0507dc99634aa2/logo.webp",
+  "logoHash": "695495e30d5496d7392797cfac44ce50aa9596ef3d40509a33bf6e4476008b65"
+}
