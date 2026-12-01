@@ -89,6 +89,19 @@ const NO_TRANSFERS: TransferFeeChain = {
   recentRecipients: async () => [],
 };
 
+const HOLDER = "0x2222222222222222222222222222222222222222";
+
+function probeResult(received: bigint): `0x${string}` {
+  const word = (value: bigint) => value.toString(16).padStart(64, "0");
+  return `0x${word(0n)}${word(1n)}${word(received)}${word(1n)}`;
+}
+
+const NO_FEE: TransferFeeChain = {
+  call: async () => probeResult(100n),
+  balanceOf: async () => 10_000n,
+  recentRecipients: async () => [HOLDER],
+};
+
 describe("ERC-20 metadata decoding", () => {
   test("uses the string selectors and keeps internal spaces", async () => {
     assert.equal(erc20CallData("name"), "0x06fdde03");
@@ -286,7 +299,7 @@ describe("add:token", () => {
     let reads = 0;
 
     const token = await addToken({
-      transferFeeChain: () => NO_TRANSFERS,
+      transferFeeChain: () => NO_FEE,
       chain: `  ${CHAIN}  `,
       address: `0x${ADDED.slice(2).toUpperCase()}`,
       root,
@@ -334,15 +347,8 @@ describe("add:token", () => {
       if (url === imageUrl) return new Response(ONE_PIXEL_PNG);
       throw new Error(`unexpected fetch ${url}`);
     }) as typeof fetch;
-    const holder = "0x2222222222222222222222222222222222222222";
-    const word = (value: bigint) => value.toString(16).padStart(64, "0");
-
     const token = await addToken({
-      transferFeeChain: () => ({
-        recentRecipients: async () => [holder],
-        balanceOf: async () => 10_000n,
-        call: async () => `0x${word(0n)}${word(1n)}${word(97n)}${word(1n)}`,
-      }),
+      transferFeeChain: () => ({ ...NO_FEE, call: async () => probeResult(97n) }),
       chain: CHAIN,
       address: ADDED,
       root,
@@ -360,6 +366,62 @@ describe("add:token", () => {
     fs.rmSync(root, { recursive: true, force: true });
   });
 
+  test("refuses a token whose transfer fee could not be checked, and checks it with a holder", async () => {
+    const root = catalogFixture();
+    const imageUrl = "https://images.example/quiet.png";
+    const logoFetches: string[] = [];
+    const fetchImpl = (async (input: Parameters<typeof fetch>[0]) => {
+      const url = requestUrl(input);
+      logoFetches.push(url);
+      if (url === coinGeckoContractUrl(1, ADDED)) {
+        return jsonResponse({ id: "quiet-token", image: { large: imageUrl } });
+      }
+      if (url === imageUrl) return new Response(ONE_PIXEL_PNG);
+      throw new Error(`unexpected fetch ${url}`);
+    }) as typeof fetch;
+    const quiet = (holderBalance: bigint): TransferFeeChain => ({
+      recentRecipients: async () => [],
+      balanceOf: async () => holderBalance,
+      call: async () => probeResult(97n),
+    });
+    const input = {
+      chain: CHAIN,
+      address: ADDED,
+      root,
+      env: { ETHEREUM_NODE_URL: "http://rpc.test/quiet" },
+      fetchImpl,
+      readMetadata: async () => ({ name: "Quiet Token", symbol: "QUIET", decimals: 18 }),
+      convertLogo: (bytes: Buffer) => Buffer.from(`logo:${bytes.length}`),
+    };
+
+    await assert.rejects(
+      () => addToken({ ...input, transferFeeChain: () => NO_TRANSFERS }),
+      /^Error: Transfer fee not checked: no holder with a balance\. Pass an address that holds the token, such as its DEX pool: \.\/yarn add:token eip155-1 0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb <holder>$/,
+    );
+    await assert.rejects(
+      () => addToken({ ...input, holder: HOLDER, transferFeeChain: () => quiet(0n) }),
+      /Transfer fee not checked: no holder with a balance\. Pass another address that holds the token/,
+    );
+    await assert.rejects(
+      () =>
+        addToken({
+          ...input,
+          transferFeeChain: () => ({ ...NO_FEE, call: async () => undefined }),
+        }),
+      /Transfer fee not checked: every simulated transfer reverted/,
+    );
+    assert.deepEqual(logoFetches, []);
+    assert.equal(fs.existsSync(path.join(root, "data", "tokens", CHAIN, ADDED)), false);
+
+    const token = await addToken({
+      ...input,
+      holder: HOLDER,
+      transferFeeChain: () => quiet(10_000n),
+    });
+    assert.equal(token.feeOnTransfer, true);
+    fs.rmSync(root, { recursive: true, force: true });
+  });
+
   test("refuses an existing directory, a duplicate symbol, and a missing logo before writing", async () => {
     const root = catalogFixture();
     const target = path.join(root, "data", "tokens", CHAIN, ADDED);
@@ -368,7 +430,7 @@ describe("add:token", () => {
     await assert.rejects(
       () =>
         addToken({
-          transferFeeChain: () => NO_TRANSFERS,
+          transferFeeChain: () => NO_FEE,
           chain: CHAIN,
           address: ADDED,
           root,
@@ -389,7 +451,7 @@ describe("add:token", () => {
     await assert.rejects(
       () =>
         addToken({
-          transferFeeChain: () => NO_TRANSFERS,
+          transferFeeChain: () => NO_FEE,
           chain: CHAIN,
           address: ADDED,
           root,
@@ -402,7 +464,7 @@ describe("add:token", () => {
     await assert.rejects(
       () =>
         addToken({
-          transferFeeChain: () => NO_TRANSFERS,
+          transferFeeChain: () => NO_FEE,
           chain: CHAIN,
           address: ADDED,
           root,
@@ -415,7 +477,7 @@ describe("add:token", () => {
     await assert.rejects(
       () =>
         addToken({
-          transferFeeChain: () => NO_TRANSFERS,
+          transferFeeChain: () => NO_FEE,
           chain: CHAIN,
           address: ADDED,
           root,
@@ -435,7 +497,7 @@ describe("add:token", () => {
     await assert.rejects(
       () =>
         addToken({
-          transferFeeChain: () => NO_TRANSFERS,
+          transferFeeChain: () => NO_FEE,
           chain: CHAIN,
           address: ADDED,
           root,
@@ -451,7 +513,7 @@ describe("add:token", () => {
     await assert.rejects(
       () =>
         addToken({
-          transferFeeChain: () => NO_TRANSFERS,
+          transferFeeChain: () => NO_FEE,
           chain: CHAIN,
           address: ADDED,
           root,
@@ -471,7 +533,7 @@ describe("add:token", () => {
     await assert.rejects(
       () =>
         addToken({
-          transferFeeChain: () => NO_TRANSFERS,
+          transferFeeChain: () => NO_FEE,
           chain: CHAIN,
           address: "0x123",
           root,
@@ -482,7 +544,7 @@ describe("add:token", () => {
     await assert.rejects(
       () =>
         addToken({
-          transferFeeChain: () => NO_TRANSFERS,
+          transferFeeChain: () => NO_FEE,
           chain: CHAIN,
           address: ADDED,
           root,
@@ -514,7 +576,7 @@ describe("add:token", () => {
     const previous = process.exitCode;
     try {
       await runAddTokenCli([CHAIN, "--skip-id-check", ADDED], {
-        transferFeeChain: () => NO_TRANSFERS,
+        transferFeeChain: () => NO_FEE,
         root,
         env: { ETHEREUM_NODE_URL: "http://rpc.test" },
         fetchImpl,
