@@ -1,0 +1,9 @@
+{
+  "name": "Australian Digital Dollar",
+  "symbol": "AUDD",
+  "issuer": "rUN5Zxt3K1AnMRJgEWywDJT8QDMMeLH5ok",
+  "currency": "4155444400000000000000000000000000000000",
+  "coingeckoId": "novatti-australian-digital-dollar",
+  "logoURL": "tokens/xrpl-0/rUN5Zxt3K1AnMRJgEWywDJT8QDMMeLH5ok/4155444400000000000000000000000000000000/logo.webp",
+  "logoHash": "71e547a417d4d999b2bacf47f851f11e5404025d14d32324761cdca88ac0a35c"
+}

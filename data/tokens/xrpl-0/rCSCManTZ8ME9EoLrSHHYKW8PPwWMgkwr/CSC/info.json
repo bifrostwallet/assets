@@ -1,0 +1,9 @@
+{
+  "name": "CasinoCoin",
+  "symbol": "CSC",
+  "issuer": "rCSCManTZ8ME9EoLrSHHYKW8PPwWMgkwr",
+  "currency": "CSC",
+  "coingeckoId": "casinocoin",
+  "logoURL": "tokens/xrpl-0/rCSCManTZ8ME9EoLrSHHYKW8PPwWMgkwr/CSC/logo.webp",
+  "logoHash": "8977f705699d952bd7d493a08baac45b9b53f0b943a9c09d625d6b4338855308"
+}
