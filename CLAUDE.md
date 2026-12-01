@@ -15,7 +15,7 @@ Hand-edited catalog pull requests are closed. Providers and validators are submi
 
 - `./yarn add:token <chain> <address>` reads that token's name, symbol, and decimals from the chain RPC
 - `./yarn add:provider` and `./yarn add:dapp`
-- `./yarn remove:provider` and `./yarn remove:dapp`
+- `./yarn remove:token <chain> <address>`, `./yarn remove:provider` and `./yarn remove:dapp`
 - `./yarn check:tokens`, `check:providers`, `check:dapps`, and `check:contracts`
 - `./yarn verify:providers` and `./yarn verify:provider-domains`
 
@@ -25,7 +25,7 @@ For a code change beyond a small fix, open an issue first. Maintainers apply too
 
 Never edit a signed provider `logo.webp`. `logoHash` is the SHA-256 of those bytes and is part of the EIP-712 `ProviderListing` signature. Changing a signed field, including the logo, needs a new signature from the identity address. Logos are 128×128 WebP, at most 24 KB. Curator fields such as `listed` sit outside the signature. CI does not change `listed`.
 
-CoinGecko ids are added here. Every token `info.json` includes `coingeckoId` (`string` or `null`). `./yarn add:token` records the id. On-chain name, symbol, and decimals stay as curated. Do not point logo URLs at raw GitHub file hosts. The package uses jsDelivr for a release tag, or a caller-supplied `baseURL`.
+CoinGecko ids are added here. Every token `info.json` includes `coingeckoId` (`string` or `null`). `./yarn add:token` records the id. `add:token` and `remove:token` then print tokens on that chain whose `null` or stand-in id CoinGecko could replace; they never change an id. On-chain name, symbol, and decimals stay as curated. Do not point logo URLs at raw GitHub file hosts. The package uses jsDelivr for a release tag, or a caller-supplied `baseURL`.
 
 ## Approval
 
