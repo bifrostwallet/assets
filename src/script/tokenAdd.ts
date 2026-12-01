@@ -34,7 +34,8 @@ export const SKIP_ID_CHECK_FLAG = "--skip-id-check";
 export const ADD_TOKEN_USAGE = `Usage: ./yarn add:token <chain> <address> [holder] [--skip-id-check]
 Example: ./yarn add:token eip155-1 0x1f9840a85d5af5bf1d1762f925bdaddc4201f984
 The optional holder is an address (a pool, for example) that holds the token,
-used to simulate a transfer when the token has no recent transfers.
+used to simulate a transfer. A token without recent transfers is not added
+until a holder is given.
 --skip-id-check skips the CoinGecko id suggestions for the chain, for example
 on every token but the last when adding several at once.`;
 
@@ -152,8 +153,14 @@ export async function addToken(input: AddTokenInput): Promise<EvmToken> {
   const knownHolders = holderInput ? [holderInput.toLowerCase() as Hex] : [];
   const transferFee = await checkTransferFee(feeChain, address, knownHolders);
   if (!transferFee.tested) {
-    console.warn(`⚠️ Transfer fee not checked: ${transferFee.reason}. Check it before listing.`);
-  } else if (transferFee.feeOnTransfer) {
+    const advice = holderInput
+      ? "Pass another address that holds the token, such as its DEX pool"
+      : "Pass an address that holds the token, such as its DEX pool";
+    throw new Error(
+      `Transfer fee not checked: ${transferFee.reason}. ${advice}: ./yarn add:token ${chain} ${address} <holder>`,
+    );
+  }
+  if (transferFee.feeOnTransfer) {
     console.info(`⚠️ Fee on transfer: ${transferFee.worstFeeBps / 100}% (marked feeOnTransfer)`);
   } else {
     console.info(`✅ No transfer fee (${transferFee.probes} simulated transfers)`);
@@ -174,7 +181,7 @@ export async function addToken(input: AddTokenInput): Promise<EvmToken> {
     decimals: metadata.decimals,
     address,
     coingeckoId: logo.coingeckoId,
-    ...(transferFee.tested && transferFee.feeOnTransfer ? { feeOnTransfer: true as const } : {}),
+    ...(transferFee.feeOnTransfer ? { feeOnTransfer: true as const } : {}),
     logoURL,
     logoHash,
   });

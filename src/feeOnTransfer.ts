@@ -147,7 +147,7 @@ export async function checkTransferFee(
     if (balance >= 100n) holders.push({ address, balance });
   }
   if (holders.length === 0) {
-    return { tested: false, reason: "no recent holder with a balance (pass a holder address)" };
+    return { tested: false, reason: "no holder with a balance" };
   }
 
   let worstFeeBps = 0;
