@@ -55,7 +55,7 @@ describe("contract catalog", { concurrency: false }, () => {
     assert.equal(count("dex"), 13);
     assert.equal(count("aggregator"), 11);
     assert.equal(count("bridge"), 11);
-    assert.equal(count("lending"), 33);
+    assert.equal(count("lending"), 51);
     assert.equal(count("staking"), 1);
     assert.equal(count("vault"), 5);
     assert.equal(count("yield-trading"), 3);
@@ -66,7 +66,7 @@ describe("contract catalog", { concurrency: false }, () => {
     assert.equal(count("fassets"), 24);
     assert.equal(count("rewards"), 7);
     assert.equal(count("other"), 11);
-    assert.equal(all.length, 122);
+    assert.equal(all.length, 140);
     const logoByProject = new Map<string, string>();
     for (const contract of all) {
       assert.equal(typeof contract.project, "string");
@@ -181,7 +181,7 @@ describe("contract catalog", { concurrency: false }, () => {
     assert.equal(xautAdapter?.contractName, "XAUT0 OFT Adapter");
     assert.equal(xautAdapter?.project, "layerzero-network");
     assert.equal(xautAdapter?.category, "bridge");
-    assert.equal(getContracts("eip155:1").length, 4);
+    assert.equal(getContracts("eip155:1").length, 7);
     for (const chain of [
       "eip155:1",
       "eip155:10",
@@ -199,6 +199,10 @@ describe("contract catalog", { concurrency: false }, () => {
     const generalAdapter = getContract("eip155:999", "0xD7F48aDE56613E8605863832B7B8A1985B934aE4");
     assert.equal(generalAdapter?.projectName, "Morpho");
     assert.equal(generalAdapter?.contractName, "General Adapter 1");
+    assert.equal(
+      getContract("eip155:8453", "0x2B08A911f48dE25A7e305D910Afb5597aBE8ea7B")?.contractName,
+      "Vault Bundles V1",
+    );
     assert.throws(() => getContracts("eip155-14"), /CAIP-2/);
   });
 
