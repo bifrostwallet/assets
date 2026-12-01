@@ -24,6 +24,7 @@ import { TokenMetadataError } from "../src/tokenSymbols.js";
 import { readWebpDimensions } from "../src/webp.js";
 
 const CHAIN = "eip155-1";
+const COIN_LIST = "https://api.coingecko.com/api/v3/coins/list?include_platform=true";
 const USDC = "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
 const ADDED = "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
 const ONE_PIXEL_PNG = Buffer.from(
@@ -279,6 +280,7 @@ describe("add:token", () => {
         return jsonResponse({ id: "wrapped-example", image: { large: imageUrl } });
       }
       if (url === imageUrl) return new Response(ONE_PIXEL_PNG);
+      if (url === COIN_LIST) return jsonResponse([]);
       throw new Error(`unexpected fetch ${url}`);
     }) as typeof fetch;
     let reads = 0;
@@ -301,7 +303,7 @@ describe("add:token", () => {
     });
 
     assert.equal(reads, 1);
-    assert.deepEqual(calls, [coinGeckoContractUrl(1, ADDED), imageUrl]);
+    assert.deepEqual(calls, [coinGeckoContractUrl(1, ADDED), imageUrl, COIN_LIST]);
     assert.equal(token.symbol, "US D");
     assert.equal(token.name, "Wrapped Example");
     assert.equal(token.coingeckoId, "wrapped-example");
@@ -494,6 +496,41 @@ describe("add:token", () => {
     fs.rmSync(root, { recursive: true, force: true });
   });
 
+  test("skips the CoinGecko id check when the CLI gets --skip-id-check", async () => {
+    const root = catalogFixture();
+    const calls: string[] = [];
+    const imageUrl = "https://images.example/skip.png";
+    const fetchImpl = (async (input: Parameters<typeof fetch>[0]) => {
+      const url = requestUrl(input);
+      calls.push(url);
+      if (url === coinGeckoContractUrl(1, ADDED)) {
+        return jsonResponse({ id: "wrapped-example", image: { large: imageUrl } });
+      }
+      if (url === imageUrl) return new Response(ONE_PIXEL_PNG);
+      if (url === COIN_LIST) return jsonResponse([]);
+      throw new Error(`unexpected fetch ${url}`);
+    }) as typeof fetch;
+    const info = mock.method(console, "info", () => {});
+    const previous = process.exitCode;
+    try {
+      await runAddTokenCli([CHAIN, "--skip-id-check", ADDED], {
+        transferFeeChain: () => NO_TRANSFERS,
+        root,
+        env: { ETHEREUM_NODE_URL: "http://rpc.test" },
+        fetchImpl,
+        readMetadata: async () => ({ name: "Skip Example", symbol: "SKIP", decimals: 18 }),
+        convertLogo: (bytes) => Buffer.from(`logo:${bytes.length}`),
+      });
+      assert.equal(process.exitCode ?? 0, 0);
+      assert.ok(fs.existsSync(path.join(root, "data", "tokens", CHAIN, ADDED, "info.json")));
+      assert.equal(calls.includes(COIN_LIST), false);
+    } finally {
+      info.mock.restore();
+      process.exitCode = previous;
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   test("prints usage and a clear failure from the CLI", async () => {
     const previous = process.exitCode;
     const error = mock.method(console, "error", () => {});
@@ -509,6 +546,10 @@ describe("add:token", () => {
       assert.equal(info.mock.calls.at(-1)?.arguments[0], ADD_TOKEN_USAGE);
 
       await runAddTokenCli(["eip155-1"]);
+      assert.equal(process.exitCode, 1);
+
+      process.exitCode = 0;
+      await runAddTokenCli(["eip155-1", ADDED, "--skip-id-checks"]);
       assert.equal(process.exitCode, 1);
     } finally {
       error.mock.restore();

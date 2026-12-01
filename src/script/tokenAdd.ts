@@ -1,6 +1,7 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
 import type { Hex } from "viem";
+import { reportCoingeckoIdSuggestions } from "../coingeckoIds.js";
 import { sha256Hex, writeFormattedJson } from "../convert.js";
 import { type Erc20Metadata, readErc20MetadataFromRpc } from "../erc20Metadata.js";
 import {
@@ -24,17 +25,24 @@ import { isValidEvmAddress } from "../validate.js";
  * Reads name, symbol, and decimals for that contract only, and simulates a
  * transfer from a recent holder to mark fee-on-transfer tokens. Logos come from
  * CoinGecko, then Trust Wallet. Does not scan the rest of the catalog on-chain.
+ * Afterwards it lists tokens on that chain whose missing or stand-in CoinGecko
+ * id CoinGecko could now replace, without changing them.
  */
 
-export const ADD_TOKEN_USAGE = `Usage: ./yarn add:token <chain> <address> [holder]
+export const SKIP_ID_CHECK_FLAG = "--skip-id-check";
+
+export const ADD_TOKEN_USAGE = `Usage: ./yarn add:token <chain> <address> [holder] [--skip-id-check]
 Example: ./yarn add:token eip155-1 0x1f9840a85d5af5bf1d1762f925bdaddc4201f984
 The optional holder is an address (a pool, for example) that holds the token,
-used to simulate a transfer when the token has no recent transfers.`;
+used to simulate a transfer when the token has no recent transfers.
+--skip-id-check skips the CoinGecko id suggestions for the chain, for example
+on every token but the last when adding several at once.`;
 
 export type AddTokenInput = {
   chain: string;
   address: string;
   holder?: string;
+  skipIdCheck?: boolean;
   root?: string;
   env?: NodeJS.ProcessEnv;
   fetchImpl?: typeof fetch;
@@ -189,27 +197,32 @@ export async function addToken(input: AddTokenInput): Promise<EvmToken> {
   console.info(`\n📁 Token information saved to: ${path.relative(root, infoPath)}`);
   console.info(`📁 Token logo saved to: ${path.relative(root, logoPath)}`);
   console.info("\n✅ Token added successfully!");
+  if (!input.skipIdCheck) {
+    await reportCoingeckoIdSuggestions(chain, { root, fetchImpl: input.fetchImpl });
+  }
   return token;
 }
 
 export async function runAddTokenCli(
   argv: string[],
-  overrides: Omit<AddTokenInput, "chain" | "address" | "holder"> = {},
+  overrides: Omit<AddTokenInput, "chain" | "address" | "holder" | "skipIdCheck"> = {},
 ): Promise<void> {
   if (argv.length === 1 && (argv[0] === "--help" || argv[0] === "-h")) {
     console.info(ADD_TOKEN_USAGE);
     return;
   }
-  if (argv.length !== 2 && argv.length !== 3) {
+  const skipIdCheck = argv.includes(SKIP_ID_CHECK_FLAG);
+  const args = argv.filter((arg) => arg !== SKIP_ID_CHECK_FLAG);
+  if ((args.length !== 2 && args.length !== 3) || args.some((arg) => arg.startsWith("--"))) {
     console.error(ADD_TOKEN_USAGE);
     process.exitCode = 1;
     return;
   }
-  const chain = argv[0] ?? "";
-  const address = argv[1] ?? "";
-  const holder = argv[2];
+  const chain = args[0] ?? "";
+  const address = args[1] ?? "";
+  const holder = args[2];
   try {
-    await addToken({ chain, address, ...(holder ? { holder } : {}), ...overrides });
+    await addToken({ chain, address, ...(holder ? { holder } : {}), skipIdCheck, ...overrides });
   } catch (error) {
     console.error(`❌ ${error instanceof Error ? error.message : String(error)}`);
     process.exitCode = 1;

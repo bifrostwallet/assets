@@ -114,7 +114,7 @@ Every `info.json` includes `coingeckoId` (`string` or `null`). CoinGecko is used
 
 `coingeckoId` is the id that prices the token. A token with its own CoinGecko id uses it, as WETH uses `weth`. A wrapped native coin without one uses the native coin's id, because it is redeemable 1:1: WFLR uses `flare-networks` and WHYPE uses `hyperliquid`. USDT and USD₮0 use `tether`. These mappings carry no flag.
 
-`coingeckoOverride: true` marks a `coingeckoId` that is a stand-in until CoinGecko lists the token under its own id. FXRP outside Flare uses FXRP's own id `flare-bridged-xrp-flare` this way until a copy gets an id of its own, and Enosys's bridged ETH (eETH, exETH) uses `ethereum`. A weekly job looks for an own id for these tokens and for tokens whose `coingeckoId` is `null`. `coingeckoOverride` needs a string `coingeckoId`.
+`coingeckoOverride: true` marks a `coingeckoId` that is a stand-in until CoinGecko lists the token under its own id. FXRP outside Flare uses FXRP's own id `flare-bridged-xrp-flare` this way until a copy gets an id of its own, and Enosys's bridged ETH (eETH, exETH) uses `ethereum`. `coingeckoOverride` needs a string `coingeckoId`.
 
 `feeOnTransfer: true` marks a token whose transfers deliver less than the amount sent. Swap routing in Bifrost Wallet skips these tokens. Leave the field out for a token without a transfer fee.
 
@@ -127,7 +127,11 @@ Curators add one EVM token with the chain directory and the contract address:
 
 The command reads that token's name, symbol, and decimals from the chain's `*_NODE_URL`. It trims both strings, keeps internal spaces and `.`, and refuses an empty value, a bytes32 `name()` or `symbol()`, or a symbol already used on that chain. The logo comes from CoinGecko and is stored as 128×128 WebP at most 24 KB (`cwebp` from libwebp, same as dapp logos). It writes `info.json` and `logo.webp` for that address only, and leaves the rest of the catalog unread on-chain.
 
-It also simulates a transfer with `eth_call`, temporarily replacing the code of up to three recent holders (taken from `Transfer` logs) with a small probe that sends 1% of their balance and reads what the recipient receives. When the recipient gets less, it sets `feeOnTransfer: true`. A token without recent transfers cannot be checked that way. The command then warns, and you can pass a holder address, such as the token's main pool, as the third argument.
+After writing the token, `add:token` downloads CoinGecko's coin list once and prints every token on that chain whose `coingeckoId` is `null` or marked `coingeckoOverride`, where CoinGecko now lists that contract under an id the catalog does not use. It changes nothing: edit `coingeckoId` by hand when a suggestion is right, and drop `coingeckoOverride` when the token gets its own id. If CoinGecko cannot be reached, it warns and the token is still added. Pass `--skip-id-check` to skip this step, for example on every token but the last when adding several at once.
+
+To remove a token, run `./yarn remove:token <chain> <address>`. It refuses when another catalog file, such as a contract entry, still uses that address. After removing the token it prints the same CoinGecko id suggestions for that chain, unless you pass `--skip-id-check`.
+
+`add:token` also simulates a transfer with `eth_call`, temporarily replacing the code of up to three recent holders (taken from `Transfer` logs) with a small probe that sends 1% of their balance and reads what the recipient receives. When the recipient gets less, it sets `feeOnTransfer: true`. A token without recent transfers cannot be checked that way. The command then warns, and you can pass a holder address, such as the token's main pool, as the third argument.
 
 ```bash
 ./yarn check:tokens -- --skip-onchain
