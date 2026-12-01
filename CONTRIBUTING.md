@@ -195,7 +195,7 @@ A contract may keep its own `logo.webp` in `data/contracts/eip155-<id>/<address>
 - `governance`: voting, DAO and governance contracts
 - `fassets`: FAssets system contracts (asset managers, agent vaults, collateral pools) and the XRPL Core Vaults
 - `rewards`: protocol-level reward, airdrop and claim managers
-- `exchange`: deposit and other known accounts of centralized exchanges and custodial services
+- `exchange`: deposit and other known accounts of centralized exchanges and custodial services. An exchange account has no `project`. Its `contractName` is the name of the exchange alone, and it carries its own `logo.webp`. Every account of one exchange uses the same logo
 - `burn`: burn and black-hole addresses. Nobody holds the key, so anything sent there is gone
 - `other`: deliberate rare fallback
 
