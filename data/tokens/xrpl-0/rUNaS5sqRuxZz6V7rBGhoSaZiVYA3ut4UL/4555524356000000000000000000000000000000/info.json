@@ -1,0 +1,9 @@
+{
+  "name": "EUR CoinVertible",
+  "symbol": "EURCV",
+  "issuer": "rUNaS5sqRuxZz6V7rBGhoSaZiVYA3ut4UL",
+  "currency": "4555524356000000000000000000000000000000",
+  "coingeckoId": "societe-generale-forge-eurcv",
+  "logoURL": "tokens/xrpl-0/rUNaS5sqRuxZz6V7rBGhoSaZiVYA3ut4UL/4555524356000000000000000000000000000000/logo.webp",
+  "logoHash": "a7994b4823378e34d18a68501b2fb8a377e1997fb91241bc5930213750acf939"
+}

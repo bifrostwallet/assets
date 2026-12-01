@@ -1,0 +1,6 @@
+{
+  "address": "rCoinaUERUrXb1aA7dJu8qRcmvPNiKS3d",
+  "contractName": "CoinPayments",
+  "category": "exchange",
+  "requiresDestinationTag": true
+}
