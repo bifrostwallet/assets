@@ -1,9 +1,0 @@
-{
-  "name": "Braza USD",
-  "symbol": "USDB",
-  "issuer": "rB3y9EPnq1ZrZP3aXgfyfdXQThzdXMrLMc",
-  "currency": "5553444200000000000000000000000000000000",
-  "coingeckoId": null,
-  "logoURL": "tokens/xrpl-0/rB3y9EPnq1ZrZP3aXgfyfdXQThzdXMrLMc/5553444200000000000000000000000000000000/logo.webp",
-  "logoHash": "a4a682d5686c75b8a1c3d84dc576b221b0c8b70eabfe60ea2cbddde991fc20dd"
-}
