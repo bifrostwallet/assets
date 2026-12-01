@@ -131,7 +131,7 @@ After writing the token, `add:token` downloads CoinGecko's coin list once and pr
 
 To remove a token, run `./yarn remove:token <chain> <address>`. It refuses when another catalog file, such as a contract entry, still uses that address. After removing the token it prints the same CoinGecko id suggestions for that chain, unless you pass `--skip-id-check`.
 
-`add:token` also simulates a transfer with `eth_call`, temporarily replacing the code of up to three recent holders (taken from `Transfer` logs) with a small probe that sends 1% of their balance and reads what the recipient receives. When the recipient gets less, it sets `feeOnTransfer: true`. A token without recent transfers cannot be checked that way. The command then warns, and you can pass a holder address, such as the token's main pool, as the third argument.
+`add:token` also simulates a transfer with `eth_call`, temporarily replacing the code of up to three recent holders (taken from `Transfer` logs) with a small probe that sends 1% of their balance and reads what the recipient receives. When the recipient gets less, it sets `feeOnTransfer: true`. A token without recent transfers cannot be checked that way, and the command stops without writing it. Pass a holder address, such as the token's main pool, as the third argument.
 
 ```bash
 ./yarn check:tokens -- --skip-onchain
