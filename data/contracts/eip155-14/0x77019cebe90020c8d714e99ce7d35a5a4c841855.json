@@ -1,6 +1,6 @@
 {
   "address": "0x77019cebe90020c8d714e99ce7d35a5a4c841855",
   "project": "amagiswap",
-  "contractName": "LegacyRouterV2",
+  "contractName": "Legacy Router V2",
   "category": "aggregator"
 }
