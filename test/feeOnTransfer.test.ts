@@ -123,7 +123,7 @@ describe("fee-on-transfer check", () => {
   test("reports an untested token when no holder has a balance or the RPC fails", async () => {
     assert.deepEqual(await checkTransferFee(chainWithFee(0n, { [POOL]: 0n }), TOKEN), {
       tested: false,
-      reason: "no recent holder with a balance (pass a holder address)",
+      reason: "no holder with a balance",
     });
     const failing: TransferFeeChain = {
       ...chainWithFee(0n, {}),

@@ -396,7 +396,11 @@ describe("add:token", () => {
 
     await assert.rejects(
       () => addToken({ ...input, transferFeeChain: () => NO_TRANSFERS }),
-      /Transfer fee not checked: no recent holder with a balance[\s\S]*\.\/yarn add:token eip155-1 0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb <holder>/,
+      /^Error: Transfer fee not checked: no holder with a balance\. Pass an address that holds the token, such as its DEX pool: \.\/yarn add:token eip155-1 0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb <holder>$/,
+    );
+    await assert.rejects(
+      () => addToken({ ...input, holder: HOLDER, transferFeeChain: () => quiet(0n) }),
+      /Transfer fee not checked: no holder with a balance\. Pass another address that holds the token/,
     );
     await assert.rejects(
       () =>

@@ -153,8 +153,11 @@ export async function addToken(input: AddTokenInput): Promise<EvmToken> {
   const knownHolders = holderInput ? [holderInput.toLowerCase() as Hex] : [];
   const transferFee = await checkTransferFee(feeChain, address, knownHolders);
   if (!transferFee.tested) {
+    const advice = holderInput
+      ? "Pass another address that holds the token, such as its DEX pool"
+      : "Pass an address that holds the token, such as its DEX pool";
     throw new Error(
-      `Transfer fee not checked: ${transferFee.reason}. Pass an address that holds the token, such as its DEX pool: ./yarn add:token ${chain} ${address} <holder>`,
+      `Transfer fee not checked: ${transferFee.reason}. ${advice}: ./yarn add:token ${chain} ${address} <holder>`,
     );
   }
   if (transferFee.feeOnTransfer) {
