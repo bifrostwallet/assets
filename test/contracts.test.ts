@@ -119,7 +119,7 @@ describe("contract catalog", { concurrency: false }, () => {
       }
     }
     assert.equal(logoByProject.size, 39);
-    assert.equal(withoutProject, 165);
+    assert.equal(withoutProject, 175);
     for (const category of CONTRACT_CATEGORIES) {
       assert.equal(CONTRACT_CATEGORY_LABELS[category].length > 0, true);
     }
@@ -355,9 +355,15 @@ describe("contract catalog", { concurrency: false }, () => {
       .filter((chain, index, all) => chain.startsWith("eip155:") && all.indexOf(chain) === index);
     assert.equal(evmChains.length, 10);
     for (const chain of evmChains) {
-      assert.equal(getContract(chain, zero)?.category, "burn", chain);
-      assert.equal(getContract(chain, dead)?.category, "burn", chain);
-      assert.equal(getContract(chain, dead)?.projectName, "Burn Address", chain);
+      const zeroAddress = getContract(chain, zero);
+      assert.equal(zeroAddress?.category, "burn", chain);
+      assert.equal(zeroAddress?.projectName, "Burn Address", chain);
+      assert.equal(zeroAddress?.contractName, "Zero Address", chain);
+      const burnAddress = getContract(chain, dead);
+      assert.equal(burnAddress?.category, "burn", chain);
+      assert.equal(burnAddress?.project, undefined, chain);
+      assert.equal(burnAddress?.contractName, "Burn Address", chain);
+      assert.equal(burnAddress?.logoHash, zeroAddress?.logoHash, chain);
     }
     for (const account of [
       "rrrrrrrrrrrrrrrrrrrrrhoLvTp",

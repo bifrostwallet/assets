@@ -1,6 +1,5 @@
 {
   "address": "0x000000000000000000000000000000000000dead",
-  "project": "burn-address",
-  "contractName": "Dead Address",
+  "contractName": "Burn Address",
   "category": "burn"
 }
