@@ -53,9 +53,9 @@ describe("contract catalog", { concurrency: false }, () => {
       "other",
     ]);
     assert.equal(count("dex"), 13);
-    assert.equal(count("aggregator"), 4);
+    assert.equal(count("aggregator"), 11);
     assert.equal(count("bridge"), 10);
-    assert.equal(count("lending"), 20);
+    assert.equal(count("lending"), 21);
     assert.equal(count("staking"), 1);
     assert.equal(count("vault"), 5);
     assert.equal(count("yield-trading"), 3);
@@ -66,7 +66,7 @@ describe("contract catalog", { concurrency: false }, () => {
     assert.equal(count("fassets"), 24);
     assert.equal(count("rewards"), 7);
     assert.equal(count("other"), 4);
-    assert.equal(all.length, 94);
+    assert.equal(all.length, 102);
     const logoByProject = new Map<string, string>();
     for (const contract of all) {
       assert.equal(typeof contract.project, "string");
@@ -121,7 +121,7 @@ describe("contract catalog", { concurrency: false }, () => {
     assert.equal(lower.project, BIFROST_DAPP);
     assert.equal(lower.logoURL, `contracts/projects/${BIFROST_DAPP}/logo.webp`);
     assert.equal(lower.logoHash, sha256File(path.join(process.cwd(), "data", lower.logoURL)));
-    assert.equal(getContract("eip155:14", "0x5ed8551f90acc6395810d8274b019bf13ef1f696"), null);
+    assert.equal(getContract("eip155:14", "0x000000000000000000000000000000000000dead"), null);
 
     const auPool = getContract("eip155:14", "0xf45c1a5Ef4fB09F1c33f772175b2fec229D1885B");
     assert.equal(auPool?.projectName, "AU");
@@ -145,8 +145,8 @@ describe("contract catalog", { concurrency: false }, () => {
     const upshift = getContract("eip155:14", "0x373D7d201C8134D4a2f7b5c63560da217e3dEA28");
     assert.equal(upshift?.contractName, "FXRP Vault");
     assert.equal(upshift?.category, "vault");
-    assert.equal(getContracts("eip155:14").length, 67);
-    assert.equal(getContracts("eip155:19").length, 20);
+    assert.equal(getContracts("eip155:14").length, 73);
+    assert.equal(getContracts("eip155:19").length, 22);
 
     assert.equal(getContract("eip155:14", "0x1D80c49BbBCd1C0911346656B529DF9E5c2F783d"), null);
     assert.equal(getContract("eip155:19", "0x02f0826ef6aD107Cfc861152B32B52fD11BaB9ED"), null);
