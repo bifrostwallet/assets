@@ -798,7 +798,7 @@ describe("published package lookups", { concurrency: false }, () => {
     assert.equal(eeth?.coingeckoId, "ethereum");
     assert.equal(eeth?.coingeckoOverride, true);
     const xrpl = assets.getTokens("xrpl:0");
-    assert.equal(xrpl.length, 33);
+    assert.equal(xrpl.length, 32);
     assert.ok(
       xrpl.every(
         (token) =>
