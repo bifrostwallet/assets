@@ -52,10 +52,10 @@ describe("contract catalog", { concurrency: false }, () => {
       "rewards",
       "other",
     ]);
-    assert.equal(count("dex"), 13);
-    assert.equal(count("aggregator"), 11);
+    assert.equal(count("dex"), 39);
+    assert.equal(count("aggregator"), 23);
     assert.equal(count("bridge"), 11);
-    assert.equal(count("lending"), 51);
+    assert.equal(count("lending"), 58);
     assert.equal(count("staking"), 1);
     assert.equal(count("vault"), 5);
     assert.equal(count("yield-trading"), 3);
@@ -66,7 +66,7 @@ describe("contract catalog", { concurrency: false }, () => {
     assert.equal(count("fassets"), 24);
     assert.equal(count("rewards"), 7);
     assert.equal(count("other"), 12);
-    assert.equal(all.length, 141);
+    assert.equal(all.length, 186);
     const logoByProject = new Map<string, string>();
     for (const contract of all) {
       assert.equal(typeof contract.project, "string");
@@ -103,7 +103,7 @@ describe("contract catalog", { concurrency: false }, () => {
         else assert.equal(contract.logoHash, previous, contract.project);
       }
     }
-    assert.equal(logoByProject.size, 20);
+    assert.equal(logoByProject.size, 22);
     for (const category of CONTRACT_CATEGORIES) {
       assert.equal(CONTRACT_CATEGORY_LABELS[category].length > 0, true);
     }
@@ -181,7 +181,18 @@ describe("contract catalog", { concurrency: false }, () => {
     assert.equal(xautAdapter?.contractName, "XAUT0 OFT Adapter");
     assert.equal(xautAdapter?.project, "layerzero-network");
     assert.equal(xautAdapter?.category, "bridge");
-    assert.equal(getContracts("eip155:1").length, 7);
+    assert.equal(getContracts("eip155:1").length, 16);
+    const aavePool = getContract("eip155:42161", "0x794a61358D6845594F94dc1DB02A252b5b4814aD");
+    assert.equal(aavePool?.projectName, "Aave");
+    assert.equal(aavePool?.contractName, "V3 Pool");
+    assert.equal(
+      getContract("eip155:8453", "0x111111125421cA6dc452d289314280a0f8842A65")?.contractName,
+      "Aggregation Router V6",
+    );
+    assert.equal(
+      getContract("eip155:1", "0x66a9893cc07d91d95644aedd05d03f95e1dba8af")?.contractName,
+      "Universal Router 2.0",
+    );
     for (const chain of [
       "eip155:1",
       "eip155:10",
