@@ -65,8 +65,8 @@ describe("contract catalog", { concurrency: false }, () => {
     assert.equal(count("governance"), 0);
     assert.equal(count("fassets"), 24);
     assert.equal(count("rewards"), 7);
-    assert.equal(count("other"), 11);
-    assert.equal(all.length, 140);
+    assert.equal(count("other"), 12);
+    assert.equal(all.length, 141);
     const logoByProject = new Map<string, string>();
     for (const contract of all) {
       assert.equal(typeof contract.project, "string");
@@ -190,6 +190,7 @@ describe("contract catalog", { concurrency: false }, () => {
       "eip155:137",
       "eip155:8453",
       "eip155:42161",
+      "eip155:999",
     ]) {
       assert.equal(
         getContract(chain, "0x000000000022D473030F116dDEE9F6B43aC78BA3")?.contractName,
