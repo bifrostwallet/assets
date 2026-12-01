@@ -1,9 +1,0 @@
-{
-  "name": "OpenEden TBILL",
-  "symbol": "TBL",
-  "issuer": "rJNE2NNz83GJYtWVLwMvchDWEon3huWnFn",
-  "currency": "TBL",
-  "coingeckoId": "openeden-tbill",
-  "logoURL": "tokens/xrpl-0/rJNE2NNz83GJYtWVLwMvchDWEon3huWnFn/TBL/logo.webp",
-  "logoHash": "66ec3834426a550e370bd735adde774e5192b79a43af82f5d827da48bd1ffea4"
-}

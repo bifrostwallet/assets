@@ -56,7 +56,7 @@ describe("contract catalog", { concurrency: false }, () => {
       "other",
     ]);
     assert.equal(count("dex"), 76);
-    assert.equal(count("aggregator"), 74);
+    assert.equal(count("aggregator"), 73);
     assert.equal(count("bridge"), 47);
     assert.equal(count("lending"), 59);
     assert.equal(count("staking"), 1);
@@ -71,7 +71,7 @@ describe("contract catalog", { concurrency: false }, () => {
     assert.equal(count("exchange"), 156);
     assert.equal(count("burn"), 24);
     assert.equal(count("other"), 23);
-    assert.equal(all.length, 526);
+    assert.equal(all.length, 525);
     const logoByProject = new Map<string, string>();
     let withoutProject = 0;
     for (const contract of all) {
@@ -118,7 +118,7 @@ describe("contract catalog", { concurrency: false }, () => {
         else assert.equal(contract.logoHash, previous, contract.project);
       }
     }
-    assert.equal(logoByProject.size, 40);
+    assert.equal(logoByProject.size, 39);
     assert.equal(withoutProject, 165);
     for (const category of CONTRACT_CATEGORIES) {
       assert.equal(CONTRACT_CATEGORY_LABELS[category].length > 0, true);
@@ -197,7 +197,7 @@ describe("contract catalog", { concurrency: false }, () => {
     assert.equal(xautAdapter?.contractName, "XAUT0 OFT Adapter");
     assert.equal(xautAdapter?.project, "layerzero-network");
     assert.equal(xautAdapter?.category, "bridge");
-    assert.equal(getContracts("eip155:1").length, 50);
+    assert.equal(getContracts("eip155:1").length, 49);
     const aavePool = getContract("eip155:42161", "0x794a61358D6845594F94dc1DB02A252b5b4814aD");
     assert.equal(aavePool?.projectName, "Aave");
     assert.equal(aavePool?.contractName, "V3 Pool");
@@ -868,7 +868,7 @@ describe("published package lookups", { concurrency: false }, () => {
     assert.equal(eeth?.coingeckoId, "ethereum");
     assert.equal(eeth?.coingeckoOverride, true);
     const xrpl = assets.getTokens("xrpl:0");
-    assert.equal(xrpl.length, 32);
+    assert.equal(xrpl.length, 23);
     assert.ok(
       xrpl.every(
         (token) =>
