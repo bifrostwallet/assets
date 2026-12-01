@@ -15,6 +15,7 @@ import { isValidXrplAccountAddress, XRPL_MAINNET_CHAIN_PATH } from "./xrplToken.
  *   data/contracts/eip155-14/<address>.json
  *   data/contracts/xrpl-0/<r-address>.json      XRPL accounts, exact case
  *       address, optional project slug, contractName, category
+ *       optional requiresDestinationTag (XRPL only)
  *   data/contracts/projects/<slug>/info.json    display name only
  *   data/contracts/projects/<slug>/logo.webp    shared mark
  *   data/contracts/eip155-14/<address>/logo.webp
@@ -41,6 +42,8 @@ export const CONTRACT_CATEGORIES = [
   "governance",
   "fassets",
   "rewards",
+  "exchange",
+  "burn",
   "other",
 ] as const;
 
@@ -61,6 +64,8 @@ export const CONTRACT_CATEGORY_LABELS: Record<ContractCategory, string> = {
   governance: "Governance",
   fassets: "FAssets",
   rewards: "Rewards",
+  exchange: "Exchange",
+  burn: "Burn Address",
   other: "Other",
 };
 
@@ -81,6 +86,12 @@ export type ContractInfo = {
   projectName?: string;
   contractName: string;
   category: ContractCategory;
+  /**
+   * XRPL only. Present and `true` when a payment to this account must carry a
+   * destination tag. Curated here, so it holds even when the account does not
+   * set RequireDestTag on the ledger.
+   */
+  requiresDestinationTag?: true;
   /** Relative path of the logo that won (own file, otherwise the project logo). */
   logoURL: string;
   /** SHA-256 of that logo file. */
@@ -88,7 +99,13 @@ export type ContractInfo = {
 };
 
 /** Fields stored in per-address JSON. `project` is optional. */
-export const CONTRACT_FILE_KEYS = ["address", "project", "contractName", "category"] as const;
+export const CONTRACT_FILE_KEYS = [
+  "address",
+  "project",
+  "contractName",
+  "category",
+  "requiresDestinationTag",
+] as const;
 
 const CONTRACT_REQUIRED_KEYS = ["address", "contractName", "category"] as const;
 
@@ -108,6 +125,7 @@ type StoredContract = {
   project?: string;
   contractName: string;
   category: ContractCategory;
+  requiresDestinationTag?: true;
 };
 
 type ResolvedLogo = {
@@ -183,6 +201,7 @@ export function sortContractInfo(info: ContractInfo): ContractInfo {
   if (info.projectName !== undefined) sorted.projectName = info.projectName;
   sorted.contractName = info.contractName;
   sorted.category = info.category;
+  if (info.requiresDestinationTag === true) sorted.requiresDestinationTag = true;
   sorted.logoURL = info.logoURL;
   sorted.logoHash = info.logoHash;
   return sorted;
@@ -352,6 +371,13 @@ export function validateContractRecord(
   if (typeof category !== "string" || !isContractCategory(category)) {
     errors.push(`${label}: category must be one of ${CONTRACT_CATEGORIES.join(", ")}`);
   }
+  if ("requiresDestinationTag" in record) {
+    if (!xrpl) {
+      errors.push(`${label}: requiresDestinationTag is for XRPL accounts only`);
+    } else if (record.requiresDestinationTag !== true) {
+      errors.push(`${label}: requiresDestinationTag must be true or left out`);
+    }
+  }
   if (errors.length > 0) return errors;
 
   const addressText = address as string;
@@ -390,6 +416,7 @@ function storedContract(value: unknown): StoredContract {
     category: record.category as ContractCategory,
   };
   if (typeof record.project === "string") stored.project = record.project;
+  if (record.requiresDestinationTag === true) stored.requiresDestinationTag = true;
   return stored;
 }
 
@@ -415,6 +442,7 @@ export function denormalizeContract(chainPath: string, value: unknown): Contract
     projectName,
     contractName: stored.contractName,
     category: stored.category,
+    requiresDestinationTag: stored.requiresDestinationTag,
     logoURL: logo.logoURL,
     logoHash: logo.logoHash,
   });

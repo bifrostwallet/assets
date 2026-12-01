@@ -165,7 +165,7 @@ Contract names are shown in Bifrost Wallet transaction-review modals. This catal
 
 Entries live at `data/contracts/eip155-<id>/<lowercase-address>.json` (path-safe CAIP-2). The directory is the chain: `eip155-14` (Flare) is CAIP-2 `eip155:14`. The filename is the address.
 
-Named XRPL accounts use the same record under `data/contracts/xrpl-0/` (XRPL mainnet, CAIP-2 `xrpl:0`). XRPL testnet is not curated. The address and the filename are the classic r-address in its exact case, because XRPL addresses are case-sensitive. `getContract` looks them up exactly, while EVM addresses match in any case. An example is an FAssets Core Vault, which FXRP mints pay into. The file stores `address`, `contractName`, `category`, and an optional `project` slug. It leaves out `chain`, `dapp`, `projectName`, `logoURL`, and `logoHash`. Contracts have no aggregate `all.json`, no `listed` flag, and no provider link. Token contracts live in `tokens/`.
+Named XRPL accounts use the same record under `data/contracts/xrpl-0/` (XRPL mainnet, CAIP-2 `xrpl:0`). XRPL testnet is not curated. The address and the filename are the classic r-address in its exact case, because XRPL addresses are case-sensitive. `getContract` looks them up exactly, while EVM addresses match in any case. An example is an FAssets Core Vault, which FXRP mints pay into. The file stores `address`, `contractName`, `category`, and an optional `project` slug. An XRPL account may also store `requiresDestinationTag: true`, described below. It leaves out `chain`, `dapp`, `projectName`, `logoURL`, and `logoHash`. Contracts have no aggregate `all.json`, no `listed` flag, and no provider link. Token contracts live in `tokens/`.
 
 `project` names a folder `data/contracts/projects/<slug>/` with `info.json` (`name` only) and `logo.webp`. Several contracts can share one project. The package build adds `project`, `projectName`, `logoURL`, and `logoHash` to each published contract, so `getContract` returns them in one lookup. `projectName` is the project `name`. `category` is a `CONTRACT_CATEGORIES` id. Display the label from `CONTRACT_CATEGORY_LABELS`.
 
@@ -195,7 +195,11 @@ A contract may keep its own `logo.webp` in `data/contracts/eip155-<id>/<address>
 - `governance`: voting, DAO and governance contracts
 - `fassets`: FAssets system contracts (asset managers, agent vaults, collateral pools) and the XRPL Core Vaults
 - `rewards`: protocol-level reward, airdrop and claim managers
+- `exchange`: deposit and other known accounts of centralized exchanges and custodial services. An exchange account has no `project`. Its `contractName` is the name of the exchange alone, and it carries its own `logo.webp`. Every account of one exchange uses the same logo
+- `burn`: burn and black-hole addresses. Nobody holds the key, so anything sent there is gone
 - `other`: deliberate rare fallback
+
+`requiresDestinationTag` is for XRPL accounts only. Set it to `true` when a payment to the account must carry a destination tag, as with an exchange deposit account that credits users by tag. Leave it out otherwise. The value is curated: it stays `true` whether or not the account sets `RequireDestTag` on the ledger, so a wallet can ask for the tag without reading the account. The published contract carries the same field.
 
 ```bash
 ./yarn check:contracts

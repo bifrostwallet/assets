@@ -1354,6 +1354,11 @@ export interface ContractInfo {
   projectName?: string;
   contractName: string;
   category: ContractCategory;
+  /**
+   * XRPL only. Present and true when a payment to this account must carry a
+   * destination tag, whether or not the account sets RequireDestTag on the ledger.
+   */
+  requiresDestinationTag?: true;
   /** Absolute logo URL for the baseURL passed to createAssets. */
   logoURL: string;
   /** SHA-256 of that logo file, resolved at package build. */

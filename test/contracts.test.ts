@@ -11,6 +11,7 @@ import {
   CONTRACT_CATEGORIES,
   CONTRACT_CATEGORY_LABELS,
   type ContractInfo,
+  denormalizeContract,
   getContract,
   getContracts,
   validateContractCatalog,
@@ -50,30 +51,44 @@ describe("contract catalog", { concurrency: false }, () => {
       "governance",
       "fassets",
       "rewards",
+      "exchange",
+      "burn",
       "other",
     ]);
-    assert.equal(count("dex"), 40);
-    assert.equal(count("aggregator"), 27);
-    assert.equal(count("bridge"), 12);
-    assert.equal(count("lending"), 58);
+    assert.equal(count("dex"), 76);
+    assert.equal(count("aggregator"), 73);
+    assert.equal(count("bridge"), 47);
+    assert.equal(count("lending"), 59);
     assert.equal(count("staking"), 1);
     assert.equal(count("vault"), 5);
-    assert.equal(count("yield-trading"), 3);
+    assert.equal(count("yield-trading"), 8);
     assert.equal(count("perpetuals"), 3);
     assert.equal(count("predictions"), 0);
-    assert.equal(count("nft-marketplace"), 0);
+    assert.equal(count("nft-marketplace"), 19);
     assert.equal(count("governance"), 0);
     assert.equal(count("fassets"), 24);
     assert.equal(count("rewards"), 7);
-    assert.equal(count("other"), 12);
-    assert.equal(all.length, 192);
+    assert.equal(count("exchange"), 156);
+    assert.equal(count("burn"), 24);
+    assert.equal(count("other"), 23);
+    assert.equal(all.length, 525);
     const logoByProject = new Map<string, string>();
+    let withoutProject = 0;
     for (const contract of all) {
-      assert.equal(typeof contract.project, "string");
-      assert.equal(typeof contract.projectName, "string");
       assert.match(contract.logoHash, /^[0-9a-f]{64}$/);
       const chainPath = contract.chain.replace(":", "-");
       const ownLogo = `contracts/${chainPath}/${contract.address}/logo.webp`;
+      if (contract.project === undefined) {
+        withoutProject += 1;
+        assert.equal(contract.projectName, undefined);
+        assert.equal(contract.logoURL, ownLogo);
+        assert.equal(
+          contract.logoHash,
+          sha256File(path.join(process.cwd(), "data", contract.logoURL)),
+        );
+        continue;
+      }
+      assert.equal(typeof contract.projectName, "string");
       const sharedLogo = `contracts/projects/${contract.project}/logo.webp`;
       const expectedLogo = fs.existsSync(path.join(process.cwd(), "data", ownLogo))
         ? ownLogo
@@ -103,7 +118,8 @@ describe("contract catalog", { concurrency: false }, () => {
         else assert.equal(contract.logoHash, previous, contract.project);
       }
     }
-    assert.equal(logoByProject.size, 24);
+    assert.equal(logoByProject.size, 39);
+    assert.equal(withoutProject, 175);
     for (const category of CONTRACT_CATEGORIES) {
       assert.equal(CONTRACT_CATEGORY_LABELS[category].length > 0, true);
     }
@@ -121,7 +137,7 @@ describe("contract catalog", { concurrency: false }, () => {
     assert.equal(lower.project, BIFROST_DAPP);
     assert.equal(lower.logoURL, `contracts/projects/${BIFROST_DAPP}/logo.webp`);
     assert.equal(lower.logoHash, sha256File(path.join(process.cwd(), "data", lower.logoURL)));
-    assert.equal(getContract("eip155:14", "0x000000000000000000000000000000000000dead"), null);
+    assert.equal(getContract("eip155:14", "0x00000000000000000000000000000000000000ff"), null);
 
     const auPool = getContract("eip155:14", "0xf45c1a5Ef4fB09F1c33f772175b2fec229D1885B");
     assert.equal(auPool?.projectName, "AU");
@@ -145,8 +161,8 @@ describe("contract catalog", { concurrency: false }, () => {
     const upshift = getContract("eip155:14", "0x373D7d201C8134D4a2f7b5c63560da217e3dEA28");
     assert.equal(upshift?.contractName, "FXRP Vault");
     assert.equal(upshift?.category, "vault");
-    assert.equal(getContracts("eip155:14").length, 79);
-    assert.equal(getContracts("eip155:19").length, 23);
+    assert.equal(getContracts("eip155:14").length, 81);
+    assert.equal(getContracts("eip155:19").length, 25);
 
     assert.equal(getContract("eip155:14", "0x1D80c49BbBCd1C0911346656B529DF9E5c2F783d"), null);
     assert.equal(getContract("eip155:19", "0x02f0826ef6aD107Cfc861152B32B52fD11BaB9ED"), null);
@@ -181,7 +197,7 @@ describe("contract catalog", { concurrency: false }, () => {
     assert.equal(xautAdapter?.contractName, "XAUT0 OFT Adapter");
     assert.equal(xautAdapter?.project, "layerzero-network");
     assert.equal(xautAdapter?.category, "bridge");
-    assert.equal(getContracts("eip155:1").length, 16);
+    assert.equal(getContracts("eip155:1").length, 49);
     const aavePool = getContract("eip155:42161", "0x794a61358D6845594F94dc1DB02A252b5b4814aD");
     assert.equal(aavePool?.projectName, "Aave");
     assert.equal(aavePool?.contractName, "V3 Pool");
@@ -289,7 +305,7 @@ describe("contract catalog", { concurrency: false }, () => {
     // r-addresses are case-sensitive: another case is another (or no) account.
     assert.equal(getContract("xrpl:0", FLARE_CORE_VAULT.toLowerCase()), null);
     assert.equal(getContract("xrpl:0", FLARE_CORE_VAULT.toUpperCase()), null);
-    assert.equal(getContracts("xrpl:0").length, 2);
+    assert.equal(getContracts("xrpl:0").length, 171);
     // XRPL testnet is not curated.
     assert.throws(() => getContracts("xrpl:1"), /Unknown contract chain xrpl:1/);
   });
@@ -328,6 +344,129 @@ describe("contract catalog", { concurrency: false }, () => {
       validateContractRecord(base, { ...ctx, fileName: `${SONGBIRD_CORE_VAULT}.json` }).some(
         (error) => error.includes("filename does not match address"),
       ),
+    );
+  });
+
+  test("burn addresses are named on every chain", () => {
+    const zero = "0x0000000000000000000000000000000000000000";
+    const dead = "0x000000000000000000000000000000000000dEaD";
+    const evmChains = getContracts()
+      .map((contract) => contract.chain)
+      .filter((chain, index, all) => chain.startsWith("eip155:") && all.indexOf(chain) === index);
+    assert.equal(evmChains.length, 10);
+    for (const chain of evmChains) {
+      const zeroAddress = getContract(chain, zero);
+      assert.equal(zeroAddress?.category, "burn", chain);
+      assert.equal(zeroAddress?.projectName, "Burn Address", chain);
+      assert.equal(zeroAddress?.contractName, "Zero Address", chain);
+      const burnAddress = getContract(chain, dead);
+      assert.equal(burnAddress?.category, "burn", chain);
+      assert.equal(burnAddress?.project, undefined, chain);
+      assert.equal(burnAddress?.contractName, "Burn Address", chain);
+      assert.equal(burnAddress?.logoHash, zeroAddress?.logoHash, chain);
+    }
+    for (const account of [
+      "rrrrrrrrrrrrrrrrrrrrrhoLvTp",
+      "rrrrrrrrrrrrrrrrrrrrBZbvji",
+      "rrrrrrrrrrrrrrrrrNAMEtxvNvQ",
+      "rrrrrrrrrrrrrrrrrrrn5RM1rHd",
+    ]) {
+      assert.equal(getContract("xrpl:0", account)?.category, "burn", account);
+    }
+    assert.equal(CONTRACT_CATEGORY_LABELS.burn, "Burn Address");
+    assert.equal(CONTRACT_CATEGORY_LABELS.exchange, "Exchange");
+  });
+
+  test("requiresDestinationTag is an XRPL-only flag that is true or left out", () => {
+    const account = {
+      address: FLARE_CORE_VAULT,
+      project: "flare-network",
+      contractName: "Deposit Wallet",
+      category: "exchange" as const,
+    };
+    const xrpl = { chainPath: "xrpl-0", fileName: `${FLARE_CORE_VAULT}.json` };
+    assert.deepEqual(
+      validateContractRecord({ ...account, requiresDestinationTag: true }, xrpl),
+      [],
+    );
+    assert.equal(
+      denormalizeContract("xrpl-0", { ...account, requiresDestinationTag: true })
+        .requiresDestinationTag,
+      true,
+    );
+    assert.equal("requiresDestinationTag" in denormalizeContract("xrpl-0", account), false);
+    for (const value of [false, "true", 1, null]) {
+      assert.ok(
+        validateContractRecord({ ...account, requiresDestinationTag: value }, xrpl).some((error) =>
+          error.includes("requiresDestinationTag must be true or left out"),
+        ),
+        String(value),
+      );
+    }
+    assert.ok(
+      validateContractRecord(
+        {
+          address: BIFROST_POOL,
+          project: BIFROST_DAPP,
+          contractName: "Collateral Pool",
+          category: "fassets",
+          requiresDestinationTag: true,
+        },
+        { chainPath: "eip155-14", fileName: `${BIFROST_POOL}.json` },
+      ).some((error) => error.includes("requiresDestinationTag is for XRPL accounts only")),
+    );
+    let flagged = 0;
+    for (const contract of getContracts()) {
+      if (contract.category === "exchange") {
+        assert.equal(contract.requiresDestinationTag, true, contract.address);
+      }
+      if ("requiresDestinationTag" in contract) {
+        flagged += 1;
+        assert.equal(contract.chain, "xrpl:0", contract.address);
+        assert.equal(contract.requiresDestinationTag, true, contract.address);
+      }
+    }
+    assert.equal(flagged, 164);
+    assert.equal(getContract("xrpl:0", "rnqZnvzoJjdg7n1P9pmumJ7FQ5wxNH3gYC")?.category, "other");
+    assert.equal(getContract("xrpl:0", "rEVRTELEpb16FQSGgK8GRJGy9ChviquddK")?.category, "bridge");
+  });
+
+  test("an account named by its entity alone has no project and one logo per name", () => {
+    const logoByName = new Map<string, string>();
+    for (const contract of getContracts("xrpl:0")) {
+      if (contract.project !== undefined) continue;
+      const previous = logoByName.get(contract.contractName);
+      if (previous === undefined) logoByName.set(contract.contractName, contract.logoHash);
+      else assert.equal(contract.logoHash, previous, contract.contractName);
+    }
+    assert.equal(logoByName.size, 116);
+
+    const bitstamp = getContract("xrpl:0", "rDsbeomae4FXwgQTJp9Rs64Qg9vDiTCdBv");
+    assert.equal(bitstamp?.contractName, "Bitstamp");
+    assert.equal(bitstamp?.category, "exchange");
+    assert.equal(bitstamp?.requiresDestinationTag, true);
+    assert.equal(
+      bitstamp?.logoHash,
+      sha256File(
+        path.join(
+          process.cwd(),
+          "data",
+          "tokens",
+          "xrpl-0",
+          "rvYAfWj5gh67oV6fW32ZzP3Aw4Eubs59B",
+          "USD",
+          "logo.webp",
+        ),
+      ),
+    );
+
+    const toolkit = getContract("xrpl:0", "rTooLkitCksh5mQa67eaa2JaWHDBnHkpy");
+    assert.equal(toolkit?.contractName, "XRP Toolkit");
+    assert.equal(toolkit?.category, "other");
+    assert.equal(toolkit?.requiresDestinationTag, undefined);
+    assert.equal(
+      toolkit?.logoHash,
+      sha256File(path.join(process.cwd(), "data", "dapps", "xrptoolkit-com", "logo.webp")),
     );
   });
 
@@ -498,8 +637,8 @@ describe("published package lookups", { concurrency: false }, () => {
     assert.equal(row.logoHash, contract.logoHash);
 
     for (const published of assets.getContracts()) {
-      assert.equal(typeof published.project, "string");
-      assert.equal(typeof published.projectName, "string");
+      assert.equal(typeof published.projectName, typeof published.project);
+      assert.ok(published.project === undefined || typeof published.project === "string");
       assert.match(published.logoURL, /^https:\/\/cdn\.example\.com\/assets\/contracts\//);
       assert.match(published.logoHash, /^[0-9a-f]{64}$/);
       const relative = published.logoURL.slice(PACKAGE_BASE.length);
@@ -704,6 +843,27 @@ describe("published package lookups", { concurrency: false }, () => {
     const declarations = fs.readFileSync(path.join(process.cwd(), "dist", "index.d.ts"), "utf8");
     assert.match(declarations, /coingeckoOverride\?: true;/);
     assert.match(declarations, /feeOnTransfer\?: true;/);
+    assert.match(declarations, /requiresDestinationTag\?: true;/);
+    assert.match(declarations, /"exchange"/);
+    assert.match(declarations, /"burn"/);
+    assert.equal(
+      assets.getContract("xrpl:0", "rrrrrrrrrrrrrrrrrrrrrhoLvTp")?.contractName,
+      "Account Zero",
+    );
+    assert.equal(
+      assets.getContract("eip155:1", "0x000000000000000000000000000000000000dEaD")?.category,
+      "burn",
+    );
+    const okx = assets.getContract("xrpl:0", "rUzWJkXyEtT8ekSSxkBYPqCvHpngcy6Fks");
+    assert.equal(okx?.contractName, "OKX");
+    assert.equal(okx?.project, undefined);
+    assert.equal(okx?.projectName, undefined);
+    assert.equal(okx?.category, "exchange");
+    assert.equal(okx?.requiresDestinationTag, true);
+    assert.equal(
+      okx?.logoURL,
+      `${PACKAGE_BASE}contracts/xrpl-0/rUzWJkXyEtT8ekSSxkBYPqCvHpngcy6Fks/logo.webp`,
+    );
     const fxrpBase = assets.getToken("eip155:8453", "0xcE6170Ea245DC8d1f275A710a062b70F125F0110");
     assert.equal(fxrpBase?.coingeckoId, "flare-bridged-xrp-flare");
     assert.equal(fxrpBase?.coingeckoOverride, true);
@@ -714,7 +874,7 @@ describe("published package lookups", { concurrency: false }, () => {
     assert.equal(eeth?.coingeckoId, "ethereum");
     assert.equal(eeth?.coingeckoOverride, true);
     const xrpl = assets.getTokens("xrpl:0");
-    assert.equal(xrpl.length, 18);
+    assert.equal(xrpl.length, 22);
     assert.ok(
       xrpl.every(
         (token) =>
