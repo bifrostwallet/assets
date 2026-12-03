@@ -16,7 +16,7 @@
     "NodeID-J8Zbi3b3AjTEUmHdE4KSApEU1U36iaeDS"
   ],
   "listed": true,
-  "managementGroup": false,
+  "managementGroup": true,
   "domainLinked": false,
   "dualNetwork": true,
   "firstTransaction": {

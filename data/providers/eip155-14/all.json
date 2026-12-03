@@ -246,7 +246,7 @@
       "NodeID-J8Zbi3b3AjTEUmHdE4KSApEU1U36iaeDS"
     ],
     "listed": true,
-    "managementGroup": false,
+    "managementGroup": true,
     "domainLinked": false,
     "dualNetwork": true,
     "firstTransaction": {
@@ -1888,7 +1888,7 @@
     "acknowledgedResponsibilities": true,
     "listed": true,
     "managementGroup": true,
-    "domainLinked": true,
+    "domainLinked": false,
     "dualNetwork": true,
     "firstTransaction": {
       "hash": "0xabe62a29d594569baf49f27c95140df4a76d2d1c53fa7aad454947652685efeb",
