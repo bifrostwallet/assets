@@ -1,5 +1,5 @@
 {
-  "name": "InGen.FTSO",
+  "name": "FTSO Asia",
   "description": "We are an Asian dynamic data provider for the FTSO bringing growth to the decentralized Flare.",
   "logoURL": "providers/eip155-19/0xa6b95941845b229ad7b2cd4c3c6de3ad9d0865ff/logo.webp",
   "logoHash": "f4da5b1f11fe0a0e88cbf635b6b965b439844a3a37c751b2c445669d587c69f4",
@@ -12,6 +12,7 @@
   "submitSignaturesAddress": "0x4cfffa315ff2ae0902deecc58189941a0c29b822",
   "publicKey": "0x29692fcadde7502497d8cb057bdfbe9cf761a79ad4b5f64d228780557bfd3ab122b5a6cff3252cab751a58dfb3fc3347560b59f36b1ec8a0e8b7831c6a7e0a57",
   "validators": [],
+  "acknowledgedResponsibilities": true,
   "listed": true,
   "managementGroup": true,
   "domainLinked": true,
