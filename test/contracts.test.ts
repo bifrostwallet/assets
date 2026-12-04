@@ -66,12 +66,12 @@ describe("contract catalog", { concurrency: false }, () => {
     assert.equal(count("predictions"), 0);
     assert.equal(count("nft-marketplace"), 19);
     assert.equal(count("governance"), 0);
-    assert.equal(count("fassets"), 24);
-    assert.equal(count("rewards"), 7);
+    assert.equal(count("fassets"), 25);
+    assert.equal(count("rewards"), 11);
     assert.equal(count("exchange"), 156);
     assert.equal(count("burn"), 24);
     assert.equal(count("other"), 23);
-    assert.equal(all.length, 525);
+    assert.equal(all.length, 530);
     const logoByProject = new Map<string, string>();
     let withoutProject = 0;
     for (const contract of all) {
@@ -161,8 +161,8 @@ describe("contract catalog", { concurrency: false }, () => {
     const upshift = getContract("eip155:14", "0x373D7d201C8134D4a2f7b5c63560da217e3dEA28");
     assert.equal(upshift?.contractName, "FXRP Vault");
     assert.equal(upshift?.category, "vault");
-    assert.equal(getContracts("eip155:14").length, 81);
-    assert.equal(getContracts("eip155:19").length, 25);
+    assert.equal(getContracts("eip155:14").length, 84);
+    assert.equal(getContracts("eip155:19").length, 27);
 
     assert.equal(getContract("eip155:14", "0x1D80c49BbBCd1C0911346656B529DF9E5c2F783d"), null);
     assert.equal(getContract("eip155:19", "0x02f0826ef6aD107Cfc861152B32B52fD11BaB9ED"), null);
@@ -284,6 +284,22 @@ describe("contract catalog", { concurrency: false }, () => {
       getContract("eip155:14", "0x4C18Ff3C89632c3Dd62E796c0aFA5c07c4c1B2b3")?.chain,
       "eip155:14",
     );
+    for (const chain of ["eip155:14", "eip155:19"]) {
+      for (const [address, name] of [
+        ["0xdd76d702358936aF39C0e9f7e71f9512c83CacaE", "Claim Bot"],
+        ["0x79acd9afd6556f20ba66f726014b0609f812c4c2", "Premium Claim Bot"],
+      ]) {
+        const bot = getContract(chain, address);
+        assert.equal(bot?.projectName, "Bifrost Wallet");
+        assert.equal(bot?.contractName, name);
+        assert.equal(bot?.category, "rewards");
+      }
+    }
+    const executor = getContract("eip155:14", "0x70f587e0E136e136044a1D7f349533429963A886");
+    assert.equal(executor?.projectName, "Bifrost Wallet");
+    assert.equal(executor?.contractName, "FAsset Executor");
+    assert.equal(executor?.category, "fassets");
+    assert.equal(getContract("eip155:19", "0x70f587e0E136e136044a1D7f349533429963A886"), null);
   });
 
   test("XRPL accounts are listed and looked up in their exact case", () => {
