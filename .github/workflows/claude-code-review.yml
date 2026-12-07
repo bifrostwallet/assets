@@ -340,7 +340,7 @@ jobs:
             Shared gate files. This repository is the shared template. These paths are copied
             into the other repositories, whose reviews skip them, so review them here in full
             like any other file:
-            .git-hooks/pre-commit, yarn, scripts/install-git-hooks.sh, scripts/lint-comments.sh,
+            .git-hooks/pre-commit, yarn, scripts/install-git-hooks.sh,
             scripts/lint-shell.sh, scripts/lint-yaml.sh, every scripts/security/*.sh,
             .claude/skills/delete-comment/SKILL.md, and this workflow.
 
