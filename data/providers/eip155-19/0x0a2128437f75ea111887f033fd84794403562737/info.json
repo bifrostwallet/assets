@@ -4,7 +4,9 @@
   "logoURL": "providers/eip155-19/0x0a2128437f75ea111887f033fd84794403562737/logo.webp",
   "logoHash": "08d76ab5feeded1f48d744ffe21d21ea5fa2601af28f8a2fe048791078f84508",
   "websiteURL": "https://4dads.io",
-  "links": {},
+  "links": {
+    "x": "https://x.com/4dadsftso"
+  },
   "identityAddress": "0x0a2128437f75ea111887f033fd84794403562737",
   "delegationAddress": "0x35d73107a089ac2b3b14a6681d8c408aab9568d3",
   "signingPolicyAddress": "0x276d718dd0b4e9271e3bfa776c112753a06bc53f",
@@ -12,6 +14,7 @@
   "submitSignaturesAddress": "0xcd07dd0b6efe464c92ff700f4c691228f943b803",
   "publicKey": "0x0585a32440188feb88e991e09bb5a0d637ddc75b9ee3182afc0e488ab0e11f4f3049435a85f4b92ee5e2ba99f00c5b7dc288fd09edaa822e179b4bc80ee7e365",
   "validators": [],
+  "acknowledgedResponsibilities": true,
   "listed": false,
   "managementGroup": true,
   "domainLinked": false,
