@@ -1,10 +1,5 @@
 [
   {
-    "id": "featured",
-    "label": "Featured",
-    "dapps": []
-  },
-  {
     "id": "dex",
     "label": "DEX",
     "dapps": [

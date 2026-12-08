@@ -226,7 +226,6 @@ export const SIGNED_PROVIDER_INFO_KEYS = PROVIDER_INFO_KEYS.filter(
  * `data/dapps/categories.json`, not a field on each dapp.
  */
 export const DAPP_CATEGORIES = [
-  "featured",
   "dex",
   "lending",
   "yield",
@@ -242,7 +241,6 @@ export type DappCategory = (typeof DAPP_CATEGORIES)[number];
 
 /** Display names for {@link DAPP_CATEGORIES}. `marketplaces` is NFT marketplaces only. */
 export const DAPP_CATEGORY_LABELS: Record<DappCategory, string> = {
-  featured: "Featured",
   dex: "DEX",
   lending: "Lending",
   yield: "Yield",

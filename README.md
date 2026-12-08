@@ -250,11 +250,6 @@ const issued = assets.getXrplToken(
 const chips = assets.getDappCategories();
 // [
 //   {
-//     id: "featured",
-//     label: "Featured",
-//     dapps: [],
-//   },
-//   {
 //     id: "dex",
 //     label: "DEX",
 //     dapps: ["sparkdex-ai", "blazeswap-xyz", ...],

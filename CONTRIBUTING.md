@@ -151,7 +151,7 @@ Dapp URLs come from an official project source: the project's own docs or GitHub
 
 ### Dapp categories
 
-Browser chips are hand-edited in `data/dapps/categories.json`, an ordered array of `{ id, label, dapps }`. The order is `featured`, `dex`, `lending`, `yield`, `staking`, `bridges`, `marketplaces`, `social`, `games`, `other`. Order inside a chip is curated. A dapp may appear in more than one chip. Every dapp folder appears in at least one chip. `bridges` is cross-chain token and message transfer. `marketplaces` is NFT marketplaces only. `other` is the fallback chip. `info.json` carries neither `category` nor `featured`. The chip file is kept in that curated order. `./yarn check:contracts` fails when a dapp folder is missing from the chips. `./yarn check:dapps` warns in that case and still exits 0.
+Browser chips are hand-edited in `data/dapps/categories.json`, an ordered array of `{ id, label, dapps }`. The order is `dex`, `lending`, `yield`, `staking`, `bridges`, `marketplaces`, `social`, `games`, `other`. Order inside a chip is curated. A dapp may appear in more than one chip. Every dapp folder appears in at least one chip. `bridges` is cross-chain token and message transfer. `marketplaces` is NFT marketplaces only. `other` is the fallback chip. `info.json` carries neither `category` nor `featured`. The chip file is kept in that curated order. `./yarn check:contracts` fails when a dapp folder is missing from the chips. `./yarn check:dapps` warns in that case and still exits 0.
 
 ```bash
 ./yarn check:dapps
