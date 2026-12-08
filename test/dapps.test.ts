@@ -198,7 +198,6 @@ describe("curated dapps", () => {
     assert.deepEqual(
       categories.map((group) => group.dapps),
       [
-        [],
         [
           "sparkdex-ai",
           "blazeswap-xyz",
@@ -266,11 +265,11 @@ describe("dapp category rules", () => {
     assert.ok(bad.some((error) => error.includes("not an allowed category")));
 
     const swapped = chips();
-    const dex = swapped[1];
-    swapped[1] = swapped[2];
-    swapped[2] = dex;
+    const dex = swapped[0];
+    swapped[0] = swapped[1];
+    swapped[1] = dex;
     const swappedErrors = dappCategoryErrors(swapped, []);
-    assert.ok(swappedErrors.some((error) => error === "categories[1] id must be dex"));
+    assert.ok(swappedErrors.some((error) => error === "categories[0] id must be dex"));
 
     const filtered = chips();
     (filtered[0] as DappCategoryGroup & { network?: string }).network = "eip155:14";
