@@ -35,7 +35,7 @@ const EMPTY_PUBLIC_KEY = /^0x0*$/i;
 
 /**
  * Delist gate from EntityManager state: the operator cleared its public key,
- * or, on a chain with P-chain staking, has no validator registered.
+ * or, on Flare, has no validator registered.
  */
 export function formatChainStateDelistReason(
   chain: Pick<ChainConfig, "hasValidators">,
@@ -173,7 +173,7 @@ export function formatDelistSummary(
     "- Bifrost's own listing recommendation (not a protocol rule): the current FTSO/FSP",
     "  delegation fee is above 50%, or any currently validating Flare P-chain node in",
     "  `validators` charges a delegation fee above 50%. Exactly 50% is allowed. 20% is the",
-    "  usual fee; lower fees stay listed. Songbird has no P-chain staking, or",
+    "  usual fee; lower fees stay listed, or",
     "- the EntityManager public key is empty, or a Flare provider has no registered validator.",
     "",
   ];
