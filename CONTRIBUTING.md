@@ -72,7 +72,7 @@ A listed provider stays operationally active. It submits and earns FSP rewards w
 
 Participation is judged from Flare Systems Protocol data ([fsp-rewards](https://github.com/flare-foundation/fsp-rewards)), not from self-attested uptime.
 
-Providers whose FSP rewards are burned are delisted. Curators may also delist a provider that keeps failing the advisory eligibility screen (`./yarn check:providers`). That provider can be listed again when it is healthy. An operator whose current FTSO/FSP delegation fee, or any currently validating Flare validator fee, is above 50% is delisted under [Delegation fees](#delegation-fees).
+Providers whose FSP rewards are burned are delisted. So is a provider that clears its EntityManager public key, or, on Flare, has no validator registered. Curators may also delist a provider that keeps failing the advisory eligibility screen (`./yarn check:providers`). That provider can be listed again when it is healthy. An operator whose current FTSO/FSP delegation fee, or any currently validating Flare validator fee, is above 50% is delisted under [Delegation fees](#delegation-fees).
 
 #### Delegation fees
 

@@ -32,7 +32,9 @@ import {
  * 3. With --write-delist: flip listed:false for providers that burned FSP
  *    rewards (eligibleForReward=false in the latest passes.json) or whose
  *    current FTSO fee or any currently validating Flare validator fee is above
- *    50% (Bifrost's listing recommendation). CI applies this on the same
+ *    50% (Bifrost's listing recommendation), or whose EntityManager public key
+ *    is empty, or that have no registered validator on Flare. Chain state is
+ *    read from this run's chain comparison when it ran. CI applies this on the same
  *    branch and opens one PR — never straight to main. Skip the fee scan
  *    entirely with --skip-delist so a domain-only pass does not hit Flare twice.
  * 4. With --write-chain: compare EntityManager addresses and validators with
@@ -177,13 +179,6 @@ async function refreshProviders(): Promise<void> {
     persistDualNetwork,
   );
 
-  const candidates = skipDelist ? [] : await findDelistCandidates();
-  if (skipDelist) {
-    console.info("ℹ️  --skip-delist: not scanning FSP rewards or delegation fees");
-  } else {
-    console.info(`\n${formatDelistSummary(candidates)}`);
-  }
-
   let chainDrift: Awaited<ReturnType<typeof collectChainDrift>> = [];
   let managementGroupDrift: ManagementGroupDrift = {
     flips: [],
@@ -203,6 +198,20 @@ async function refreshProviders(): Promise<void> {
     managementGroupDrift = await collectManagementGroupDrift();
     console.info(formatManagementGroupSummary(managementGroupDrift));
     warnUnknownManagementGroupMembers(managementGroupDrift);
+  }
+
+  // After the chain read so a cleared public key or validator delists this run.
+  const observed = new Map(
+    chainDrift.map((drift) => [
+      `${drift.chainPath}:${drift.identityAddress.toLowerCase()}`,
+      drift.observed,
+    ]),
+  );
+  const candidates = skipDelist ? [] : await findDelistCandidates(observed);
+  if (skipDelist) {
+    console.info("ℹ️  --skip-delist: not scanning FSP rewards, delegation fees or chain state");
+  } else {
+    console.info(`\n${formatDelistSummary(candidates)}`);
   }
 
   const summary = buildCatalogRefreshSummary(

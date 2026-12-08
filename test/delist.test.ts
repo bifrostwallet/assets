@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { formatDelistSummary, formatPassReason, isDelistCandidate } from "../src/earn/delist.js";
+import {
+  formatChainStateDelistReason,
+  formatDelistSummary,
+  formatPassReason,
+  isDelistCandidate,
+} from "../src/earn/delist.js";
 import type { FspPassRecord } from "../src/earn/github.js";
 
 function record(overrides: Partial<FspPassRecord> = {}): FspPassRecord {
@@ -75,5 +80,41 @@ describe("formatPassReason", () => {
   it("handles empty failures", () => {
     const reason = formatPassReason(record({ eligibleForReward: false, passes: 0 }));
     assert.equal(reason, "FSP rewards burned in epoch 416 (passes=0; unspecified failure)");
+  });
+});
+
+describe("formatChainStateDelistReason", () => {
+  const key = `0x${"ab".repeat(64)}`;
+  const flare = { hasValidators: true };
+  const songbird = { hasValidators: false };
+
+  it("keeps a Flare provider with a key and a validator", () => {
+    assert.equal(
+      formatChainStateDelistReason(flare, { publicKey: key, validators: ["NodeID-A"] }),
+      null,
+    );
+  });
+
+  it("keeps a Songbird provider without validators", () => {
+    assert.equal(formatChainStateDelistReason(songbird, { publicKey: key, validators: [] }), null);
+  });
+
+  it("delists an empty public key on either chain", () => {
+    const zero = `0x${"0".repeat(128)}`;
+    assert.match(
+      formatChainStateDelistReason(songbird, { publicKey: zero, validators: [] }) ?? "",
+      /public key is empty/,
+    );
+    assert.match(
+      formatChainStateDelistReason(flare, { publicKey: "", validators: ["NodeID-A"] }) ?? "",
+      /public key is empty/,
+    );
+  });
+
+  it("delists a Flare provider with no validator", () => {
+    assert.equal(
+      formatChainStateDelistReason(flare, { publicKey: key, validators: [] }),
+      "no validator registered in EntityManager",
+    );
   });
 });
