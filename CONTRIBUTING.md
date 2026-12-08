@@ -72,7 +72,7 @@ A listed provider stays operationally active. It submits and earns FSP rewards w
 
 Participation is judged from Flare Systems Protocol data ([fsp-rewards](https://github.com/flare-foundation/fsp-rewards)), not from self-attested uptime.
 
-Providers whose FSP rewards are burned are delisted. Curators may also delist a provider that keeps failing the advisory eligibility screen (`./yarn check:providers`). That provider can be listed again when it is healthy. An operator whose current FTSO/FSP delegation fee, or any currently validating Flare validator fee, is above 50% is delisted under [Delegation fees](#delegation-fees).
+Providers whose FSP rewards are burned are delisted. So is a provider that clears its EntityManager public key, or, on Flare, has no validator registered. Curators may also delist a provider that keeps failing the advisory eligibility screen (`./yarn check:providers`). That provider can be listed again when it is healthy. An operator whose current FTSO/FSP delegation fee, or any currently validating Flare validator fee, is above 50% is delisted under [Delegation fees](#delegation-fees).
 
 #### Delegation fees
 
@@ -81,7 +81,7 @@ This cap is Bifrost's own listing recommendation. It is not a Flare or Songbird 
 An operator remains `listed: true` when both of these hold:
 
 - The current FTSO/FSP delegation fee is 50% or lower. A fee strictly above 50% is delisted. Exactly 50% may stay listed.
-- On Flare, every validator that is currently validating charges 50% or lower. One validator above the cap delists the whole operator. Validators that are not currently validating are left out of this check. Songbird has no P-chain staking, so only the FTSO/FSP fee applies there.
+- On Flare, every validator that is currently validating charges 50% or lower. One validator above the cap delists the whole operator. Validators that are not currently validating are left out of this check.
 
 20% is the usual fee. A fee below 20% may stay listed. There is no lower bound.
 

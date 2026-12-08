@@ -2,7 +2,7 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import type { ProviderInfo } from "../config.js";
 import { rebuildProvidersAllJson, sortProviderInfo, writeFormattedJson } from "../convert.js";
-import { CHAINS } from "./config.js";
+import { CHAINS, type ChainConfig } from "./config.js";
 import { type FspPassRecord, loadLatestFspPasses } from "./github.js";
 import { formatFeeDelistReason, loadFeeObservations } from "./listingFee.js";
 
@@ -31,6 +31,26 @@ export function isDelistCandidate(record: FspPassRecord | undefined): record is 
   return record != null && record.eligibleForReward === false;
 }
 
+const EMPTY_PUBLIC_KEY = /^0x0*$/i;
+
+/**
+ * Delist gate from EntityManager state: the operator cleared its public key,
+ * or, on Flare, has no validator registered.
+ */
+export function formatChainStateDelistReason(
+  chain: Pick<ChainConfig, "hasValidators">,
+  provider: Pick<ProviderInfo, "publicKey" | "validators">,
+): string | null {
+  const reasons: string[] = [];
+  if (!provider.publicKey || EMPTY_PUBLIC_KEY.test(provider.publicKey)) {
+    reasons.push("EntityManager public key is empty");
+  }
+  if (chain.hasValidators && provider.validators.length === 0) {
+    reasons.push("no validator registered in EntityManager");
+  }
+  return reasons.length > 0 ? reasons.join(", ") : null;
+}
+
 /** Human-readable delist reason from a passes.json record. */
 export function formatPassReason(record: FspPassRecord): string {
   const failures =
@@ -46,9 +66,14 @@ export function formatPassReason(record: FspPassRecord): string {
  *   passes.json is left to curators / `check:providers` — never auto-delisted
  *   for that), or
  * - the current FTSO/FSP fee, or any currently validating Flare validator fee,
- *   is above Bifrost's 50% listing cap.
+ *   is above Bifrost's 50% listing cap, or
+ * - the EntityManager public key is empty, or a Flare provider has no
+ *   registered validator. `observed` holds this run's chain reads, keyed by
+ *   `${chainPath}:${identityAddress}`, so a change delists in the same run.
  */
-export async function findDelistCandidates(): Promise<DelistCandidate[]> {
+export async function findDelistCandidates(
+  observed: ReadonlyMap<string, Partial<ProviderInfo>> = new Map(),
+): Promise<DelistCandidate[]> {
   const candidates: DelistCandidate[] = [];
 
   for (const chain of CHAINS) {
@@ -69,6 +94,12 @@ export async function findDelistCandidates(): Promise<DelistCandidate[]> {
         fees.get(identity) ?? { ftsoFeeBips: null, validatingNodes: [] },
       );
       if (feeReason) reasons.push(feeReason);
+      const chainState = {
+        ...provider,
+        ...observed.get(`${chain.chainPath}:${identity}`),
+      };
+      const chainStateReason = formatChainStateDelistReason(chain, chainState);
+      if (chainStateReason) reasons.push(chainStateReason);
       if (reasons.length === 0) continue;
 
       candidates.push({
@@ -130,7 +161,7 @@ export function formatDelistSummary(
   }
 
   if (candidates.length === 0) {
-    return "No listed providers burned FSP rewards or charge a delegation fee above Bifrost's 50% listing cap.";
+    return "No listed providers burned FSP rewards, charge a delegation fee above Bifrost's 50% listing cap, cleared their EntityManager public key, or (on Flare) have no registered validator.";
   }
 
   const lines = [
@@ -142,7 +173,8 @@ export function formatDelistSummary(
     "- Bifrost's own listing recommendation (not a protocol rule): the current FTSO/FSP",
     "  delegation fee is above 50%, or any currently validating Flare P-chain node in",
     "  `validators` charges a delegation fee above 50%. Exactly 50% is allowed. 20% is the",
-    "  usual fee; lower fees stay listed. Songbird has no P-chain staking.",
+    "  usual fee; lower fees stay listed, or",
+    "- the EntityManager public key is empty, or a Flare provider has no registered validator.",
     "",
   ];
 
