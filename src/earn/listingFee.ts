@@ -21,7 +21,7 @@ import type { ChainConfig } from "./config.js";
  * Validator fees come from `platform.getCurrentValidators` (`delegationFee`,
  * a percent string such as "20.0000"). reward-scripts nodes-data.json `fee`
  * (ppm) covers a past epoch and includes nodes that are no longer validating,
- * so it is not used here. Songbird has no P-chain staking.
+ * so it is not used here.
  *
  * Current WNatDelegationFee deployments (registry is authoritative):
  * Flare 0x5A1fDF4e39201Ef847DDcDca1065a9A2BB007600,
@@ -266,7 +266,7 @@ export async function loadFeeObservations(
   console.info(
     chain.hasValidators
       ? `ℹ️  ${chain.name}: delegation fees read (${providers.length} FTSO identities, ${validatorFees.size} current validators)`
-      : `ℹ️  ${chain.name}: delegation fees read (${providers.length} FTSO identities; no P-chain staking)`,
+      : `ℹ️  ${chain.name}: delegation fees read (${providers.length} FTSO identities)`,
   );
 
   const observations = new Map<string, ListingFeeObservation>();

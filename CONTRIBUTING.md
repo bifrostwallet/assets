@@ -81,7 +81,7 @@ This cap is Bifrost's own listing recommendation. It is not a Flare or Songbird 
 An operator remains `listed: true` when both of these hold:
 
 - The current FTSO/FSP delegation fee is 50% or lower. A fee strictly above 50% is delisted. Exactly 50% may stay listed.
-- On Flare, every validator that is currently validating charges 50% or lower. One validator above the cap delists the whole operator. Validators that are not currently validating are left out of this check. Songbird has no P-chain staking, so only the FTSO/FSP fee applies there.
+- On Flare, every validator that is currently validating charges 50% or lower. One validator above the cap delists the whole operator. Validators that are not currently validating are left out of this check.
 
 20% is the usual fee. A fee below 20% may stay listed. There is no lower bound.
 
