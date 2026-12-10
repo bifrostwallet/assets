@@ -318,7 +318,10 @@
     "logoURL": "https://cdn.jsdelivr.net/gh/bifrostwallet/assets@main/data/providers/eip155-14/0x625598caf40c63eb62860260cfd343d5fa4d88d4/logo.webp",
     "logoHash": "a6b8897db31484129c6307ff708c9b442866f3fd07ccf6e9c3213948276f4150",
     "websiteURL": "https://www.xdrops.live",
-    "links": {},
+    "links": {
+      "x": "https://x.com/XdropsOracle",
+      "telegram": "https://t.me/XdropsOracle"
+    },
     "identityAddress": "0x625598caf40c63eb62860260cfd343d5fa4d88d4",
     "delegationAddress": "0x112b1130bd78b5a520adeace6130151e07a270a7",
     "signingPolicyAddress": "0x725a5766c84ab2f507441eeb200a02a53761182b",
@@ -329,6 +332,7 @@
       "NodeID-B6sAUBEYn2fvHMeUnsUkh1yNrvTzKu8gZ",
       "NodeID-HGNPxSh8dZqCNCmHfMMNWYC8CNQiUwDWK"
     ],
+    "acknowledgedResponsibilities": true,
     "listed": true,
     "managementGroup": false,
     "domainLinked": false,
@@ -2606,6 +2610,53 @@
     "listed": false,
     "managementGroup": false,
     "domainLinked": true,
+    "dualNetwork": false
+  },
+  {
+    "name": "Sepori Capital",
+    "description": "Sepori Capital operates high-performance, institutional-grade blockchain infrastructure supporting the Flare Network. Our proprietary pricing engine delivers precise, reliable FTSO data, strengthening network integrity and supporting consistent rewards for our staking community.",
+    "logoURL": "https://cdn.jsdelivr.net/gh/bifrostwallet/assets@main/data/providers/eip155-14/0x0764a7e344489932c24a556215448390e2aec6a3/logo.webp",
+    "logoHash": "0b74e07357a81b6d520abe1ae03ec62af47dec6977ddfd4423ed95f6054ad731",
+    "websiteURL": "https://sepori.capital",
+    "links": {
+      "x": "https://x.com/SeporiCapital"
+    },
+    "identityAddress": "0x0764a7e344489932c24a556215448390e2aec6a3",
+    "delegationAddress": "0xe38fa98e998a4a983f2f3f2d500cdf7614176ffb",
+    "signingPolicyAddress": "0xc9d3d16722a5c2a0e6ee912e87ce171f5a94c911",
+    "submitAddress": "0xb225c253fa99a1af1b7a3361bbbab3b0d47ff4c1",
+    "submitSignaturesAddress": "0x1541aea5d05c8d9bc07a6c1a375051e8d86b6435",
+    "publicKey": "0x14698a1277e1f97de1cc5fefd5b441c788837c9dea4e1ecbec4c3069bd1b812b060701450cb8bbb29dcc5490928b439686785624818e0a106ccac6f94b38a792",
+    "validators": ["NodeID-EbVN19ijHU4dX4ZtXAcfxrumadX4hovj2"],
+    "acknowledgedResponsibilities": true,
+    "listed": false,
+    "managementGroup": false,
+    "domainLinked": false,
+    "dualNetwork": false
+  },
+  {
+    "name": "Radroot",
+    "description": "Independent Flare data provider and validator operator.",
+    "logoURL": "https://cdn.jsdelivr.net/gh/bifrostwallet/assets@main/data/providers/eip155-14/0xf874e8a9e95d70d3eba6c7c88e5df9e0420526bb/logo.webp",
+    "logoHash": "ad61cb2ebea5a47835f81b660b1186c0e07b203d2954b55dbff2b560ab9d4f5a",
+    "websiteURL": "https://radroot.org",
+    "links": {},
+    "identityAddress": "0xf874e8a9e95d70d3eba6c7c88e5df9e0420526bb",
+    "delegationAddress": "0xfc936989b5bca0bdea6b0f4a184044eb720d86a5",
+    "signingPolicyAddress": "0xda774f67badec57aba10dc0ebb76051ca70b7fc5",
+    "submitAddress": "0x5360cc1d0e82bd5c1053e926e5eef21ec219f589",
+    "submitSignaturesAddress": "0xce37c2e367b057ba1243f88ebf91be744901f5dd",
+    "publicKey": "0x280a3e7fba729fe2018da4b0758942f346964d9c2395fc2d8e90f6ed640162222d7fcc09c0a1728cb3afc76f080da8562d940814f7f6a2c9155bccda53d93295",
+    "validators": [
+      "NodeID-Dgxq3z2yWZK9KmSr3DtwU7iTCcp3TaQXc",
+      "NodeID-DwsTFgCHxtg1FB7Uo7b9CVyVY9g2JRvTj",
+      "NodeID-EFrkDEDR5e1BKWZBxsf3ucrhX9SFs16Cd",
+      "NodeID-PvoESzorptfvdheBzTN273YuMatKuJgVn"
+    ],
+    "acknowledgedResponsibilities": true,
+    "listed": false,
+    "managementGroup": false,
+    "domainLinked": false,
     "dualNetwork": false
   }
 ]

@@ -1,0 +1,22 @@
+{
+  "name": "Sepori Capital",
+  "description": "Sepori Capital operates high-performance, institutional-grade blockchain infrastructure supporting the Flare Network. Our proprietary pricing engine delivers precise, reliable FTSO data, strengthening network integrity and supporting consistent rewards for our staking community.",
+  "logoURL": "providers/eip155-14/0x0764a7e344489932c24a556215448390e2aec6a3/logo.webp",
+  "logoHash": "0b74e07357a81b6d520abe1ae03ec62af47dec6977ddfd4423ed95f6054ad731",
+  "websiteURL": "https://sepori.capital",
+  "links": {
+    "x": "https://x.com/SeporiCapital"
+  },
+  "identityAddress": "0x0764a7e344489932c24a556215448390e2aec6a3",
+  "delegationAddress": "0xe38fa98e998a4a983f2f3f2d500cdf7614176ffb",
+  "signingPolicyAddress": "0xc9d3d16722a5c2a0e6ee912e87ce171f5a94c911",
+  "submitAddress": "0xb225c253fa99a1af1b7a3361bbbab3b0d47ff4c1",
+  "submitSignaturesAddress": "0x1541aea5d05c8d9bc07a6c1a375051e8d86b6435",
+  "publicKey": "0x14698a1277e1f97de1cc5fefd5b441c788837c9dea4e1ecbec4c3069bd1b812b060701450cb8bbb29dcc5490928b439686785624818e0a106ccac6f94b38a792",
+  "validators": ["NodeID-EbVN19ijHU4dX4ZtXAcfxrumadX4hovj2"],
+  "acknowledgedResponsibilities": true,
+  "listed": false,
+  "managementGroup": false,
+  "domainLinked": false,
+  "dualNetwork": false
+}

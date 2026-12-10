@@ -1,0 +1,25 @@
+{
+  "name": "Radroot",
+  "description": "Independent Flare data provider and validator operator.",
+  "logoURL": "providers/eip155-14/0xf874e8a9e95d70d3eba6c7c88e5df9e0420526bb/logo.webp",
+  "logoHash": "ad61cb2ebea5a47835f81b660b1186c0e07b203d2954b55dbff2b560ab9d4f5a",
+  "websiteURL": "https://radroot.org",
+  "links": {},
+  "identityAddress": "0xf874e8a9e95d70d3eba6c7c88e5df9e0420526bb",
+  "delegationAddress": "0xfc936989b5bca0bdea6b0f4a184044eb720d86a5",
+  "signingPolicyAddress": "0xda774f67badec57aba10dc0ebb76051ca70b7fc5",
+  "submitAddress": "0x5360cc1d0e82bd5c1053e926e5eef21ec219f589",
+  "submitSignaturesAddress": "0xce37c2e367b057ba1243f88ebf91be744901f5dd",
+  "publicKey": "0x280a3e7fba729fe2018da4b0758942f346964d9c2395fc2d8e90f6ed640162222d7fcc09c0a1728cb3afc76f080da8562d940814f7f6a2c9155bccda53d93295",
+  "validators": [
+    "NodeID-Dgxq3z2yWZK9KmSr3DtwU7iTCcp3TaQXc",
+    "NodeID-DwsTFgCHxtg1FB7Uo7b9CVyVY9g2JRvTj",
+    "NodeID-EFrkDEDR5e1BKWZBxsf3ucrhX9SFs16Cd",
+    "NodeID-PvoESzorptfvdheBzTN273YuMatKuJgVn"
+  ],
+  "acknowledgedResponsibilities": true,
+  "listed": false,
+  "managementGroup": false,
+  "domainLinked": false,
+  "dualNetwork": false
+}

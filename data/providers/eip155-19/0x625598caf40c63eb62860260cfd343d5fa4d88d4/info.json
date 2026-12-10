@@ -4,7 +4,10 @@
   "logoURL": "providers/eip155-19/0x625598caf40c63eb62860260cfd343d5fa4d88d4/logo.webp",
   "logoHash": "a6b8897db31484129c6307ff708c9b442866f3fd07ccf6e9c3213948276f4150",
   "websiteURL": "https://www.xdrops.live",
-  "links": {},
+  "links": {
+    "x": "https://x.com/XdropsOracle",
+    "telegram": "https://t.me/XdropsOracle"
+  },
   "identityAddress": "0x625598caf40c63eb62860260cfd343d5fa4d88d4",
   "delegationAddress": "0x2d3bde536ad297f2ea74965f02c9e42f4780fb6a",
   "signingPolicyAddress": "0xb4d13ca9e17c52d61ffc06c2bc75e3a751517b4b",
@@ -12,6 +15,7 @@
   "submitSignaturesAddress": "0x898c46bf51bd9a241b6b7d8a99089c954ccece60",
   "publicKey": "0x2ed3380b8ee9e4a749af5613593c6945cb1b44ded98e1c486cf442cc8a21575f1f963f15b0b0c5748b917d7347110f6ec4cf676e0902bf362ff731e4d42e942a",
   "validators": [],
+  "acknowledgedResponsibilities": true,
   "listed": true,
   "managementGroup": true,
   "domainLinked": false,
