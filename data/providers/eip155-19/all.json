@@ -582,7 +582,7 @@
     "validators": [],
     "listed": true,
     "managementGroup": true,
-    "domainLinked": false,
+    "domainLinked": true,
     "dualNetwork": true,
     "firstTransaction": {
       "hash": "0xa7da6297e5822a3a49132efed91ec5ec72f5939f4a13f67d0fed89b80c657a93",
