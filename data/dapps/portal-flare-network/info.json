@@ -3,6 +3,6 @@
   "description": "Flare Portal lets users manage FLR and SGB, wrap and delegate them to FTSO data providers, and take part in governance voting.",
   "url": "https://portal.flare.network",
   "logoURL": "dapps/portal-flare-network/logo.webp",
-  "logoHash": "2486ef09247c050a29767c531f8aa2dad05d39b9601c4b9c886a3d3b3c8c6db3",
+  "logoHash": "e79b1804575106fd4b67609962ac3ab0605e37f4755da073e80511f5c2c7bf6f",
   "chains": ["eip155:14", "eip155:19"]
 }
