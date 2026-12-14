@@ -67,11 +67,11 @@ describe("contract catalog", { concurrency: false }, () => {
     assert.equal(count("nft-marketplace"), 19);
     assert.equal(count("governance"), 0);
     assert.equal(count("fassets"), 25);
-    assert.equal(count("rewards"), 11);
+    assert.equal(count("rewards"), 20);
     assert.equal(count("exchange"), 156);
     assert.equal(count("burn"), 24);
     assert.equal(count("other"), 23);
-    assert.equal(all.length, 530);
+    assert.equal(all.length, 539);
     const logoByProject = new Map<string, string>();
     let withoutProject = 0;
     for (const contract of all) {
@@ -118,7 +118,7 @@ describe("contract catalog", { concurrency: false }, () => {
         else assert.equal(contract.logoHash, previous, contract.project);
       }
     }
-    assert.equal(logoByProject.size, 39);
+    assert.equal(logoByProject.size, 40);
     assert.equal(withoutProject, 175);
     for (const category of CONTRACT_CATEGORIES) {
       assert.equal(CONTRACT_CATEGORY_LABELS[category].length > 0, true);
@@ -161,7 +161,7 @@ describe("contract catalog", { concurrency: false }, () => {
     const upshift = getContract("eip155:14", "0x373D7d201C8134D4a2f7b5c63560da217e3dEA28");
     assert.equal(upshift?.contractName, "FXRP Vault");
     assert.equal(upshift?.category, "vault");
-    assert.equal(getContracts("eip155:14").length, 84);
+    assert.equal(getContracts("eip155:14").length, 93);
     assert.equal(getContracts("eip155:19").length, 27);
 
     assert.equal(getContract("eip155:14", "0x1D80c49BbBCd1C0911346656B529DF9E5c2F783d"), null);
