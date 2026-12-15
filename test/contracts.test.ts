@@ -60,7 +60,7 @@ describe("contract catalog", { concurrency: false }, () => {
     assert.equal(count("bridge"), 47);
     assert.equal(count("lending"), 59);
     assert.equal(count("staking"), 1);
-    assert.equal(count("vault"), 6);
+    assert.equal(count("vault"), 5);
     assert.equal(count("yield-trading"), 8);
     assert.equal(count("perpetuals"), 3);
     assert.equal(count("predictions"), 0);
@@ -70,7 +70,7 @@ describe("contract catalog", { concurrency: false }, () => {
     assert.equal(count("rewards"), 21);
     assert.equal(count("exchange"), 156);
     assert.equal(count("burn"), 24);
-    assert.equal(count("other"), 23);
+    assert.equal(count("other"), 24);
     assert.equal(all.length, 541);
     const logoByProject = new Map<string, string>();
     let withoutProject = 0;
