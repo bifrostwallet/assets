@@ -1,0 +1,9 @@
+{
+  "name": "Strada Yield USD",
+  "symbol": "strada1",
+  "decimals": 6,
+  "address": "0x9526fee8f8378ce3e02ffdcd0f9c4c5c50f78900",
+  "coingeckoId": null,
+  "logoURL": "tokens/eip155-1/0x9526fee8f8378ce3e02ffdcd0f9c4c5c50f78900/logo.webp",
+  "logoHash": "8cf6ac594c1b6721baad689356223dee7078c2c3a7d585bc0f8dc2b3cb5fff5d"
+}
