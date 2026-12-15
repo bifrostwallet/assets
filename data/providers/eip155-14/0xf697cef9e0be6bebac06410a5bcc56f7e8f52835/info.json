@@ -12,7 +12,7 @@
   "submitSignaturesAddress": "0xc91cbc0fc8a47cd81d2c4ae9c8e576884b821081",
   "publicKey": "0x015ee503822b2c17e8f6685d6f6effd58794e1d4834bed0137a5cb256b9d5ecc1e30b2bba4a91ce32a8de8fa4c55314c0ac6c32dadfdbc934ddaeee3bf6a660d",
   "validators": ["NodeID-9fsCXCFJ7hzgsGK4FVpuNt1FVjJ9ScfVU"],
-  "listed": true,
+  "listed": false,
   "managementGroup": false,
   "domainLinked": false,
   "dualNetwork": false,
