@@ -3,8 +3,10 @@
   "description": "Flare network signal provider. Beaconing since inception",
   "logoURL": "providers/eip155-14/0x3cfd132642356730341221f8e52cce82cf10caa9/logo.webp",
   "logoHash": "a0d5ab6c21fa6313193cd19ab1f1a5ffed7735937d7bfae4fe38f62b5799d948",
-  "websiteURL": "https://flarebeacon.xyz",
-  "links": {},
+  "websiteURL": "https://flarebeacon.xyz/",
+  "links": {
+    "x": "https://x.com/FlareBeaconFtso"
+  },
   "identityAddress": "0x3cfd132642356730341221f8e52cce82cf10caa9",
   "delegationAddress": "0xdd33ba13f32c90d678422251b52b005335fb7a4c",
   "signingPolicyAddress": "0x644c70e36168b8a922aecaddae38c95d40403e3a",
@@ -15,6 +17,7 @@
     "NodeID-CrsvTSFLB8G3ziPaVjgH1pj8NQxSZkECD",
     "NodeID-Fvr7jSqNdueYRthVBp2qVWdAgw3tQzjxa"
   ],
+  "acknowledgedResponsibilities": true,
   "listed": true,
   "managementGroup": true,
   "domainLinked": false,
