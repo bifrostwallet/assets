@@ -1,0 +1,9 @@
+{
+  "name": "Enigma ONE USD",
+  "symbol": "oneUSD",
+  "decimals": 6,
+  "address": "0xbfda6fb6e61bdeb2a2ce3befebbd4939d0d828aa",
+  "coingeckoId": null,
+  "logoURL": "tokens/eip155-1/0xbfda6fb6e61bdeb2a2ce3befebbd4939d0d828aa/logo.webp",
+  "logoHash": "3efe550bc7b34a0b56c349a6d20a0dc5bbecda480c926093af748182359ad5cf"
+}

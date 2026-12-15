@@ -1,0 +1,9 @@
+{
+  "name": "Ember Hilbert BTC",
+  "symbol": "hBTC",
+  "decimals": 8,
+  "address": "0x9c2dcdbdb3f0a0f628d1112bbcabd9ae75353df3",
+  "coingeckoId": "syntetika-bitcoin",
+  "logoURL": "tokens/eip155-8453/0x9c2dcdbdb3f0a0f628d1112bbcabd9ae75353df3/logo.webp",
+  "logoHash": "de28d547c6788f9c1ae52342dbc30d7af97f9bc54e119dccac17568e2f74348f"
+}
