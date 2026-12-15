@@ -1069,9 +1069,11 @@
     "name": "Flare Beacon",
     "description": "Songbird network signal provider. Beaconing since inception",
     "logoURL": "https://cdn.jsdelivr.net/gh/bifrostwallet/assets@main/data/providers/eip155-19/0x44eb776cd95ae59b2eda2ce354557427361e75da/logo.webp",
-    "logoHash": "a0d5ab6c21fa6313193cd19ab1f1a5ffed7735937d7bfae4fe38f62b5799d948",
-    "websiteURL": "https://flarebeacon.xyz",
-    "links": {},
+    "logoHash": "66fd421fdb151a9005791966f94c6702869a76122bf9b3150ff9a5aa12ffa80b",
+    "websiteURL": "https://flarebeacon.xyz/",
+    "links": {
+      "x": "https://x.com/FlareBeaconFtso"
+    },
     "identityAddress": "0x44eb776cd95ae59b2eda2ce354557427361e75da",
     "delegationAddress": "0x633ce03ea66d910c15869e1552fdccc2bf9aad87",
     "signingPolicyAddress": "0x91abe8c9b87c7d48f4fd70af31e418ce6d336896",
@@ -1079,6 +1081,7 @@
     "submitSignaturesAddress": "0xd8659e7ef5d329509bcefcad0b6d6b3622bc49c7",
     "publicKey": "0x022d6391aceb4cc55efcb5a17e96f49931c32ee271832aa6b024ef0223cccc6b12cbf13b2eb7431ef6c24548977d6e8a25f135aae18f311343d2749bb73cdf46",
     "validators": [],
+    "acknowledgedResponsibilities": true,
     "listed": true,
     "managementGroup": true,
     "domainLinked": false,
@@ -1293,7 +1296,7 @@
     "name": "Burst FTSO",
     "description": "We strive to provide the best signals possible. Decentralization is extremely important to us, with this FTSO we will be helping the Songbird blockchain achieve this.",
     "logoURL": "https://cdn.jsdelivr.net/gh/bifrostwallet/assets@main/data/providers/eip155-19/0x121c651710217239592a169b9f7d1038ad53446d/logo.webp",
-    "logoHash": "e92e972ccf0fc89cf03d11be8459f51ea5b327111b714b259d36fc0405b83513",
+    "logoHash": "ca0705024730e5844b438484b704cafb6dc8f2f59e7e829a277c70de7cec2488",
     "websiteURL": "https://burstlabs.io",
     "links": {
       "x": "https://x.com/BurstLabs_io"
