@@ -1,10 +1,12 @@
 {
   "name": "Solarius",
-  "description": "Solarius Flare Time Series Oracle provides accurate data from advanced algorithms using our reliable and robust hardware.",
+  "description": "Solarius delivers fast, accurate Flare price data, powered by our own algorithms and dedicated infrastructure that keeps running around the clock",
   "logoURL": "providers/eip155-14/0x7a1259118f5be97afcaea3adb16f77a3944a9f85/logo.webp",
   "logoHash": "9940a186193b49d9609ca39954a2a0d6b5d2b222c9bc7a8d6b242db39e739c4c",
   "websiteURL": "https://www.solarius.io/ftso",
-  "links": {},
+  "links": {
+    "x": "https://x.com/solariusftso"
+  },
   "identityAddress": "0x7a1259118f5be97afcaea3adb16f77a3944a9f85",
   "delegationAddress": "0x8863ead675dff5cf260d5fdc079d50996d1f3cd4",
   "signingPolicyAddress": "0x0a0a5aa956df00a0a6d83a72fe61c930eadebe5b",
@@ -15,6 +17,7 @@
     "NodeID-2q436GJKA5faTceNaAbu7CYxftv3K8fS4",
     "NodeID-EGuZpWWQEmBYcx9atH41LuHy8h4KxxME"
   ],
+  "acknowledgedResponsibilities": true,
   "listed": true,
   "managementGroup": true,
   "domainLinked": true,

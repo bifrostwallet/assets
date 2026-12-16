@@ -4,7 +4,9 @@
   "logoURL": "providers/eip155-19/0x1cbf078705c907510fdb711cf3c6e9b8e583f156/logo.webp",
   "logoHash": "9940a186193b49d9609ca39954a2a0d6b5d2b222c9bc7a8d6b242db39e739c4c",
   "websiteURL": "https://www.solarius.io/ftso",
-  "links": {},
+  "links": {
+    "x": "https://x.com/solariusftso"
+  },
   "identityAddress": "0x1cbf078705c907510fdb711cf3c6e9b8e583f156",
   "delegationAddress": "0x6c6b3560704da8a2c33b1bb00e88ba343807e565",
   "signingPolicyAddress": "0x53bce8b63c3357717d87a816e3414e2103a85d27",
@@ -12,6 +14,7 @@
   "submitSignaturesAddress": "0xe8d23036eea8c64a05eb5cbe919c4fdfaecda5fb",
   "publicKey": "0x17373b729a384e6074f85eaabd9042d72bf056835ad1a2f02a20c980e392fc990d43b5b3ddb44a62e10a5898098f3adcfdb6a667f07c4ea3e6dada94877500d9",
   "validators": [],
+  "acknowledgedResponsibilities": true,
   "listed": true,
   "managementGroup": true,
   "domainLinked": true,
