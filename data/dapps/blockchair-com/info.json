@@ -1,0 +1,8 @@
+{
+  "title": "Blockchair",
+  "description": "Blockchair is a block explorer for Dogecoin and other chains, for looking up addresses, transactions and blocks.",
+  "url": "https://blockchair.com/dogecoin",
+  "logoURL": "dapps/blockchair-com/logo.webp",
+  "logoHash": "d57503cc99c32c95cfd4f397ad6a7c9dabffbdb090f06da5a9bdc675e5310789",
+  "chains": ["bip122:1a91e3dace36e2be3bf030a65679fe82"]
+}

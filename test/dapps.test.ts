@@ -30,6 +30,7 @@ const VALID_CAIP2 = new Set<string>(DAPP_CHAIN_IDS);
 
 /** Chains confirmed from each project's own docs, kept to DAPP_CHAINS. */
 const CONFIRMED_CHAINS: Record<string, readonly string[]> = {
+  "blockchair-com": ["bip122:1a91e3dace36e2be3bf030a65679fe82"],
   "flare-explorer-flare-network": ["eip155:14"],
   "songbird-explorer-flare-network": ["eip155:19"],
   "flare-systems-explorer-flare-network": ["eip155:14"],
@@ -249,6 +250,7 @@ describe("curated dapps", () => {
           "hyperevmscan-io",
           "mempool-space",
           "litecoinspace-org",
+          "blockchair-com",
         ],
         [
           "nortso-xyz",
