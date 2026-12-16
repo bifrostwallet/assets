@@ -1,0 +1,8 @@
+{
+  "title": "Mempool",
+  "description": "Mempool is an open-source Bitcoin explorer for looking up addresses, transactions, blocks and fee rates.",
+  "url": "https://mempool.space",
+  "logoURL": "dapps/mempool-space/logo.webp",
+  "logoHash": "ecb8d3ebe9b789b25960b61c1c517c37b5351554e36434bfc6109538fea5dbd8",
+  "chains": ["bip122:000000000019d6689c085ae165831e93"]
+}

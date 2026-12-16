@@ -1,0 +1,8 @@
+{
+  "title": "Arbiscan",
+  "description": "Arbiscan is the block explorer for Arbitrum One, for looking up addresses, transactions, tokens and smart contracts.",
+  "url": "https://arbiscan.io",
+  "logoURL": "dapps/arbiscan-io/logo.webp",
+  "logoHash": "6b030bade12c43aecd78e8c778e487d11272c9f35ff739be3b30a98b07a27b7c",
+  "chains": ["eip155:42161"]
+}

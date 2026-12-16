@@ -1,0 +1,8 @@
+{
+  "title": "XRPL Explorer",
+  "description": "XRPL Explorer is the open-source XRP Ledger explorer for looking up ledgers, accounts, transactions and validators.",
+  "url": "https://livenet.xrpl.org",
+  "logoURL": "dapps/livenet-xrpl-org/logo.webp",
+  "logoHash": "f22009c34620e13c26e59443e97c4ea28c591014cb286a7f5d17b5f8b0128cc1",
+  "chains": ["xrpl:0"]
+}

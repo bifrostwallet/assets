@@ -1,0 +1,8 @@
+{
+  "title": "XRPSCAN",
+  "description": "XRPSCAN is an XRP Ledger explorer for looking up accounts, transactions, tokens, NFTs and amendments.",
+  "url": "https://xrpscan.com",
+  "logoURL": "dapps/xrpscan-com/logo.webp",
+  "logoHash": "847aae8434ae3c53d176ddeae14a1f8f729abf1c86ace6d80ac1f946b37f42f6",
+  "chains": ["xrpl:0"]
+}

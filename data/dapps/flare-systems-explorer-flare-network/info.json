@@ -1,0 +1,8 @@
+{
+  "title": "Flare Systems Explorer",
+  "description": "Flare Systems Explorer shows Flare protocol data such as voting rounds, signing policies, rewards and data providers.",
+  "url": "https://flare-systems-explorer.flare.network",
+  "logoURL": "dapps/flare-systems-explorer-flare-network/logo.webp",
+  "logoHash": "b12926efe7aaf5bae3ff5e687c89e24c4e2bf38db65e5c9ff365a5e93922f711",
+  "chains": ["eip155:14"]
+}

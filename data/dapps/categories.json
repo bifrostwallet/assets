@@ -47,6 +47,31 @@
     "dapps": []
   },
   {
+    "id": "explorers",
+    "label": "Explorers",
+    "dapps": [
+      "flare-explorer-flare-network",
+      "songbird-explorer-flare-network",
+      "flare-systems-explorer-flare-network",
+      "songbird-systems-explorer-flare-network",
+      "flaremetrics-io",
+      "xrpscan-com",
+      "bithomp-com",
+      "livenet-xrpl-org",
+      "etherscan-io",
+      "bscscan-com",
+      "polygonscan-com",
+      "arbiscan-io",
+      "optimistic-etherscan-io",
+      "basescan-org",
+      "xdcscan-com",
+      "hyperevmscan-io",
+      "mempool-space",
+      "litecoinspace-org",
+      "blockchair-com"
+    ]
+  },
+  {
     "id": "other",
     "label": "Other",
     "dapps": [
@@ -57,8 +82,7 @@
       "bifrostwallet-com",
       "xrptoolkit-com",
       "flare-network",
-      "fsa-flare-network",
-      "bithomp-com"
+      "fsa-flare-network"
     ]
   }
 ]
