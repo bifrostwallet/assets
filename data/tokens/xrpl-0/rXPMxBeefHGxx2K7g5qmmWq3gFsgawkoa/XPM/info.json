@@ -1,0 +1,9 @@
+{
+  "name": "XPMarket",
+  "symbol": "XPM",
+  "issuer": "rXPMxBeefHGxx2K7g5qmmWq3gFsgawkoa",
+  "currency": "XPM",
+  "coingeckoId": null,
+  "logoURL": "tokens/xrpl-0/rXPMxBeefHGxx2K7g5qmmWq3gFsgawkoa/XPM/logo.webp",
+  "logoHash": "107881897adfb36f81f1be99081b41da556e6c4bb335ffb4ac5a8c514f8f477f"
+}
