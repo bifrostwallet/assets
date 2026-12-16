@@ -234,6 +234,7 @@ export const DAPP_CATEGORIES = [
   "marketplaces",
   "social",
   "games",
+  "explorers",
   "other",
 ] as const;
 
@@ -249,6 +250,7 @@ export const DAPP_CATEGORY_LABELS: Record<DappCategory, string> = {
   marketplaces: "Marketplaces",
   social: "Social",
   games: "Games",
+  explorers: "Explorers",
   other: "Other",
 };
 

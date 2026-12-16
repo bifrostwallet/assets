@@ -1,0 +1,8 @@
+{
+  "title": "Flare Metrics",
+  "description": "Flare Metrics is an analytics site for Flare with data on FTSO providers, validators and FAssets.",
+  "url": "https://flaremetrics.io",
+  "logoURL": "dapps/flaremetrics-io/logo.webp",
+  "logoHash": "1ee30a8bbb08710aba3b5e71a37d27aedb46c31ecc5e66f7e982d48c1d65e5eb",
+  "chains": ["eip155:14"]
+}

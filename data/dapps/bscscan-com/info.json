@@ -1,0 +1,8 @@
+{
+  "title": "BscScan",
+  "description": "BscScan is the block explorer for BNB Smart Chain, for looking up addresses, transactions, tokens and smart contracts.",
+  "url": "https://bscscan.com",
+  "logoURL": "dapps/bscscan-com/logo.webp",
+  "logoHash": "0233ec017d5e3c324907f273df6cdee97000af0dcc9a861f521ea7bde125d5ab",
+  "chains": ["eip155:56"]
+}

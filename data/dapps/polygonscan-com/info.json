@@ -1,0 +1,8 @@
+{
+  "title": "PolygonScan",
+  "description": "PolygonScan is the block explorer for Polygon, for looking up addresses, transactions, tokens and smart contracts.",
+  "url": "https://polygonscan.com",
+  "logoURL": "dapps/polygonscan-com/logo.webp",
+  "logoHash": "abf31f081b9f404cda5b2ad1813cf636353d694625968ef44bca3e736792bf62",
+  "chains": ["eip155:137"]
+}

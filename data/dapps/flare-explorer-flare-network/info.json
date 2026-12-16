@@ -1,0 +1,8 @@
+{
+  "title": "Flare Explorer",
+  "description": "Flare Explorer is the official block explorer for Flare, for looking up addresses, transactions, tokens and smart contracts.",
+  "url": "https://flare-explorer.flare.network",
+  "logoURL": "dapps/flare-explorer-flare-network/logo.webp",
+  "logoHash": "b12926efe7aaf5bae3ff5e687c89e24c4e2bf38db65e5c9ff365a5e93922f711",
+  "chains": ["eip155:14"]
+}

@@ -1,0 +1,8 @@
+{
+  "title": "Litecoin Space",
+  "description": "Litecoin Space is an open-source Litecoin explorer for looking up addresses, transactions, blocks and fee rates.",
+  "url": "https://litecoinspace.org",
+  "logoURL": "dapps/litecoinspace-org/logo.webp",
+  "logoHash": "e11200361afa8637a2f6c8a601711837123f868cdaf9dc19bd0957d0f3db07de",
+  "chains": ["bip122:12a765e31ffd4059bada1e25190f6e98"]
+}
