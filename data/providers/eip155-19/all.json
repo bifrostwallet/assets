@@ -507,7 +507,7 @@
     "acknowledgedResponsibilities": true,
     "listed": false,
     "managementGroup": true,
-    "domainLinked": true,
+    "domainLinked": false,
     "dualNetwork": true,
     "firstTransaction": {
       "hash": "0x9a389ba5407c7c72c86413f0a7aff53f5081f5efc5ae65eda131f1790299c20a",
@@ -903,7 +903,7 @@
     "validators": [],
     "listed": true,
     "managementGroup": true,
-    "domainLinked": false,
+    "domainLinked": true,
     "dualNetwork": true,
     "firstTransaction": {
       "hash": "0x18eff6ee35e0a1b0320882dec677042a73b709dbd1792fe70e514eb4e3413cf0",
