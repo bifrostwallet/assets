@@ -8,7 +8,7 @@ import { isMain } from "../isMain.js";
 import { duplicateSymbolErrors, listEvmSymbolUses } from "../tokenSymbols.js";
 import {
   type EvmToken,
-  isBip122ChainPath,
+  isNativeOnlyChainPath,
   listTokenChainPaths,
   listTokenDirs,
   loadEvmToken,
@@ -209,7 +209,7 @@ function checkLogoFile(label: string, dir: string, logoURL: string, report: Chec
   }
 }
 
-/** Native coin on a chain without contract tokens (bip122) or beside XRPL issued tokens. */
+/** Native coin on a native-only chain (bip122, XRP Ledger Testnet) or beside XRPL issued tokens. */
 function checkNativeOnlyEntry(chainPath: string, dir: string, report: CheckReport): void {
   const info = loadEvmToken(path.join(dir, "info.json"));
   if (info.address !== null) {
@@ -350,10 +350,10 @@ async function checkTokens(): Promise<void> {
     }
 
     for (const { dirName, dir } of listTokenDirs(chainPath)) {
-      if (isBip122ChainPath(chainPath)) {
+      if (isNativeOnlyChainPath(chainPath)) {
         report.checked += 1;
         if (dirName !== NATIVE_TOKEN_DIR) {
-          report.schemaErrors.push(`${chainPath}/${dirName}: bip122 chains hold only native`);
+          report.schemaErrors.push(`${chainPath}/${dirName}: this chain holds only native`);
           continue;
         }
         checkNativeOnlyEntry(chainPath, dir, report);
