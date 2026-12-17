@@ -709,6 +709,7 @@
     "submitSignaturesAddress": "0xe8c7a135f1005eb66b135075a3ef9106b4da5c4f",
     "publicKey": "0x0c44f245cb3a0d3d8c657507336da03a0fb9130c01353300f561125670088421292a8812432510ea25db4d8bae2a7f2912856a235f8aef481ee627653698ee5f",
     "validators": [],
+    "acknowledgedResponsibilities": true,
     "listed": true,
     "managementGroup": true,
     "domainLinked": false,
@@ -817,11 +818,13 @@
   },
   {
     "name": "EvolveFTSO",
-    "description": "EvolveFTSO is a reliable data provider, run by a team providing continuous improvements to produce the best results",
+    "description": "Evolve has been a Flare data provider since the network's earliest days. We aim to provide dependable service and we are always looking to improve",
     "logoURL": "https://cdn.jsdelivr.net/gh/bifrostwallet/assets@main/data/providers/eip155-19/0x89f7498a8db97ff7d8ef323e480cb18db44a1309/logo.webp",
     "logoHash": "c638bc9c1929b3069bbe18c67af07271174dfcd63bba3f9fcdb616b2770c0f99",
     "websiteURL": "https://evolveftso.com",
-    "links": {},
+    "links": {
+      "x": "https://x.com/evolveftso"
+    },
     "identityAddress": "0x89f7498a8db97ff7d8ef323e480cb18db44a1309",
     "delegationAddress": "0x0f80af5b905a9a34f69e74412c4a00b231d26daa",
     "signingPolicyAddress": "0x0e879d2836196f9bb212eaa5d6b206fa633a8370",
@@ -829,6 +832,7 @@
     "submitSignaturesAddress": "0xdeb6752c4120e1ee876ef39a3034c146fae189f8",
     "publicKey": "0x09527f5f57482741588df7c7ece2801b77497a50c525983d20121c08259f60a210582db660b71b08db2eb6c6059561358f63c44db072a64c2aededdf3ded9428",
     "validators": [],
+    "acknowledgedResponsibilities": true,
     "listed": true,
     "managementGroup": true,
     "domainLinked": false,

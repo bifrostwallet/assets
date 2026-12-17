@@ -403,11 +403,13 @@
   },
   {
     "name": "EvolveFTSO",
-    "description": "EvolveFTSO is a reliable data provider, run by a team providing continuous improvements to produce the best results",
+    "description": "Evolve has been a Flare data provider since the network's earliest days. We aim to provide dependable services, and we are always looking to improve",
     "logoURL": "https://cdn.jsdelivr.net/gh/bifrostwallet/assets@main/data/providers/eip155-14/0xc841535773feba1e53c09eb1e8890ebea0208d89/logo.webp",
     "logoHash": "c638bc9c1929b3069bbe18c67af07271174dfcd63bba3f9fcdb616b2770c0f99",
     "websiteURL": "https://evolveftso.com",
-    "links": {},
+    "links": {
+      "x": "https://x.com/evolveftso"
+    },
     "identityAddress": "0xc841535773feba1e53c09eb1e8890ebea0208d89",
     "delegationAddress": "0x9b5f4a2177135a2a6dc83893d5d58e684419ab24",
     "signingPolicyAddress": "0x6b7e0dc15d9cd1b9f5a1a57dd27e93fe7aacb392",
@@ -415,6 +417,7 @@
     "submitSignaturesAddress": "0x0d4a46925d0e362d54c4385da3ad044ecad4ada4",
     "publicKey": "0x01b63299e16276bd15584dce2fd30877858fff93aaa091777bcf0cd991a590a003e303d0acd58edb4277985deda9abd3dc3a8249be314ecf1c73dcae99f4a349",
     "validators": ["NodeID-FXJQRCN2nEqBYVsorBS5WHriwihjzv7G6"],
+    "acknowledgedResponsibilities": true,
     "listed": true,
     "managementGroup": true,
     "domainLinked": false,
@@ -824,6 +827,7 @@
     "submitSignaturesAddress": "0x35ff32091e08d50a02e42bfc5fffb60ea1427f99",
     "publicKey": "0x2bc547e4bcee5dc3a8dfdcdb43f1b69897615ed018f25467ca38c114345b84a60736cfd7d683edfb6ed042c0213a03eee7669ce36f48fac85dc5f1b008c3414a",
     "validators": ["NodeID-JFiAG1SiqUFh3EnkY8oXcXUg8RuT2guZp"],
+    "acknowledgedResponsibilities": true,
     "listed": true,
     "managementGroup": true,
     "domainLinked": false,
