@@ -17,8 +17,12 @@ const EVM_ADDRESS = /^0x[0-9a-f]{40}$/;
  */
 const BIP122_CHAIN_PATH = /^bip122-[0-9a-f]{32}$/;
 
-export function isBip122ChainPath(chainPath: string): boolean {
-  return BIP122_CHAIN_PATH.test(chainPath);
+/** XRP Ledger Testnet, CAIP-2 `xrpl:1`. Its issued tokens are not curated. */
+export const XRPL_TESTNET_CHAIN_PATH = "xrpl-1";
+
+/** Chains whose only entry is `native`: bip122 chains and XRP Ledger Testnet. */
+export function isNativeOnlyChainPath(chainPath: string): boolean {
+  return BIP122_CHAIN_PATH.test(chainPath) || chainPath === XRPL_TESTNET_CHAIN_PATH;
 }
 const LOGO_HASH_RE = /^[0-9a-f]{64}$/;
 
@@ -74,7 +78,7 @@ export function listTokenChainPaths(root = process.cwd()): string[] {
         e.isDirectory() &&
         (e.name.startsWith("eip155-") ||
           e.name === XRPL_MAINNET_CHAIN_PATH ||
-          isBip122ChainPath(e.name)),
+          isNativeOnlyChainPath(e.name)),
     )
     .map((e) => e.name)
     .sort();

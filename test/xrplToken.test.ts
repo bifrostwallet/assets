@@ -3,7 +3,12 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { describe, test } from "node:test";
-import { listTokenChainPaths } from "../src/tokens.js";
+import {
+  isNativeOnlyChainPath,
+  listTokenChainPaths,
+  listTokenDirs,
+  XRPL_TESTNET_CHAIN_PATH,
+} from "../src/tokens.js";
 import { isValidImage } from "../src/validate.js";
 import {
   decodeXrplCurrency,
@@ -118,5 +123,17 @@ describe("XRPL mainnet catalog", () => {
         `${issuerDir}/${currencyDir}: ${(image.errors ?? []).join("; ")}`,
       );
     }
+  });
+});
+
+describe("XRP Ledger Testnet catalog", () => {
+  test("xrpl-1 is a token chain that holds only its native coin", () => {
+    assert.ok(listTokenChainPaths().includes(XRPL_TESTNET_CHAIN_PATH));
+    assert.ok(isNativeOnlyChainPath(XRPL_TESTNET_CHAIN_PATH));
+    assert.equal(isNativeOnlyChainPath(XRPL_MAINNET_CHAIN_PATH), false);
+    assert.deepEqual(
+      listTokenDirs(XRPL_TESTNET_CHAIN_PATH).map(({ dirName }) => dirName),
+      [NATIVE_TOKEN_DIR],
+    );
   });
 });
