@@ -17,7 +17,7 @@
   "acknowledgedResponsibilities": true,
   "listed": false,
   "managementGroup": true,
-  "domainLinked": false,
+  "domainLinked": true,
   "dualNetwork": true,
   "firstTransaction": {
     "hash": "0x9a389ba5407c7c72c86413f0a7aff53f5081f5efc5ae65eda131f1790299c20a",

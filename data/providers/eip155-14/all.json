@@ -78,7 +78,7 @@
     "acknowledgedResponsibilities": true,
     "listed": true,
     "managementGroup": false,
-    "domainLinked": false,
+    "domainLinked": true,
     "dualNetwork": true,
     "firstTransaction": {
       "hash": "0x34f0288883116065f96825fab520dc6c03f49a1c23d7c6690c331c60b658c881",
@@ -417,7 +417,7 @@
     "validators": ["NodeID-FXJQRCN2nEqBYVsorBS5WHriwihjzv7G6"],
     "listed": true,
     "managementGroup": true,
-    "domainLinked": false,
+    "domainLinked": true,
     "dualNetwork": true,
     "firstTransaction": {
       "hash": "0x8cb1f9330e67386c2e479a663121b4a673273da169f7c275533f58d1f14fa11c",
@@ -636,7 +636,7 @@
     "acknowledgedResponsibilities": true,
     "listed": true,
     "managementGroup": true,
-    "domainLinked": false,
+    "domainLinked": true,
     "dualNetwork": true,
     "firstTransaction": {
       "hash": "0xbdfae86508259344e415c164886e9362547bebb99fb44c391385c3936e846277",
@@ -826,7 +826,7 @@
     "validators": ["NodeID-JFiAG1SiqUFh3EnkY8oXcXUg8RuT2guZp"],
     "listed": true,
     "managementGroup": true,
-    "domainLinked": false,
+    "domainLinked": true,
     "dualNetwork": true,
     "firstTransaction": {
       "hash": "0x175c3bc6d678d1015aa48acb066a0c3f9a59668a3807a54ca78c9f6a53d77780",
