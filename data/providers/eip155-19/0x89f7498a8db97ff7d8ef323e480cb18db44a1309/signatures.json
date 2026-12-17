@@ -1,0 +1,16 @@
+{
+  "identityAddress": "0x89f7498a8db97ff7d8ef323e480cb18db44a1309",
+  "verificationInstructions": "To verify, recover the signer with eth_signTypedData_v4. An entry's version field selects the typed data; an entry without it is version 1. Domain: name \"Bifrost Assets\", version \"1\" or \"2\" to match the entry, chainId of the provider network, and salt keccak256 of the UTF-8 string \"https://bifrostwallet.com\". primaryType: ProviderListing. Version 1 fields in order: name (string), description (string), websiteURL (string), logoHash (bytes32), identityAddress (address), linksJson (string), acknowledgedResponsibilities (bool), contentHash (bytes32). Version 2 fields are the version 1 fields followed by signedAt (string), nonce (string), sealedHash (bytes32), taken from the entry's date, nonce and sealedHash. logoHash is the SHA-256 of logo.webp as 64 lowercase hex characters; the typed-data field is that digest with a 0x prefix. messageHash in signatures.json and contentHash are 0x plus the SHA-256 of JSON.stringify of an object whose keys, in order, are name, description, logoHash (that unprefixed hex), websiteURL, links, identityAddress, and acknowledgedResponsibilities. links includes only the keys that are set, in order github, x, discord, telegram, youtube, reddit, linkedin, tiktok. linksJson is JSON.stringify of that links object. contentHash must equal messageHash. Anything not listed is not signed and can change without a new signature.",
+  "signatures": [
+    {
+      "signerName": "EvolveFTSO",
+      "signerAddress": "0x89f7498a8db97ff7d8ef323e480cb18db44a1309",
+      "messageHash": "0x5ca694aca3abbedf8651baa6cb741aa4422d77edb94aac488de1547c939fda49",
+      "signature": "0x7d8b19d017578b776d02073f98df9cf0960a049acb452da434498e049cc04acd014a4d51d465752f8c14eb175a09396b03d0ceb35a7ab4eb49ee8ab0ef6347271b",
+      "date": "2026-12-17T07:50:49.172Z",
+      "version": 2,
+      "nonce": "bwn1.1797497449172.WiABfMVUqo-USCLylxpfEQ.P5UwhisVuwihK4XkzYsqXFjyV9xwBBtzRUBm-3-_154",
+      "sealedHash": "0xc69044ea8f404704de1ec5102d060c1fae0bd6c3a47874d09e3cc02c414f1c7a"
+    }
+  ]
+}
