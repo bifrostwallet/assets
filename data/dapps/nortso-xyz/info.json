@@ -3,6 +3,6 @@
   "description": "NORTSO is an FTSO data provider on Flare and Songbird.",
   "url": "https://nortso.xyz",
   "logoURL": "dapps/nortso-xyz/logo.webp",
-  "logoHash": "dd4ddd1a1285a631b010520d830f8285e5b78aef74186cc2ad872a51a80e3e40",
+  "logoHash": "805f5783a685530c8082593388126ebb11d8886489c663dd5a1bdd23de56dbc3",
   "chains": ["eip155:14", "eip155:19"]
 }

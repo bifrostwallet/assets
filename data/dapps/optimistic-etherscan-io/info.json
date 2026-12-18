@@ -3,6 +3,6 @@
   "description": "OP Mainnet Etherscan is the block explorer for Optimism, for looking up addresses, transactions, tokens and smart contracts.",
   "url": "https://optimistic.etherscan.io",
   "logoURL": "dapps/optimistic-etherscan-io/logo.webp",
-  "logoHash": "98bc46e2791658d27c3644114645bf19b9d5d8bceb728d8b0e0be31106e9d4d6",
+  "logoHash": "56eb72a427ad19fbc6697f0a6c902fe49080f0500cf870ed3ab4691bf57c0586",
   "chains": ["eip155:10"]
 }

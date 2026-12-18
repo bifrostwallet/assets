@@ -3,6 +3,6 @@
   "description": "HyperEVMScan is the block explorer for HyperEVM, for looking up addresses, transactions, tokens and smart contracts.",
   "url": "https://hyperevmscan.io",
   "logoURL": "dapps/hyperevmscan-io/logo.webp",
-  "logoHash": "5ecdfd7b8bc79690db3d4bd58baeac691e9ba600a896c83534b60a4076755ede",
+  "logoHash": "3642e60aea25688a7b430db4303a4b2907787577908800269653e2ef351763f3",
   "chains": ["eip155:999"]
 }
