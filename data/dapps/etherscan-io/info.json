@@ -3,6 +3,6 @@
   "description": "Etherscan is the block explorer for Ethereum, for looking up addresses, transactions, tokens and smart contracts.",
   "url": "https://etherscan.io",
   "logoURL": "dapps/etherscan-io/logo.webp",
-  "logoHash": "88dafaa70bed27e6f119a685cb70fc1b777e272fd22b52df5619f0beb98f6c91",
+  "logoHash": "8ee2453118f7a0eca6be34e539fcbbfaaf05f51ec3674fb742b4598caa4824e5",
   "chains": ["eip155:1"]
 }

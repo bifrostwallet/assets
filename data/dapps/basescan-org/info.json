@@ -3,6 +3,6 @@
   "description": "BaseScan is the block explorer for Base, for looking up addresses, transactions, tokens and smart contracts.",
   "url": "https://basescan.org",
   "logoURL": "dapps/basescan-org/logo.webp",
-  "logoHash": "f1c4ba749155bd39e0aeb52a553d7eed6440ebc17227fe6c64123aa25e5cefa5",
+  "logoHash": "89dde9ff817a6bfe245bd2cdc25693e91af67dec10ee7e38ba7c2c06bd7fc759",
   "chains": ["eip155:8453"]
 }

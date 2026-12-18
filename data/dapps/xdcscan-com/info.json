@@ -3,6 +3,6 @@
   "description": "XDCScan is the block explorer for XDC Network, for looking up addresses, transactions, tokens and smart contracts.",
   "url": "https://xdcscan.com",
   "logoURL": "dapps/xdcscan-com/logo.webp",
-  "logoHash": "c7c90a1c41cbc73fe6db001f408bcb25f7dcda5e02352d841c36877c2bc8f0dd",
+  "logoHash": "0002af6784f5628f9152f9b1ea8ff8297ef307bb4e82cb728044de86fccf8c74",
   "chains": ["eip155:50"]
 }
