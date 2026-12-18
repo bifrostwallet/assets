@@ -119,7 +119,7 @@ describe("contract catalog", { concurrency: false }, () => {
       }
     }
     assert.equal(logoByProject.size, 41);
-    assert.equal(withoutProject, 175);
+    assert.equal(withoutProject, 174);
     for (const category of CONTRACT_CATEGORIES) {
       assert.equal(CONTRACT_CATEGORY_LABELS[category].length > 0, true);
     }
