@@ -389,6 +389,9 @@ export function validateContractRecord(
       errors.push(`${label}: requiresDestinationTag must be true or left out`);
     }
   }
+  if (category === "vault" && !("description" in record)) {
+    errors.push(`${label}: description is required for a vault`);
+  }
   for (const key of ["description", "curator"] as const) {
     if (!(key in record)) continue;
     const value = record[key];

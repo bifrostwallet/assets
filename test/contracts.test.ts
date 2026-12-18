@@ -416,6 +416,11 @@ describe("contract catalog", { concurrency: false }, () => {
       ["description", "curator"],
     );
     assert.equal("description" in denormalizeContract("eip155-14", vault), false);
+    assert.ok(
+      validateContractRecord(vault, ctx).some((error) =>
+        error.includes("description is required for a vault"),
+      ),
+    );
     for (const [key, value] of [
       ["description", "short"],
       ["description", " Leading space is not allowed here."],
