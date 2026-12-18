@@ -2,5 +2,7 @@
   "address": "0xe8dd6a1e13244a27bdaa19ccbf33013647c675d1",
   "project": "app-mysticfinance-xyz",
   "contractName": "Core USDT0 Vault",
-  "category": "vault"
+  "category": "vault",
+  "description": "Lends USDT0 on Mystic, a Morpho lending market, mostly to borrowers who post FXRP as collateral. A large withdrawal may wait until borrowers repay.",
+  "curator": "Clearstar Labs"
 }

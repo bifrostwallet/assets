@@ -2,5 +2,7 @@
   "address": "0x373d7d201c8134d4a2f7b5c63560da217e3dea28",
   "project": "app-upshift-finance",
   "contractName": "FXRP Vault",
-  "category": "vault"
+  "category": "vault",
+  "description": "Puts FXRP to work in lending, carry trades and liquidity pools on Flare and other networks. Withdrawals are paid from a queue once the waiting period ends.",
+  "curator": "Clearstar Labs"
 }

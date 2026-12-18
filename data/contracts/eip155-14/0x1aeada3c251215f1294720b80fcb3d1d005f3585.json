@@ -2,5 +2,7 @@
   "address": "0x1aeada3c251215f1294720b80fcb3d1d005f3585",
   "project": "app-mysticfinance-xyz",
   "contractName": "Core WFLR Vault",
-  "category": "vault"
+  "category": "vault",
+  "description": "Lends WFLR on Mystic, a Morpho lending market, mostly to borrowers who post stFLR or FXRP as collateral. A large withdrawal may wait until borrowers repay.",
+  "curator": "Clearstar Labs"
 }
