@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, test } from "node:test";
 import type { ProviderInfo } from "../src/config.js";
-import { providerLogoPath } from "../src/convert.js";
+import { compareByFirstActivity, providerLogoPath } from "../src/convert.js";
 import {
   isValidEvmAddress,
   isValidImage,
@@ -297,6 +297,21 @@ describe("Provider files consistency", () => {
           `Provider in all.json with address ${provider.identityAddress} has no corresponding directory`,
         );
       }
+    }
+  });
+  test("Each all.json lists providers by first activity, earliest first", () => {
+    const chainDirs = fs
+      .readdirSync(PROVIDERS_DIR)
+      .filter((item) => item.startsWith("eip155-"))
+      .filter((item) => fs.existsSync(path.join(PROVIDERS_DIR, item, "all.json")));
+    assert.ok(chainDirs.length > 0);
+    for (const chainDir of chainDirs) {
+      const providers = JSON.parse(
+        fs.readFileSync(path.join(PROVIDERS_DIR, chainDir, "all.json"), "utf8"),
+      ) as ProviderInfo[];
+      const names = providers.map((provider) => provider.name);
+      const sorted = [...providers].sort(compareByFirstActivity).map((provider) => provider.name);
+      assert.deepEqual(names, sorted, `${chainDir}/all.json is not ordered by first activity`);
     }
   });
 });

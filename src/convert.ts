@@ -179,10 +179,20 @@ export function writeFormattedJson(filePath: string, value: unknown): void {
   fs.writeFileSync(filePath, formatRepoJson(value, filePath));
 }
 
+export function compareByFirstActivity(
+  a: Pick<ProviderInfo, "firstTransaction">,
+  b: Pick<ProviderInfo, "firstTransaction">,
+): number {
+  return (
+    (a.firstTransaction?.blockNumber ?? Number.POSITIVE_INFINITY) -
+    (b.firstTransaction?.blockNumber ?? Number.POSITIVE_INFINITY)
+  );
+}
+
 /**
- * Rebuilds data/providers/<chainPath>/all.json from every per-provider info.json.
- * Existing all.json order is kept. Providers not already in that file are appended,
- * so a new entrant stays at the bottom instead of being re-sorted by identity address.
+ * Rebuilds data/providers/<chainPath>/all.json from every per-provider info.json,
+ * ordered by first activity (earliest first). Providers without a first transaction
+ * come last, in their existing all.json order, then new entrants by identity address.
  * @param chainPath Network directory name, e.g. "eip155-14"
  */
 export function rebuildProvidersAllJson(chainPath: string): void {
@@ -229,10 +239,12 @@ export function rebuildProvidersAllJson(chainPath: string): void {
     .filter((identity) => !seen.has(identity))
     .sort((a, b) => a.localeCompare(b));
 
-  const providers = [...kept, ...appended].flatMap((identity) => {
-    const provider = byIdentity.get(identity);
-    return provider ? [provider] : [];
-  });
+  const providers = [...kept, ...appended]
+    .flatMap((identity) => {
+      const provider = byIdentity.get(identity);
+      return provider ? [provider] : [];
+    })
+    .sort(compareByFirstActivity);
 
   writeFormattedJson(allPath, providers);
 }
