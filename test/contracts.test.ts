@@ -68,10 +68,10 @@ describe("contract catalog", { concurrency: false }, () => {
     assert.equal(count("governance"), 0);
     assert.equal(count("fassets"), 25);
     assert.equal(count("rewards"), 22);
-    assert.equal(count("exchange"), 156);
+    assert.equal(count("exchange"), 155);
     assert.equal(count("burn"), 24);
     assert.equal(count("other"), 24);
-    assert.equal(all.length, 542);
+    assert.equal(all.length, 541);
     const logoByProject = new Map<string, string>();
     let withoutProject = 0;
     for (const contract of all) {
@@ -321,7 +321,7 @@ describe("contract catalog", { concurrency: false }, () => {
     // r-addresses are case-sensitive: another case is another (or no) account.
     assert.equal(getContract("xrpl:0", FLARE_CORE_VAULT.toLowerCase()), null);
     assert.equal(getContract("xrpl:0", FLARE_CORE_VAULT.toUpperCase()), null);
-    assert.equal(getContracts("xrpl:0").length, 171);
+    assert.equal(getContracts("xrpl:0").length, 170);
     // XRPL testnet is not curated.
     assert.throws(() => getContracts("xrpl:1"), /Unknown contract chain xrpl:1/);
   });
@@ -442,7 +442,7 @@ describe("contract catalog", { concurrency: false }, () => {
         assert.equal(contract.requiresDestinationTag, true, contract.address);
       }
     }
-    assert.equal(flagged, 164);
+    assert.equal(flagged, 163);
     assert.equal(getContract("xrpl:0", "rnqZnvzoJjdg7n1P9pmumJ7FQ5wxNH3gYC")?.category, "other");
     assert.equal(getContract("xrpl:0", "rEVRTELEpb16FQSGgK8GRJGy9ChviquddK")?.category, "bridge");
   });
@@ -455,7 +455,7 @@ describe("contract catalog", { concurrency: false }, () => {
       if (previous === undefined) logoByName.set(contract.contractName, contract.logoHash);
       else assert.equal(contract.logoHash, previous, contract.contractName);
     }
-    assert.equal(logoByName.size, 116);
+    assert.equal(logoByName.size, 115);
 
     const bitstamp = getContract("xrpl:0", "rDsbeomae4FXwgQTJp9Rs64Qg9vDiTCdBv");
     assert.equal(bitstamp?.contractName, "Bitstamp");
