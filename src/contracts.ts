@@ -2,7 +2,7 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import { ASSET_LOGO_REQUIREMENTS } from "./config.js";
 import { sha256Hex } from "./convert.js";
-import { isValidEvmAddress, isValidImage, isValidName } from "./validate.js";
+import { isValidDescription, isValidEvmAddress, isValidImage, isValidName } from "./validate.js";
 import { isWebpMagic } from "./webp.js";
 import { isValidXrplAccountAddress, XRPL_MAINNET_CHAIN_PATH } from "./xrplToken.js";
 
@@ -16,6 +16,7 @@ import { isValidXrplAccountAddress, XRPL_MAINNET_CHAIN_PATH } from "./xrplToken.
  *   data/contracts/xrpl-0/<r-address>.json      XRPL accounts, exact case
  *       address, optional project slug, contractName, category
  *       optional requiresDestinationTag (XRPL only)
+ *       optional description and curator (vaults only)
  *   data/contracts/projects/<slug>/info.json    display name only
  *   data/contracts/projects/<slug>/logo.webp    shared mark
  *   data/contracts/eip155-14/<address>/logo.webp
@@ -92,6 +93,10 @@ export type ContractInfo = {
    * set RequireDestTag on the ledger.
    */
   requiresDestinationTag?: true;
+  /** Vaults only. What the vault does with deposits, in one or two sentences. */
+  description?: string;
+  /** Vaults only. Who chooses where the vault's deposits go, when that is not the project. */
+  curator?: string;
   /** Relative path of the logo that won (own file, otherwise the project logo). */
   logoURL: string;
   /** SHA-256 of that logo file. */
@@ -105,6 +110,8 @@ export const CONTRACT_FILE_KEYS = [
   "contractName",
   "category",
   "requiresDestinationTag",
+  "description",
+  "curator",
 ] as const;
 
 const CONTRACT_REQUIRED_KEYS = ["address", "contractName", "category"] as const;
@@ -126,6 +133,8 @@ type StoredContract = {
   contractName: string;
   category: ContractCategory;
   requiresDestinationTag?: true;
+  description?: string;
+  curator?: string;
 };
 
 type ResolvedLogo = {
@@ -202,6 +211,8 @@ export function sortContractInfo(info: ContractInfo): ContractInfo {
   sorted.contractName = info.contractName;
   sorted.category = info.category;
   if (info.requiresDestinationTag === true) sorted.requiresDestinationTag = true;
+  if (info.description !== undefined) sorted.description = info.description;
+  if (info.curator !== undefined) sorted.curator = info.curator;
   sorted.logoURL = info.logoURL;
   sorted.logoHash = info.logoHash;
   return sorted;
@@ -378,6 +389,18 @@ export function validateContractRecord(
       errors.push(`${label}: requiresDestinationTag must be true or left out`);
     }
   }
+  for (const key of ["description", "curator"] as const) {
+    if (!(key in record)) continue;
+    const value = record[key];
+    if (category !== "vault") {
+      errors.push(`${label}: ${key} is for vaults only`);
+    } else if (
+      typeof value !== "string" ||
+      !(key === "description" ? isValidDescription(value) : isValidName(value))
+    ) {
+      errors.push(`${label}: ${key} is invalid`);
+    }
+  }
   if (errors.length > 0) return errors;
 
   const addressText = address as string;
@@ -417,6 +440,8 @@ function storedContract(value: unknown): StoredContract {
   };
   if (typeof record.project === "string") stored.project = record.project;
   if (record.requiresDestinationTag === true) stored.requiresDestinationTag = true;
+  if (typeof record.description === "string") stored.description = record.description;
+  if (typeof record.curator === "string") stored.curator = record.curator;
   return stored;
 }
 
@@ -443,6 +468,8 @@ export function denormalizeContract(chainPath: string, value: unknown): Contract
     contractName: stored.contractName,
     category: stored.category,
     requiresDestinationTag: stored.requiresDestinationTag,
+    description: stored.description,
+    curator: stored.curator,
     logoURL: logo.logoURL,
     logoHash: logo.logoHash,
   });

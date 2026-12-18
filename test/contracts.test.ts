@@ -22,6 +22,7 @@ import type { EvmToken } from "../src/tokens.js";
 import type { XrplToken } from "../src/xrplToken.js";
 
 const BIFROST_POOL = "0x3a06584a47972ff7005301b5a44c7d2214a4d3b4";
+const UPSHIFT_FXRP_VAULT = "0x373d7d201c8134d4a2f7b5c63560da217e3dea28";
 const FLARE_CORE_VAULT = "rfkXSaCZKTg1EZzec2rLDyrWHxRVJdtVXj";
 const SONGBIRD_CORE_VAULT = "rpWpGbeMQSQLhitEHVtfTrArByj3xh5Rt1";
 const BIFROST_DAPP = "bifrostwallet-com";
@@ -391,6 +392,61 @@ describe("contract catalog", { concurrency: false }, () => {
     }
     assert.equal(CONTRACT_CATEGORY_LABELS.burn, "Burn Address");
     assert.equal(CONTRACT_CATEGORY_LABELS.exchange, "Exchange");
+  });
+
+  test("description and curator are vault-only text that every listed vault has", () => {
+    const vault = {
+      address: UPSHIFT_FXRP_VAULT,
+      project: "app-upshift-finance",
+      contractName: "FXRP Vault",
+      category: "vault" as const,
+    };
+    const ctx = { chainPath: "eip155-14", fileName: `${UPSHIFT_FXRP_VAULT}.json` };
+    const described = {
+      ...vault,
+      description: "Lends FXRP to borrowers on Flare.",
+      curator: "Clearstar Labs",
+    };
+    assert.deepEqual(validateContractRecord(described, ctx), []);
+    const resolved = denormalizeContract("eip155-14", described);
+    assert.equal(resolved.description, described.description);
+    assert.equal(resolved.curator, "Clearstar Labs");
+    assert.deepEqual(
+      Object.keys(resolved).filter((key) => key === "description" || key === "curator"),
+      ["description", "curator"],
+    );
+    assert.equal("description" in denormalizeContract("eip155-14", vault), false);
+    for (const [key, value] of [
+      ["description", "short"],
+      ["description", " Leading space is not allowed here."],
+      ["description", 42],
+      ["curator", ""],
+      ["curator", "A".repeat(33)],
+    ] as const) {
+      assert.ok(
+        validateContractRecord({ ...vault, [key]: value }, ctx).some((error) =>
+          error.includes(`${key} is invalid`),
+        ),
+        `${key}=${String(value)}`,
+      );
+    }
+    assert.ok(
+      validateContractRecord(
+        {
+          address: BIFROST_POOL,
+          project: BIFROST_DAPP,
+          contractName: "Collateral Pool",
+          category: "fassets",
+          description: "Holds collateral for FAsset agents.",
+        },
+        { chainPath: "eip155-14", fileName: `${BIFROST_POOL}.json` },
+      ).some((error) => error.includes("description is for vaults only")),
+    );
+    const vaults = getContracts().filter((contract) => contract.category === "vault");
+    assert.ok(vaults.length > 0);
+    for (const contract of vaults) {
+      assert.equal(typeof contract.description, "string", contract.address);
+    }
   });
 
   test("requiresDestinationTag is an XRPL-only flag that is true or left out", () => {
@@ -860,6 +916,9 @@ describe("published package lookups", { concurrency: false }, () => {
     assert.match(declarations, /coingeckoOverride\?: true;/);
     assert.match(declarations, /feeOnTransfer\?: true;/);
     assert.match(declarations, /requiresDestinationTag\?: true;/);
+    assert.match(declarations, /description\?: string;/);
+    assert.match(declarations, /curator\?: string;/);
+    assert.equal(assets.getContract("eip155:14", UPSHIFT_FXRP_VAULT)?.curator, "Clearstar Labs");
     assert.match(declarations, /"exchange"/);
     assert.match(declarations, /"burn"/);
     assert.equal(
