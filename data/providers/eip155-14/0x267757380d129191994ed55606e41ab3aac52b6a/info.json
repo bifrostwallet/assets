@@ -1,10 +1,14 @@
 {
   "name": "FTSO EU",
-  "description": "Ftso.eu is one of the oldest signal providers building on Flare, with a strong community and presence. Our signals are weighted, dynamic, resilient and processed with an innovative approach on a distributed P2P network to guarantee their accuracy.",
+  "description": "Ftso.eu is one of the oldest signal providers building on Flare, with a strong community and presence. Our signals are weighted, dynamic, resilient and processed with an innovative approach to guarantee their accuracy.",
   "logoURL": "providers/eip155-14/0x267757380d129191994ed55606e41ab3aac52b6a/logo.webp",
   "logoHash": "8bec77912a0dc419ad246def99a62e6f4648247fe2499b2127b40ba6cb304d5a",
   "websiteURL": "https://www.ftso.eu",
-  "links": {},
+  "links": {
+    "github": "https://github.com/ftsoeu",
+    "x": "https://x.com/ftso_eu",
+    "telegram": "https://t.me/ftso_eu"
+  },
   "identityAddress": "0x267757380d129191994ed55606e41ab3aac52b6a",
   "delegationAddress": "0xb0421af2cffb21d8a0be4087448146e4f9cbd306",
   "signingPolicyAddress": "0xb591f31d60920cc3ccad36831e09cc187cc742fb",

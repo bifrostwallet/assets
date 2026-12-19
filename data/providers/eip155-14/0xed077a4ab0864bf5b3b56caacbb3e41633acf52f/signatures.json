@@ -1,0 +1,16 @@
+{
+  "identityAddress": "0xed077a4ab0864bf5b3b56caacbb3e41633acf52f",
+  "verificationInstructions": "To verify, recover the signer with eth_signTypedData_v4. An entry's version field selects the typed data; an entry without it is version 1. Domain: name \"Bifrost Assets\", version \"1\" or \"2\" to match the entry, chainId of the provider network, and salt keccak256 of the UTF-8 string \"https://bifrostwallet.com\". primaryType: ProviderListing. Version 1 fields in order: name (string), description (string), websiteURL (string), logoHash (bytes32), identityAddress (address), linksJson (string), acknowledgedResponsibilities (bool), contentHash (bytes32). Version 2 fields are the version 1 fields followed by signedAt (string), nonce (string), sealedHash (bytes32), taken from the entry's date, nonce and sealedHash. logoHash is the SHA-256 of logo.webp as 64 lowercase hex characters; the typed-data field is that digest with a 0x prefix. messageHash in signatures.json and contentHash are 0x plus the SHA-256 of JSON.stringify of an object whose keys, in order, are name, description, logoHash (that unprefixed hex), websiteURL, links, identityAddress, and acknowledgedResponsibilities. links includes only the keys that are set, in order github, x, discord, telegram, youtube, reddit, linkedin, tiktok. linksJson is JSON.stringify of that links object. contentHash must equal messageHash. Anything not listed is not signed and can change without a new signature.",
+  "signatures": [
+    {
+      "signerName": "A-FTSO",
+      "signerAddress": "0xed077a4ab0864bf5b3b56caacbb3e41633acf52f",
+      "messageHash": "0x2b484adbf4ba79f89f26f64ee8d20e8fe95e404255ba3932c80ac6b1792959b9",
+      "signature": "0x203bc5d768907be35d0f62d309db4e6b9f3072a2ade645a77b645f17f5830fcb29df20a8d477a5e48e3c4afc63a53c772567f84bc958a7cf4789e6d098fb900d1c",
+      "date": "2026-12-19T08:59:32.982Z",
+      "version": 2,
+      "nonce": "bwn1.1797674372982.lNCn_Yo3P3BksEnvF9cXNg.RuasloC_QLwZDverssmQCz2STZTJM0L2B_rfQOSwTjA",
+      "sealedHash": "0x4f28743e8433ad743ad9957933a82a824189a309128bd527f75ab34369e3d9b2"
+    }
+  ]
+}
