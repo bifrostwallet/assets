@@ -52,7 +52,7 @@
     "acknowledgedResponsibilities": true,
     "listed": true,
     "managementGroup": false,
-    "domainLinked": false,
+    "domainLinked": true,
     "dualNetwork": true,
     "firstTransaction": {
       "hash": "0x9c57fa95a82c389c72ee5c86828c9ec3e606672270318b9ca8cb8ef211bf43b0",
@@ -279,7 +279,7 @@
     "acknowledgedResponsibilities": true,
     "listed": true,
     "managementGroup": true,
-    "domainLinked": false,
+    "domainLinked": true,
     "dualNetwork": true,
     "firstTransaction": {
       "hash": "0xd151209ad1a666c74be95fd34275fab84d4009b732d107c1fc0aa6635f19c111",
@@ -456,7 +456,7 @@
     "acknowledgedResponsibilities": true,
     "listed": true,
     "managementGroup": true,
-    "domainLinked": false,
+    "domainLinked": true,
     "dualNetwork": true,
     "firstTransaction": {
       "hash": "0xa7c61638e9845da24df7d40ae41fde1d753fe972da0affb2199e1a52a54233c3",
@@ -995,7 +995,7 @@
     "acknowledgedResponsibilities": true,
     "listed": true,
     "managementGroup": true,
-    "domainLinked": true,
+    "domainLinked": false,
     "dualNetwork": true,
     "firstTransaction": {
       "hash": "0x70df251921e269c519f813a72d237f3da2c02373039e3c22f86a47ee1f33ae07",
@@ -1123,7 +1123,7 @@
     "acknowledgedResponsibilities": true,
     "listed": true,
     "managementGroup": true,
-    "domainLinked": false,
+    "domainLinked": true,
     "dualNetwork": true,
     "firstTransaction": {
       "hash": "0xccd3ae64112db74d491fb02a01b47bb24b46d1499a98c8688da2228bee6de579",
@@ -2146,7 +2146,7 @@
     "acknowledgedResponsibilities": true,
     "listed": true,
     "managementGroup": true,
-    "domainLinked": false,
+    "domainLinked": true,
     "dualNetwork": false,
     "firstTransaction": {
       "hash": "0x03f7fe9589b18cd77f40d519bdbd10c653df9cbe56dd162536b9b9c8e4225c56",
