@@ -6,8 +6,11 @@ import { describe, mock, test } from "node:test";
 import {
   type CoinListEntry,
   coingeckoIdSuggestions,
+  droppedCoingeckoIds,
+  droppedCoingeckoIdsReport,
   reportCoingeckoIdSuggestions,
 } from "../src/coingeckoIds.js";
+import checkCoingeckoIds from "../src/script/checkCoingeckoIds.js";
 import {
   grandfatheredSymbolFor,
   removeToken,
@@ -188,5 +191,114 @@ describe("remove:token", () => {
       }),
       /No token/,
     );
+  });
+});
+
+describe("CoinGecko ids the catalog uses that CoinGecko no longer lists", () => {
+  const filler: CoinListEntry[] = Array.from({ length: 5_000 }, (_, index) => ({
+    id: `filler-${index}`,
+    platforms: {},
+  }));
+
+  function droppedFixture(): string {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "coingecko-dropped-"));
+    writeToken(root, MEME, { coingeckoId: "meme-old-id", symbol: "MEME" });
+    writeToken(root, LISTED, { coingeckoId: "listed-coin", symbol: "LIST" });
+    writeToken(root, UNKNOWN, { coingeckoId: "gone-coin", symbol: "GONE" });
+    writeToken(root, BRIDGED, { coingeckoId: null, symbol: "NONE" });
+    const native = path.join(root, "data", "tokens", CHAIN, "native");
+    fs.mkdirSync(native, { recursive: true });
+    fs.writeFileSync(
+      path.join(native, "info.json"),
+      `${JSON.stringify({
+        name: "Flare",
+        symbol: "FLR",
+        decimals: 18,
+        address: null,
+        coingeckoId: "flare-renamed-away",
+        logoURL: `tokens/${CHAIN}/native/logo.webp`,
+        logoHash: "11".repeat(32),
+      })}\n`,
+    );
+    return root;
+  }
+
+  const coins: CoinListEntry[] = [
+    ...filler,
+    { id: "meme-new-id", platforms: { "flare-network": MEME.toUpperCase().replace("0X", "0x") } },
+    { id: "listed-coin", platforms: { "flare-network": LISTED } },
+  ];
+
+  test("reports a renamed id with its replacement, a dropped coin and a native, and nothing else", () => {
+    const root = droppedFixture();
+    try {
+      assert.deepEqual(droppedCoingeckoIds(coins, root), [
+        {
+          chainPath: CHAIN,
+          symbol: "FLR",
+          token: "native",
+          coingeckoId: "flare-renamed-away",
+          replacements: [],
+        },
+        {
+          chainPath: CHAIN,
+          symbol: "GONE",
+          token: UNKNOWN,
+          coingeckoId: "gone-coin",
+          replacements: [],
+        },
+        {
+          chainPath: CHAIN,
+          symbol: "MEME",
+          token: MEME,
+          coingeckoId: "meme-old-id",
+          replacements: ["meme-new-id"],
+        },
+      ]);
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  test("refuses a coin list too short to be CoinGecko's", () => {
+    const root = droppedFixture();
+    try {
+      assert.throws(() => droppedCoingeckoIds(coins.slice(-2), root), /only 2 coins/);
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  test("the report names each token and its new id, or says all ids are listed", () => {
+    const report = droppedCoingeckoIdsReport([
+      {
+        chainPath: CHAIN,
+        symbol: "MEME",
+        token: MEME,
+        coingeckoId: "meme-old-id",
+        replacements: ["meme-new-id"],
+      },
+      {
+        chainPath: CHAIN,
+        symbol: "GONE",
+        token: UNKNOWN,
+        coingeckoId: "gone-coin",
+        replacements: [],
+      },
+    ]);
+    assert.match(report, /no longer lists 2 `coingeckoId`/);
+    assert.match(
+      report,
+      new RegExp(`\\| MEME \\| \`${MEME}\` \\| \`meme-old-id\` \\| \`meme-new-id\` \\|`),
+    );
+    assert.match(report, /\| GONE \|.*\| none found \|/);
+    assert.match(droppedCoingeckoIdsReport([]), /still listed by CoinGecko/);
+  });
+
+  test("the nightly check fails when the coin list cannot be fetched", async () => {
+    const failing = mock.fn(
+      async () => new Response("rate limited", { status: 429 }),
+    ) as unknown as typeof fetch;
+    await assert.rejects(checkCoingeckoIds(failing), /HTTP 429/);
   });
 });

@@ -24,6 +24,7 @@
     "scan:first-transaction": "tsc && ./yarn node build/src/script/scanFirstTransaction.js",
     "check:providers": "tsc && ./yarn node build/src/script/checkProviders.js",
     "check:tokens": "tsc && ./yarn node build/src/script/checkTokens.js",
+    "check:coingecko-ids": "tsc && ./yarn node build/src/script/checkCoingeckoIds.js",
     "check:contracts": "tsc && ./yarn node build/src/script/checkContracts.js",
     "check:dapps": "tsc && ./yarn node build/src/script/checkDapps.js",
     "refresh:providers": "tsc && ./yarn node build/src/script/refreshProviders.js",
