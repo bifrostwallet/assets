@@ -1,0 +1,39 @@
+name: Check CoinGecko ids
+
+# Nightly: fails when CoinGecko no longer lists a coingeckoId the catalog uses
+# (the coin was dropped, or its id was renamed), because that token is then no
+# longer priced. The job summary lists each token and the id CoinGecko now has
+# for its address. Nothing is edited: a curator fixes the id by hand.
+
+on:
+  schedule:
+    - cron: "23 7 * * *" # daily 07:23 UTC (after refresh-providers)
+  workflow_dispatch:
+
+permissions: {}
+
+env:
+  COREPACK_ENABLE: "0"
+
+jobs:
+  coingecko-ids:
+    name: CoinGecko ids
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+
+      - name: Install dependencies
+        run: ./yarn install --immutable
+
+      - name: Check CoinGecko ids
+        run: ./yarn check:coingecko-ids

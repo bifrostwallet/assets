@@ -1,6 +1,7 @@
 import { chainIdFromPath } from "./evmRpc.js";
 import { COINGECKO_PLATFORM_BY_CHAIN } from "./tokenLogo.js";
-import { type EvmToken, listChainTokens } from "./tokens.js";
+import { type EvmToken, listChainTokens, listTokenChainPaths, loadNativeToken } from "./tokens.js";
+import type { XrplToken } from "./xrplToken.js";
 
 const COINGECKO_COIN_LIST = "https://api.coingecko.com/api/v3/coins/list?include_platform=true";
 
@@ -108,4 +109,85 @@ export async function reportCoingeckoIdSuggestions(
     "   Nothing was changed. Edit coingeckoId by hand if one of these is right, and drop coingeckoOverride when it is.",
   );
   return suggestions;
+}
+
+const SMALLEST_BELIEVABLE_COIN_LIST = 5_000;
+
+export type DroppedCoingeckoId = {
+  chainPath: string;
+  symbol: string;
+  token: string;
+  coingeckoId: string;
+  replacements: string[];
+};
+
+/**
+ * Catalog tokens whose coingeckoId CoinGecko no longer lists, so they would stop being priced.
+ * `replacements` are the ids CoinGecko now lists for the same contract address, when it has any:
+ * that is what a renamed id looks like.
+ */
+export function droppedCoingeckoIds(
+  coins: readonly CoinListEntry[],
+  root = process.cwd(),
+): DroppedCoingeckoId[] {
+  if (coins.length < SMALLEST_BELIEVABLE_COIN_LIST) {
+    throw new Error(`CoinGecko coin list has only ${coins.length} coins`);
+  }
+  const listed = new Set(coins.map((coin) => coin.id));
+  const dropped: DroppedCoingeckoId[] = [];
+  for (const chainPath of listTokenChainPaths(root)) {
+    const chainId = chainIdFromPath(chainPath);
+    const platform = chainId === null ? undefined : COINGECKO_PLATFORM_BY_CHAIN[chainId];
+    const native = loadNativeToken(chainPath, root);
+    const listedTokens: Array<EvmToken | XrplToken> = listChainTokens(chainPath, root);
+    const hasNative = listedTokens.some((token) => "address" in token && token.address === null);
+    const tokens = native && !hasNative ? [...listedTokens, native] : listedTokens;
+    for (const token of tokens) {
+      if (token.coingeckoId === null || listed.has(token.coingeckoId)) continue;
+      const address = "address" in token ? token.address : null;
+      const lowered = address?.toLowerCase();
+      dropped.push({
+        chainPath,
+        symbol: token.symbol,
+        token: "issuer" in token ? `${token.issuer}:${token.currency}` : (address ?? "native"),
+        coingeckoId: token.coingeckoId,
+        replacements:
+          platform && lowered
+            ? coins
+                .filter((coin) => coin.platforms[platform]?.trim().toLowerCase() === lowered)
+                .map((coin) => coin.id)
+                .sort()
+            : [],
+      });
+    }
+  }
+  return dropped.sort(
+    (a, b) => a.chainPath.localeCompare(b.chainPath) || a.symbol.localeCompare(b.symbol),
+  );
+}
+
+export function droppedCoingeckoIdsReport(dropped: readonly DroppedCoingeckoId[]): string {
+  if (dropped.length === 0) {
+    return "## CoinGecko ids\n\nEvery `coingeckoId` in the catalog is still listed by CoinGecko.\n";
+  }
+  const rows = dropped.map(
+    (entry) =>
+      `| ${entry.chainPath} | ${entry.symbol} | \`${entry.token}\` | \`${entry.coingeckoId}\` | ${
+        entry.replacements.length > 0
+          ? entry.replacements.map((id) => `\`${id}\``).join(" or ")
+          : "none found"
+      } |`,
+  );
+  return [
+    "## CoinGecko ids",
+    "",
+    `CoinGecko no longer lists ${dropped.length} \`coingeckoId\` value(s) in the catalog. These tokens are no longer priced.`,
+    "",
+    "| Chain | Token | Address | Catalog id | CoinGecko now lists this address as |",
+    "| --- | --- | --- | --- | --- |",
+    ...rows,
+    "",
+    "Nothing was changed. Set each `coingeckoId` to the new id, or to `null` when CoinGecko dropped the coin.",
+    "",
+  ].join("\n");
 }
