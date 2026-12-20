@@ -1,0 +1,16 @@
+{
+  "identityAddress": "0x3168e8457b3f36d01cef47947f927b9c30076f2a",
+  "verificationInstructions": "To verify, recover the signer with eth_signTypedData_v4. An entry's version field selects the typed data; an entry without it is version 1. Domain: name \"Bifrost Assets\", version \"1\" or \"2\" to match the entry, chainId of the provider network, and salt keccak256 of the UTF-8 string \"https://bifrostwallet.com\". primaryType: ProviderListing. Version 1 fields in order: name (string), description (string), websiteURL (string), logoHash (bytes32), identityAddress (address), linksJson (string), acknowledgedResponsibilities (bool), contentHash (bytes32). Version 2 fields are the version 1 fields followed by signedAt (string), nonce (string), sealedHash (bytes32), taken from the entry's date, nonce and sealedHash. logoHash is the SHA-256 of logo.webp as 64 lowercase hex characters; the typed-data field is that digest with a 0x prefix. messageHash in signatures.json and contentHash are 0x plus the SHA-256 of JSON.stringify of an object whose keys, in order, are name, description, logoHash (that unprefixed hex), websiteURL, links, identityAddress, and acknowledgedResponsibilities. links includes only the keys that are set, in order github, x, discord, telegram, youtube, reddit, linkedin, tiktok. linksJson is JSON.stringify of that links object. contentHash must equal messageHash. Anything not listed is not signed and can change without a new signature.",
+  "signatures": [
+    {
+      "signerName": "Aimlezz",
+      "signerAddress": "0x3168e8457b3f36d01cef47947f927b9c30076f2a",
+      "messageHash": "0xa51ecf912a35d72d2562f29a621133c7155155a4432e79f4bd8ade85f1f7e677",
+      "signature": "0x064e78c176159d23024c735e0f50086f2cd729f9b0aaa52c784d0bb3ce101a690808e5280d409d9f94805c06d339fa60d0291de92fcc0c67bf14804ef4feacf51c",
+      "date": "2026-12-19T17:44:10.917Z",
+      "version": 2,
+      "nonce": "bwn1.1797705850917.yMqogr4v8c4rpN-oHdfwQA.mDDxM9SsLLkEOhTfYVb1-5j6ag_F6ZT7IxtmBfmb5iM",
+      "sealedHash": "0x64a47948daf2432eaa9a01f6f99c6db6d21035becf52c827e6920adea237db8b"
+    }
+  ]
+}

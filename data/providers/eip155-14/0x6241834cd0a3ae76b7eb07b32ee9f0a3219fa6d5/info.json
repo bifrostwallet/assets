@@ -1,10 +1,12 @@
 {
   "name": "NORTSO",
-  "description": "NORTSO is a Norwegian-based data provider aiming to provide the most accurate price signals on the network.",
+  "description": "NORTSO is a Norwegian-based data provider aiming to provide the most accurate price signals on the network. The provider has been operating since Songbird and Flare launch, and we are one of few data providers being trusted by Flare to be an FAsset agent.",
   "logoURL": "providers/eip155-14/0x6241834cd0a3ae76b7eb07b32ee9f0a3219fa6d5/logo.webp",
   "logoHash": "805f5783a685530c8082593388126ebb11d8886489c663dd5a1bdd23de56dbc3",
   "websiteURL": "https://nortso.xyz",
-  "links": {},
+  "links": {
+    "x": "https://x.com/nortso"
+  },
   "identityAddress": "0x6241834cd0a3ae76b7eb07b32ee9f0a3219fa6d5",
   "delegationAddress": "0x00c0ffef480e392f5fe7af592214855ff872fa80",
   "signingPolicyAddress": "0xac30f31806e290782293f6e3d30cb5f46fb337ab",
@@ -16,6 +18,7 @@
     "NodeID-9so5xxbAxuoqz5MANESDbLEQKetKP7AiW",
     "NodeID-K4iQCzQ6VSYUchEFNBSvQwhWaunb7sZe5"
   ],
+  "acknowledgedResponsibilities": true,
   "listed": true,
   "managementGroup": true,
   "domainLinked": false,

@@ -5,12 +5,12 @@
     {
       "signerName": "FTSO EU",
       "signerAddress": "0x267757380d129191994ed55606e41ab3aac52b6a",
-      "messageHash": "0x2de16c8deba54faffac18b6af97e3eef0099efded9ea907eb6e45a12d892f7e4",
-      "signature": "0xd6af0429bd60bc0d9e2bdd15d2113119a7827e671f4a5b7504ed5cdf2a4669da241760b39c8d2772b0c5c5d4755fe5cdc73bcba8e75931af230192bcde17025f1c",
-      "date": "2026-11-22T16:21:37.496Z",
+      "messageHash": "0x77acf213e720adb3cb1912d56709972eceb9aaf98298accaf0a6bbb6ba65ff61",
+      "signature": "0x8313787ee8e3af9131d2151e2ab420b921fc6acdb2cacbb67668ef272f9ba46571c03cb1871abe7268007a2b8bfb55cb842be6d6964c52584034cd33746ca2f41b",
+      "date": "2026-12-19T08:20:59.564Z",
       "version": 2,
-      "nonce": "bwn1.1795368097496.KQHwj9zfsQ5RqF_olq1p3w.9oXbtDXGnBX6-kqni5qabRuxph1IOWwEBLfTqEx8Xsc",
-      "sealedHash": "0xdfaf910f4d44540ddeb3bb135711bc31b9067692898e9b5fb6b04a06b058a154"
+      "nonce": "bwn1.1797672059564.4S-HvXU8menEQRLvcRBlSQ.qHPPlY0Q6YhXV_fb3yYetboPKbnG0Eh3FuQyYCkvcg4",
+      "sealedHash": "0x34997901983eaa496c701c21f76f5575d5a223c651e3f7ef0206bdd97a99fbb1"
     }
   ]
 }

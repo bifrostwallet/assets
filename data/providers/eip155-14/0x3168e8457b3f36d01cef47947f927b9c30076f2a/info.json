@@ -4,7 +4,9 @@
   "logoURL": "providers/eip155-14/0x3168e8457b3f36d01cef47947f927b9c30076f2a/logo.webp",
   "logoHash": "8f830d58156e7e9a9697fa1abdae2a006a2d4c7c9e2908c1ecfebb0bf16fb4af",
   "websiteURL": "https://www.aimlezz.com",
-  "links": {},
+  "links": {
+    "x": "https://x.com/AimlezzFTSO"
+  },
   "identityAddress": "0x3168e8457b3f36d01cef47947f927b9c30076f2a",
   "delegationAddress": "0xd1edc6dd3ba8b0881a44002ac501a69e924b8f00",
   "signingPolicyAddress": "0xea72945433e66c231a2cf1cf5e4cb17de16d7adc",
@@ -12,6 +14,7 @@
   "submitSignaturesAddress": "0x140d0f593cd223eff17ee4e9dfecdd49fc29473b",
   "publicKey": "0x0b5b2c88e2636345831288815c95f8673f28478bec879661095d7b89b684257b14d93fc8b5443b687b5e75abfb67f4c8c65595aeb90152af16a1b724f3b767fa",
   "validators": ["NodeID-DcUJTi6u5Xoutgr1A25iMu4Rp5JEbsEqr"],
+  "acknowledgedResponsibilities": true,
   "listed": true,
   "managementGroup": true,
   "domainLinked": false,
