@@ -49,6 +49,7 @@
     "submitSignaturesAddress": "0x732d031eddea4b28b3860962cb30d451eb562502",
     "publicKey": "0x1ceba7e9204ab56e64a834b6b9a933a713c43ecc38c37561702de6425f7c1518050098010ff9f9887f543cf217a4886c58dde743302f07003aa57f4732156417",
     "validators": ["NodeID-6cnsMcUNTJwCcDuAyPwJqEaVa6yMrk8eq"],
+    "acknowledgedResponsibilities": true,
     "listed": true,
     "managementGroup": false,
     "domainLinked": false,
@@ -261,7 +262,10 @@
     "logoURL": "https://cdn.jsdelivr.net/gh/bifrostwallet/assets@main/data/providers/eip155-14/0x8372deecfe2a7b700031ab2b455df6b02b9c0cc1/logo.webp",
     "logoHash": "1133027924f09b62af22cfef344b05645e8009fcf481f4acf162fbf615f93406",
     "websiteURL": "https://www.flare-base.io",
-    "links": {},
+    "links": {
+      "github": "https://github.com/pennywise83",
+      "x": "https://x.com/FlareBase_io"
+    },
     "identityAddress": "0x8372deecfe2a7b700031ab2b455df6b02b9c0cc1",
     "delegationAddress": "0xac2884a4479bf7c21aa0462d52bc9c76c3a9a3dd",
     "signingPolicyAddress": "0x526a35584129879950c1b044f5627812217b833a",
@@ -272,6 +276,7 @@
       "NodeID-J9tdd552FoPfAZboP3WwWqXvvrJDqkW97",
       "NodeID-Ms5oKoFmzxNYgpAnppbY62GYmQcTQbXhV"
     ],
+    "acknowledgedResponsibilities": true,
     "listed": true,
     "managementGroup": true,
     "domainLinked": false,
@@ -430,11 +435,13 @@
   },
   {
     "name": "NORTSO",
-    "description": "NORTSO is a Norwegian-based data provider aiming to provide the most accurate price signals on the network.",
+    "description": "NORTSO is a Norwegian-based data provider aiming to provide the most accurate price signals on the network. The provider has been operating since Songbird and Flare launch, and we are one of few data providers being trusted by Flare to be an FAsset agent.",
     "logoURL": "https://cdn.jsdelivr.net/gh/bifrostwallet/assets@main/data/providers/eip155-14/0x6241834cd0a3ae76b7eb07b32ee9f0a3219fa6d5/logo.webp",
     "logoHash": "805f5783a685530c8082593388126ebb11d8886489c663dd5a1bdd23de56dbc3",
     "websiteURL": "https://nortso.xyz",
-    "links": {},
+    "links": {
+      "x": "https://x.com/nortso"
+    },
     "identityAddress": "0x6241834cd0a3ae76b7eb07b32ee9f0a3219fa6d5",
     "delegationAddress": "0x00c0ffef480e392f5fe7af592214855ff872fa80",
     "signingPolicyAddress": "0xac30f31806e290782293f6e3d30cb5f46fb337ab",
@@ -446,6 +453,7 @@
       "NodeID-9so5xxbAxuoqz5MANESDbLEQKetKP7AiW",
       "NodeID-K4iQCzQ6VSYUchEFNBSvQwhWaunb7sZe5"
     ],
+    "acknowledgedResponsibilities": true,
     "listed": true,
     "managementGroup": true,
     "domainLinked": false,
@@ -965,11 +973,15 @@
   },
   {
     "name": "FTSO EU",
-    "description": "Ftso.eu is one of the oldest signal providers building on Flare, with a strong community and presence. Our signals are weighted, dynamic, resilient and processed with an innovative approach on a distributed P2P network to guarantee their accuracy.",
+    "description": "Ftso.eu is one of the oldest signal providers building on Flare, with a strong community and presence. Our signals are weighted, dynamic, resilient and processed with an innovative approach to guarantee their accuracy.",
     "logoURL": "https://cdn.jsdelivr.net/gh/bifrostwallet/assets@main/data/providers/eip155-14/0x267757380d129191994ed55606e41ab3aac52b6a/logo.webp",
     "logoHash": "8bec77912a0dc419ad246def99a62e6f4648247fe2499b2127b40ba6cb304d5a",
     "websiteURL": "https://www.ftso.eu",
-    "links": {},
+    "links": {
+      "github": "https://github.com/ftsoeu",
+      "x": "https://x.com/ftso_eu",
+      "telegram": "https://t.me/ftso_eu"
+    },
     "identityAddress": "0x267757380d129191994ed55606e41ab3aac52b6a",
     "delegationAddress": "0xb0421af2cffb21d8a0be4087448146e4f9cbd306",
     "signingPolicyAddress": "0xb591f31d60920cc3ccad36831e09cc187cc742fb",
@@ -1098,7 +1110,9 @@
     "logoURL": "https://cdn.jsdelivr.net/gh/bifrostwallet/assets@main/data/providers/eip155-14/0x3168e8457b3f36d01cef47947f927b9c30076f2a/logo.webp",
     "logoHash": "8f830d58156e7e9a9697fa1abdae2a006a2d4c7c9e2908c1ecfebb0bf16fb4af",
     "websiteURL": "https://www.aimlezz.com",
-    "links": {},
+    "links": {
+      "x": "https://x.com/AimlezzFTSO"
+    },
     "identityAddress": "0x3168e8457b3f36d01cef47947f927b9c30076f2a",
     "delegationAddress": "0xd1edc6dd3ba8b0881a44002ac501a69e924b8f00",
     "signingPolicyAddress": "0xea72945433e66c231a2cf1cf5e4cb17de16d7adc",
@@ -1106,6 +1120,7 @@
     "submitSignaturesAddress": "0x140d0f593cd223eff17ee4e9dfecdd49fc29473b",
     "publicKey": "0x0b5b2c88e2636345831288815c95f8673f28478bec879661095d7b89b684257b14d93fc8b5443b687b5e75abfb67f4c8c65595aeb90152af16a1b724f3b767fa",
     "validators": ["NodeID-DcUJTi6u5Xoutgr1A25iMu4Rp5JEbsEqr"],
+    "acknowledgedResponsibilities": true,
     "listed": true,
     "managementGroup": true,
     "domainLinked": false,
@@ -2113,7 +2128,11 @@
     "logoURL": "https://cdn.jsdelivr.net/gh/bifrostwallet/assets@main/data/providers/eip155-14/0xeb5bb53864d7e2e67e62a8671f816737eec45cf4/logo.webp",
     "logoHash": "b344bbfead835b318e0bfc6b95bb5b0406cf34e7d98773bfc223664246e944be",
     "websiteURL": "https://resonanceoracle.xyz",
-    "links": {},
+    "links": {
+      "github": "https://github.com/OrionicsLtd",
+      "x": "https://x.com/resonanceoracle",
+      "reddit": "https://www.reddit.com/user/resonance_oracle/"
+    },
     "identityAddress": "0xeb5bb53864d7e2e67e62a8671f816737eec45cf4",
     "delegationAddress": "0x62571de064cac560207b7116c6d87c818f7376cc",
     "signingPolicyAddress": "0x1b073bfe6bc73b48781757e6022063031e4f2497",
@@ -2124,6 +2143,7 @@
       "NodeID-GZFJBtR95xYQf785nJwXK5dQ1MsEtbXEx",
       "NodeID-PSA7QAZ3s8cWwbuZ3qiCfodcRAa1DwHxA"
     ],
+    "acknowledgedResponsibilities": true,
     "listed": true,
     "managementGroup": true,
     "domainLinked": false,

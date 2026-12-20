@@ -4,7 +4,10 @@
   "logoURL": "providers/eip155-14/0x8372deecfe2a7b700031ab2b455df6b02b9c0cc1/logo.webp",
   "logoHash": "1133027924f09b62af22cfef344b05645e8009fcf481f4acf162fbf615f93406",
   "websiteURL": "https://www.flare-base.io",
-  "links": {},
+  "links": {
+    "github": "https://github.com/pennywise83",
+    "x": "https://x.com/FlareBase_io"
+  },
   "identityAddress": "0x8372deecfe2a7b700031ab2b455df6b02b9c0cc1",
   "delegationAddress": "0xac2884a4479bf7c21aa0462d52bc9c76c3a9a3dd",
   "signingPolicyAddress": "0x526a35584129879950c1b044f5627812217b833a",
@@ -15,6 +18,7 @@
     "NodeID-J9tdd552FoPfAZboP3WwWqXvvrJDqkW97",
     "NodeID-Ms5oKoFmzxNYgpAnppbY62GYmQcTQbXhV"
   ],
+  "acknowledgedResponsibilities": true,
   "listed": true,
   "managementGroup": true,
   "domainLinked": false,

@@ -4,7 +4,11 @@
   "logoURL": "providers/eip155-14/0xeb5bb53864d7e2e67e62a8671f816737eec45cf4/logo.webp",
   "logoHash": "b344bbfead835b318e0bfc6b95bb5b0406cf34e7d98773bfc223664246e944be",
   "websiteURL": "https://resonanceoracle.xyz",
-  "links": {},
+  "links": {
+    "github": "https://github.com/OrionicsLtd",
+    "x": "https://x.com/resonanceoracle",
+    "reddit": "https://www.reddit.com/user/resonance_oracle/"
+  },
   "identityAddress": "0xeb5bb53864d7e2e67e62a8671f816737eec45cf4",
   "delegationAddress": "0x62571de064cac560207b7116c6d87c818f7376cc",
   "signingPolicyAddress": "0x1b073bfe6bc73b48781757e6022063031e4f2497",
@@ -15,6 +19,7 @@
     "NodeID-GZFJBtR95xYQf785nJwXK5dQ1MsEtbXEx",
     "NodeID-PSA7QAZ3s8cWwbuZ3qiCfodcRAa1DwHxA"
   ],
+  "acknowledgedResponsibilities": true,
   "listed": true,
   "managementGroup": true,
   "domainLinked": false,

@@ -4,7 +4,9 @@
   "logoURL": "providers/eip155-19/0x3ed54c61ec0ff7c144d547c2d032392864e66ca2/logo.webp",
   "logoHash": "805f5783a685530c8082593388126ebb11d8886489c663dd5a1bdd23de56dbc3",
   "websiteURL": "https://nortso.xyz",
-  "links": {},
+  "links": {
+    "x": "https://x.com/nortso"
+  },
   "identityAddress": "0x3ed54c61ec0ff7c144d547c2d032392864e66ca2",
   "delegationAddress": "0x04a8b3171fbbfe4554b55190b43e709c4b672030",
   "signingPolicyAddress": "0xf0c331bdcf75295a726834194178c951d2281799",
@@ -12,6 +14,7 @@
   "submitSignaturesAddress": "0xac9cbd0f0b6ccc7ef984981f4c4d8a6a858fc79f",
   "publicKey": "0x017d5ddba0bccf8b1f245efa0bbc6d44eae746ee72028fc9175ba0c054c4d0d605fdb63cbcfe808e40c5697942b7d12418711054a60e80fc39e5d1948d9f11ba",
   "validators": [],
+  "acknowledgedResponsibilities": true,
   "listed": true,
   "managementGroup": true,
   "domainLinked": false,
