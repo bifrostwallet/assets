@@ -17,7 +17,11 @@ import { dappSlugFromUrl } from "../src/convert.js";
 import {
   type DappCategoryGroup,
   dappCategoryErrors,
+  POPULAR_DAPPS_MAX,
+  popularDappErrors,
   readDappCategories,
+  readPopularDapps,
+  removePopularDapp,
   validateDappCategories,
 } from "../src/dappCategories.js";
 import { convertDappLogoPng } from "../src/dappLogo.js";
@@ -218,8 +222,8 @@ describe("curated dapps", () => {
       [
         [
           "sparkdex-ai",
-          "blazeswap-xyz",
           "enosys-global",
+          "blazeswap-xyz",
           "app-flamix-trade",
           "xpmarket-com",
           "xmagnetic-org",
@@ -348,5 +352,47 @@ describe("dapp logo conversion", () => {
     fs.writeFileSync(webpPath, webp);
     const validation = isValidImage(webpPath);
     assert.equal(validation.isValid, true, validation.errors.join("; "));
+  });
+});
+
+describe("popular dapps", () => {
+  test("lists known dapps, at most ten, none repeated", () => {
+    const slugs = ["sparkdex-ai", "au-cc"];
+    assert.deepEqual(popularDappErrors([], slugs), []);
+    assert.deepEqual(popularDappErrors(["au-cc", "sparkdex-ai"], slugs), []);
+    assert.deepEqual(popularDappErrors(["missing-dapp"], slugs), [
+      "slug missing-dapp in popular.json does not exist",
+    ]);
+    assert.deepEqual(popularDappErrors(["au-cc", "au-cc"], slugs), [
+      "slug au-cc repeats in popular.json",
+    ]);
+    assert.deepEqual(popularDappErrors([""], slugs), ["popular.json has a non-string slug"]);
+    assert.deepEqual(popularDappErrors({}, slugs), ["popular.json must be an array"]);
+    const many = Array.from({ length: POPULAR_DAPPS_MAX + 1 }, (_, index) => `dapp-${index}`);
+    assert.ok(
+      popularDappErrors(many, many).includes(
+        `popular.json lists ${POPULAR_DAPPS_MAX + 1} dapps, at most ${POPULAR_DAPPS_MAX}`,
+      ),
+    );
+  });
+
+  test("data/dapps/popular.json is valid", () => {
+    const slugs = fs
+      .readdirSync(DAPPS_DIR, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => entry.name);
+    assert.deepEqual(popularDappErrors(readPopularDapps(), slugs), []);
+  });
+
+  test("remove:dapp drops a removed dapp from popular.json", () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "popular-"));
+    fs.mkdirSync(path.join(root, "data", "dapps"), { recursive: true });
+    const file = path.join(root, "data", "dapps", "popular.json");
+    fs.writeFileSync(file, '["au-cc", "sparkdex-ai"]\n');
+
+    assert.equal(removePopularDapp("sparkdex-ai", root), true);
+    assert.deepEqual(JSON.parse(fs.readFileSync(file, "utf8")), ["au-cc"]);
+    assert.equal(removePopularDapp("sparkdex-ai", root), false);
+    fs.rmSync(root, { recursive: true, force: true });
   });
 });

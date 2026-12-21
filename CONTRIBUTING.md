@@ -153,11 +153,13 @@ Dapp URLs come from an official project source: the project's own docs or GitHub
 
 Browser chips are hand-edited in `data/dapps/categories.json`, an ordered array of `{ id, label, dapps }`. The order is `dex`, `lending`, `yield`, `staking`, `bridges`, `marketplaces`, `social`, `games`, `explorers`, `other`. Order inside a chip is curated. A dapp may appear in more than one chip. Every dapp folder appears in at least one chip. `bridges` is cross-chain token and message transfer. `marketplaces` is NFT marketplaces only. `explorers` is block explorers and chain analytics sites. `other` is the fallback chip. `info.json` carries neither `category` nor `featured`. The chip file is kept in that curated order. `./yarn check:contracts` fails when a dapp folder is missing from the chips. `./yarn check:dapps` warns in that case and still exits 0.
 
+Popular dapps are hand-edited in `data/dapps/popular.json`: an array of up to 10 dapp slugs, in the order the wallet shows them. The package returns it from `getPopularDapps()`. An empty array shows no Popular list.
+
 ```bash
 ./yarn check:dapps
 ```
 
-`./yarn check:dapps` fails when an `info.json` breaks the schema (title, description, https URL, `logoURL`, `logoHash`, allowed CAIP-2 chains), when `logo.webp` is missing, not WebP, the wrong size, or a different hash, and when `categories.json` names a missing slug, repeats a slug inside one chip, or uses a category id outside `DAPP_CATEGORIES`.
+`./yarn check:dapps` fails when an `info.json` breaks the schema (title, description, https URL, `logoURL`, `logoHash`, allowed CAIP-2 chains), when `logo.webp` is missing, not WebP, the wrong size, or a different hash, and when `categories.json` names a missing slug, repeats a slug inside one chip, or uses a category id outside `DAPP_CATEGORIES`, and when `popular.json` names a missing slug, repeats one, or lists more than 10.
 
 ## Contracts
 

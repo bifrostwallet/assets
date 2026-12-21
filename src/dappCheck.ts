@@ -7,7 +7,13 @@ import {
   type DappInfo,
 } from "./config.js";
 import { sha256Hex } from "./convert.js";
-import { dappCategoryErrors, listDappSlugs, readDappCategories } from "./dappCategories.js";
+import {
+  dappCategoryErrors,
+  listDappSlugs,
+  popularDappErrors,
+  readDappCategories,
+  readPopularDapps,
+} from "./dappCategories.js";
 import { isValidDescription, isValidImage, isValidName, isValidURL } from "./validate.js";
 import { isWebpMagic } from "./webp.js";
 
@@ -125,6 +131,13 @@ function categoryIssues(
   for (const issue of dappCategoryErrors(categories, slugs)) {
     if (UNCATEGORIZED_RE.test(issue)) warnings.push(issue);
     else errors.push(issue);
+  }
+  try {
+    errors.push(...popularDappErrors(readPopularDapps(root), slugs));
+  } catch (error) {
+    errors.push(
+      `popular.json could not be read: ${error instanceof Error ? error.message : String(error)}`,
+    );
   }
   return { errors, warnings };
 }

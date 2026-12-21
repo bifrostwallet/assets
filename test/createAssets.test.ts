@@ -44,6 +44,7 @@ interface Assets {
   getDapps: () => DappRecord[];
   getDapp: (slug: string) => DappRecord | null;
   getDappCategories: () => DappChip[];
+  getPopularDapps: () => string[];
 }
 
 const GETTERS = [
@@ -57,6 +58,7 @@ const GETTERS = [
   "getListedValidators",
   "getManagementGroupProviders",
   "getNativeToken",
+  "getPopularDapps",
   "getProvider",
   "getProviders",
   "getToken",
@@ -192,6 +194,10 @@ describe("createAssets", { concurrency: false }, () => {
     assert.equal(assets.getDapp("missing-dapp"), null);
     const categories = readDistJson<DappChip[]>("dapps/categories.json");
     assert.deepEqual(assets.getDappCategories(), categories);
+    assert.deepEqual(assets.getPopularDapps(), readDistJson<string[]>("dapps/popular.json"));
+    for (const slug of assets.getPopularDapps()) {
+      assert.ok(assets.getDapp(slug), `popular dapp ${slug} is in the catalog`);
+    }
     const dex = categories.find((chip) => chip.id === "dex");
     assert.ok(dex);
     assert.ok(dex.dapps.includes("sparkdex-ai"));
