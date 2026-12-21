@@ -6,7 +6,6 @@ import { createRequire } from "node:module";
 import * as path from "node:path";
 import { after, before, describe, test } from "node:test";
 import { toRelativeAssetPath } from "../src/assetUrl.js";
-import { DAPP_CATEGORIES, DAPP_CATEGORY_LABELS } from "../src/config.js";
 import {
   CONTRACT_CATEGORIES,
   CONTRACT_CATEGORY_LABELS,
@@ -667,13 +666,10 @@ describe("published package lookups", { concurrency: false }, () => {
       createAssets: (options: { baseURL: string }) => {
         getContract: (chainId: string, address: string) => ContractInfo | null;
         getContracts: (chainId?: string) => ContractInfo[];
-        getDappCategories: () => { id: string; label: string; dapps: string[] }[];
       };
       CONTRACT_CHAIN_IDS: string[];
       CONTRACT_CATEGORIES: readonly string[];
       CONTRACT_CATEGORY_LABELS: Record<string, string>;
-      DAPP_CATEGORIES: readonly string[];
-      DAPP_CATEGORY_LABELS: Record<string, string>;
     };
     const assets = published.createAssets({ baseURL: PACKAGE_BASE });
     const fromPackage = assets.getContract(
@@ -698,19 +694,12 @@ describe("published package lookups", { concurrency: false }, () => {
     assert.equal(assets.getContract("xrpl:0", FLARE_CORE_VAULT.toLowerCase()), null);
     assert.deepEqual(published.CONTRACT_CATEGORIES, [...CONTRACT_CATEGORIES]);
     assert.deepEqual(published.CONTRACT_CATEGORY_LABELS, CONTRACT_CATEGORY_LABELS);
-    const packaged = {
-      getDappCategories: assets.getDappCategories,
-      DAPP_CATEGORIES: published.DAPP_CATEGORIES,
-      DAPP_CATEGORY_LABELS: published.DAPP_CATEGORY_LABELS,
-    };
-    const categoryFile = path.join(process.cwd(), "data", "dapps", "categories.json");
-    const packagedFile = path.join(process.cwd(), "dist", "dapps", "categories.json");
     assert.equal(fs.existsSync(path.join(process.cwd(), "dist", "dapps", "all.json")), false);
-    assert.equal(fs.readFileSync(packagedFile, "utf8"), fs.readFileSync(categoryFile, "utf8"));
-    const parsedCategories = JSON.parse(fs.readFileSync(categoryFile, "utf8"));
-    assert.deepEqual(packaged.getDappCategories(), parsedCategories);
-    assert.deepEqual(packaged.DAPP_CATEGORIES, [...DAPP_CATEGORIES]);
-    assert.deepEqual(packaged.DAPP_CATEGORY_LABELS, DAPP_CATEGORY_LABELS);
+    assert.equal(
+      fs.existsSync(path.join(process.cwd(), "dist", "dapps", "categories.json")),
+      false,
+    );
+    assert.equal("DAPP_CATEGORIES" in published, false);
     assert.equal(
       assets.getContract("eip155:19", "0x0000000000000000000000000000000000000001"),
       null,

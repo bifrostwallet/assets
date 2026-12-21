@@ -7,24 +7,16 @@ import {
   type DappInfo,
 } from "./config.js";
 import { sha256Hex } from "./convert.js";
-import {
-  dappCategoryErrors,
-  listDappSlugs,
-  popularDappErrors,
-  readDappCategories,
-  readPopularDapps,
-} from "./dappCategories.js";
+import { listDappSlugs, popularDappErrors, readPopularDapps } from "./dappPopular.js";
 import { isValidDescription, isValidImage, isValidName, isValidURL } from "./validate.js";
 import { isWebpMagic } from "./webp.js";
 
-/** Problems that fail `check:dapps`, plus uncategorized-dapp warnings. */
+/** Problems that fail `check:dapps`. */
 export interface DappCheckResult {
   errors: string[];
-  warnings: string[];
 }
 
 const HASH_RE = /^[0-9a-f]{64}$/;
-const UNCATEGORIZED_RE = /^dapp .+ is in no category$/;
 const ALLOWED_CHAINS = new Set<string>(DAPP_CHAIN_IDS);
 
 function dappsDir(root: string): string {
@@ -111,35 +103,14 @@ function logoErrors(root: string, slug: string, claimedHash: string | undefined)
   return errors;
 }
 
-function categoryIssues(
-  root: string,
-  slugs: readonly string[],
-): { errors: string[]; warnings: string[] } {
-  const errors: string[] = [];
-  const warnings: string[] = [];
-  let categories: unknown;
+function popularIssues(root: string, slugs: readonly string[]): string[] {
   try {
-    categories = readDappCategories(root);
+    return popularDappErrors(readPopularDapps(root), slugs);
   } catch (error) {
-    return {
-      errors: [
-        `categories.json could not be read: ${error instanceof Error ? error.message : String(error)}`,
-      ],
-      warnings,
-    };
-  }
-  for (const issue of dappCategoryErrors(categories, slugs)) {
-    if (UNCATEGORIZED_RE.test(issue)) warnings.push(issue);
-    else errors.push(issue);
-  }
-  try {
-    errors.push(...popularDappErrors(readPopularDapps(root), slugs));
-  } catch (error) {
-    errors.push(
+    return [
       `popular.json could not be read: ${error instanceof Error ? error.message : String(error)}`,
-    );
+    ];
   }
-  return { errors, warnings };
 }
 
 /**
@@ -189,7 +160,7 @@ export function checkDappCatalog(root = process.cwd()): DappCheckResult {
   const errors: string[] = [];
   const dir = dappsDir(root);
   if (!fs.existsSync(dir)) {
-    return { errors: ["data/dapps is missing"], warnings: [] };
+    return { errors: ["data/dapps is missing"] };
   }
 
   const slugs = listDappSlugs(root);
@@ -217,7 +188,6 @@ export function checkDappCatalog(root = process.cwd()): DappCheckResult {
     errors.push(...logoErrors(root, slug, typeof claimed === "string" ? claimed : undefined));
   }
 
-  const categories = categoryIssues(root, slugs);
-  errors.push(...categories.errors);
-  return { errors, warnings: categories.warnings };
+  errors.push(...popularIssues(root, slugs));
+  return { errors };
 }

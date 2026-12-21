@@ -202,7 +202,7 @@ const provider = assets.findProviderByValidator(
 
 ### Other lookups
 
-`assets.getTokens(chainId)`, `assets.getToken(chainId, address)`, `assets.getNativeToken(chainId)`, and `assets.getXrplToken(issuer, currency)` read the token catalog. `getXrplToken` keeps the issuer and currency case. `getNativeToken` also covers Bitcoin, Litecoin and Dogecoin (`bip122:<genesis hash prefix>`, e.g. `bip122:000000000019d6689c085ae165831e93`) and XRP (`xrpl:0` and XRP Ledger Testnet `xrpl:1`, which holds only its native coin). XRP is not in `getTokens("xrpl:0")`, which lists issued tokens only. `assets.getContracts` and `assets.getContract` read contract names, including named XRPL accounts (`xrpl:0`). `getContract` matches an EVM address in any case and an XRPL r-address exactly. A named XRPL account may carry `requiresDestinationTag: true`, which means a payment to it needs a destination tag. A `vault` contract carries a `description` and may carry a `curator` (`{ project, name, logoURL, logoHash }`), for a vault details screen. `assets.getDapps()` returns every dapp, and `assets.getDapp(slug)` returns one dapp or `null`. `assets.getDappCategories()` returns the browser chips. Show a dapp with `logoURL`, the same as a provider or token. The records themselves are described in [CONTRIBUTING.md](CONTRIBUTING.md).
+`assets.getTokens(chainId)`, `assets.getToken(chainId, address)`, `assets.getNativeToken(chainId)`, and `assets.getXrplToken(issuer, currency)` read the token catalog. `getXrplToken` keeps the issuer and currency case. `getNativeToken` also covers Bitcoin, Litecoin and Dogecoin (`bip122:<genesis hash prefix>`, e.g. `bip122:000000000019d6689c085ae165831e93`) and XRP (`xrpl:0` and XRP Ledger Testnet `xrpl:1`, which holds only its native coin). XRP is not in `getTokens("xrpl:0")`, which lists issued tokens only. `assets.getContracts` and `assets.getContract` read contract names, including named XRPL accounts (`xrpl:0`). `getContract` matches an EVM address in any case and an XRPL r-address exactly. A named XRPL account may carry `requiresDestinationTag: true`, which means a payment to it needs a destination tag. A `vault` contract carries a `description` and may carry a `curator` (`{ project, name, logoURL, logoHash }`), for a vault details screen. `assets.getDapps()` returns every dapp, and `assets.getDapp(slug)` returns one dapp or `null`. `assets.getPopularDapps()` returns the popular dapp slugs in display order. Show a dapp with `logoURL`, the same as a provider or token. The records themselves are described in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ```typescript
 import { createAssets } from "@bifrostwallet/assets";
@@ -247,15 +247,8 @@ const issued = assets.getXrplToken(
 //   ...
 // }
 
-const chips = assets.getDappCategories();
-// [
-//   {
-//     id: "dex",
-//     label: "DEX",
-//     dapps: ["sparkdex-ai", "blazeswap-xyz", ...],
-//   },
-//   ...
-// ]
+const popular = assets.getPopularDapps();
+// ["portal-flare-network"]
 ```
 
 ### Signatures
@@ -298,7 +291,7 @@ Compared with the package and logos you host:
 
 - No version pin. The URL is `@main`, so changes arrive unannounced and can break you.
 - List and logo requests from your users go to jsDelivr.
-- Providers and their validator NodeIDs only. No tokens, contracts, dapps, or dapp categories.
+- Providers and their validator NodeIDs only. No tokens, contracts or dapps.
 - No TypeScript types, and no helpers for lookups, listed filters, or finding a provider from a validator.
 - No signature checks. Those ship on `@bifrostwallet/assets/signatures`.
 

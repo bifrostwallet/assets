@@ -110,9 +110,6 @@ async function addDapp(): Promise<void> {
     const logoOutputPath = path.join(outputDir, "logo.webp");
     fs.writeFileSync(logoOutputPath, webp);
     console.info(`📁 Dapp logo saved to: ${toRelativePath(logoOutputPath)}`);
-    console.info(
-      `Add ${slug} to data/dapps/categories.json by hand. Chip order is curated and this script does not edit that file.`,
-    );
 
     console.info("\n✅ Dapp added successfully!");
   } catch (error) {

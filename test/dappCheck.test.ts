@@ -4,7 +4,6 @@ import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
 import { describe, test } from "node:test";
-import { DAPP_CATEGORIES, DAPP_CATEGORY_LABELS, type DappCategory } from "../src/config.js";
 import { sha256Hex } from "../src/convert.js";
 import { checkDappCatalog, collectDappLogoErrors } from "../src/dappCheck.js";
 
@@ -23,21 +22,12 @@ function webp(width: number, height: number): Buffer {
   return Buffer.concat([Buffer.from("RIFF"), size, payload]);
 }
 
-function writeCategories(
-  root: string,
-  membership: Partial<Record<DappCategory, string[]>> = {},
-): void {
-  const categories = DAPP_CATEGORIES.map((id) => ({
-    id,
-    label: DAPP_CATEGORY_LABELS[id],
-    dapps: membership[id] ?? [],
-  }));
+function writePopular(root: string, popular: string[] = []): void {
   fs.mkdirSync(path.join(root, "data", "dapps"), { recursive: true });
   fs.writeFileSync(
-    path.join(root, "data", "dapps", "categories.json"),
-    `${JSON.stringify(categories, null, 2)}\n`,
+    path.join(root, "data", "dapps", "popular.json"),
+    `${JSON.stringify(popular)}\n`,
   );
-  fs.writeFileSync(path.join(root, "data", "dapps", "popular.json"), "[]\n");
 }
 
 function writeDapp(
@@ -70,15 +60,14 @@ function fixture(): string {
 function validRoot(): { root: string; logoHash: string } {
   const root = fixture();
   const logoHash = writeDapp(root, "example-com", webp(128, 128));
-  writeCategories(root, { other: ["example-com"] });
+  writePopular(root);
   return { root, logoHash };
 }
 
 describe("check:dapps", () => {
-  test("the curated catalog has no errors or uncategorized warnings", () => {
+  test("the curated catalog has no errors", () => {
     const result = checkDappCatalog();
     assert.deepEqual(result.errors, []);
-    assert.deepEqual(result.warnings, []);
   });
 
   test("fails on schema violations", () => {
@@ -91,7 +80,7 @@ describe("check:dapps", () => {
       logoHash: "ABCDEF",
       chains: ["not-a-chain"],
     });
-    writeCategories(root, { other: ["example-com"] });
+    writePopular(root);
     const { errors } = checkDappCatalog(root);
     assert.ok(errors.some((error) => error.includes("title is invalid")));
     assert.ok(errors.some((error) => error.includes("description is invalid")));
@@ -105,7 +94,7 @@ describe("check:dapps", () => {
     const missing = fixture();
     writeDapp(missing, "example-com", webp(128, 128));
     fs.unlinkSync(path.join(missing, "data", "dapps", "example-com", "logo.webp"));
-    writeCategories(missing, { other: ["example-com"] });
+    writePopular(missing);
     assert.ok(
       checkDappCatalog(missing).errors.some((error) => error.includes("logo.webp is missing")),
     );
@@ -113,19 +102,19 @@ describe("check:dapps", () => {
     const png = fixture();
     writeDapp(png, "example-com", webp(128, 128));
     fs.writeFileSync(path.join(png, "data", "dapps", "example-com", "logo.webp"), "not webp");
-    writeCategories(png, { other: ["example-com"] });
+    writePopular(png);
     assert.ok(checkDappCatalog(png).errors.some((error) => error.includes("logo must be WebP")));
 
     const small = fixture();
     writeDapp(small, "example-com", webp(1, 1));
-    writeCategories(small, { other: ["example-com"] });
+    writePopular(small);
     assert.ok(
       checkDappCatalog(small).errors.some((error) => error.includes("less than minimum required")),
     );
 
     const drifted = fixture();
     writeDapp(drifted, "example-com", webp(128, 128), { logoHash: "a".repeat(64) });
-    writeCategories(drifted, { other: ["example-com"] });
+    writePopular(drifted);
     assert.ok(
       checkDappCatalog(drifted).errors.some((error) =>
         error.includes("logoHash does not match logo.webp"),
@@ -135,37 +124,6 @@ describe("check:dapps", () => {
       collectDappLogoErrors(drifted).some((error) =>
         error.includes("logoHash does not match logo.webp"),
       ),
-    );
-  });
-
-  test("fails on an unknown slug, a duplicate within a chip, or an unknown category id", () => {
-    const unknown = fixture();
-    writeDapp(unknown, "example-com", webp(128, 128));
-    writeCategories(unknown, { dex: ["missing-dapp"], other: ["example-com"] });
-    assert.ok(
-      checkDappCatalog(unknown).errors.some((error) =>
-        error.includes("slug missing-dapp in dex does not exist"),
-      ),
-    );
-
-    const duplicate = fixture();
-    writeDapp(duplicate, "example-com", webp(128, 128));
-    writeCategories(duplicate, { other: ["example-com", "example-com"] });
-    assert.ok(
-      checkDappCatalog(duplicate).errors.some((error) =>
-        error.includes("slug example-com repeats within other"),
-      ),
-    );
-
-    const badId = fixture();
-    writeDapp(badId, "example-com", webp(128, 128));
-    writeCategories(badId, { other: ["example-com"] });
-    const categoriesPath = path.join(badId, "data", "dapps", "categories.json");
-    const categories = JSON.parse(fs.readFileSync(categoriesPath, "utf8")) as { id: string }[];
-    categories[1].id = "nft";
-    fs.writeFileSync(categoriesPath, `${JSON.stringify(categories, null, 2)}\n`);
-    assert.ok(
-      checkDappCatalog(badId).errors.some((error) => error.includes("not an allowed category")),
     );
   });
 
@@ -181,29 +139,19 @@ describe("check:dapps", () => {
     assert.deepEqual(checkDappCatalog(root).errors, []);
   });
 
-  test("warns and does not fail when a dapp is in no category", () => {
-    const root = fixture();
-    writeDapp(root, "example-com", webp(128, 128));
-    writeCategories(root);
-    const result = checkDappCatalog(root);
-    assert.deepEqual(result.errors, []);
-    assert.deepEqual(result.warnings, ["dapp example-com is in no category"]);
-  });
-
-  test("the script exits 1 on errors and 0 on an uncategorized warning", () => {
+  test("the script exits 1 on errors and 0 on a valid catalog", () => {
     const broken = fixture();
     writeDapp(broken, "example-com", webp(128, 128), { url: "http://example.com" });
-    writeCategories(broken, { other: ["example-com"] });
+    writePopular(broken);
     const failed = spawnSync(process.execPath, [SCRIPT], { cwd: broken, encoding: "utf8" });
     assert.equal(failed.status, 1);
     assert.match(failed.stderr, /url must be https/);
 
-    const warning = fixture();
-    writeDapp(warning, "example-com", webp(128, 128));
-    writeCategories(warning);
-    const warned = spawnSync(process.execPath, [SCRIPT], { cwd: warning, encoding: "utf8" });
-    assert.equal(warned.status, 0);
-    assert.match(warned.stderr, /dapp example-com is in no category/);
-    assert.match(warned.stdout, /Dapp catalog valid/);
+    const valid = fixture();
+    writeDapp(valid, "example-com", webp(128, 128));
+    writePopular(valid);
+    const passed = spawnSync(process.execPath, [SCRIPT], { cwd: valid, encoding: "utf8" });
+    assert.equal(passed.status, 0);
+    assert.match(passed.stdout, /Dapp catalog valid/);
   });
 });

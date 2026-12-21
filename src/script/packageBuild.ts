@@ -6,8 +6,6 @@ import * as path from "node:path";
 import { withRelativeLogoURL } from "../assetUrl.js";
 import {
   ALLOWED_LINKS,
-  DAPP_CATEGORIES,
-  DAPP_CATEGORY_LABELS,
   type DappInfo,
   jsDelivrDataBaseFromRepository,
   type ProviderInfo,
@@ -22,8 +20,8 @@ import {
   validateContractCatalog,
 } from "../contracts.js";
 import { sortDappInfo } from "../convert.js";
-import { listDappSlugs } from "../dappCategories.js";
 import { checkDappCatalog, collectDappLogoErrors } from "../dappCheck.js";
+import { listDappSlugs } from "../dappPopular.js";
 import {
   EIP712_DOMAIN_NAME,
   EIP712_DOMAIN_SALT,
@@ -421,8 +419,6 @@ const PUBLISHED_EXPORTS = [
   "CONTRACT_CATEGORIES",
   "CONTRACT_CATEGORY_LABELS",
   "CONTRACT_CHAIN_IDS",
-  "DAPP_CATEGORIES",
-  "DAPP_CATEGORY_LABELS",
   "EIP712_DOMAIN_SALT",
   "PROVIDER_CHAIN_IDS",
   "PROVIDER_LISTING_PRIMARY_TYPE",
@@ -855,8 +851,6 @@ const nativeTokensByChain = ${tokenChains.length === 0 ? "{}" : 'require("./nati
 const contractsByChain = {
 ${contractRequires}};
 
-/** Hand-ordered browser chips. Not the dapp catalog. */
-const dappCategories = require("./dapps/categories.json");
 const popularDapps = require("./dapps/popular.json");
 const dappRecords = require("./dapps/dapps.json");
 const dappSlugs = ${JSON.stringify(dappSlugs)};
@@ -866,8 +860,6 @@ const TOKEN_CHAIN_IDS = Object.keys(tokensByChain).map(chainPathToCaip2);
 const CONTRACT_CHAIN_IDS = Object.keys(contractsByChain).map(chainPathToCaip2);
 const CONTRACT_CATEGORIES = ${JSON.stringify([...CONTRACT_CATEGORIES])};
 const CONTRACT_CATEGORY_LABELS = ${JSON.stringify(CONTRACT_CATEGORY_LABELS)};
-const DAPP_CATEGORIES = ${JSON.stringify([...DAPP_CATEGORIES])};
-const DAPP_CATEGORY_LABELS = ${JSON.stringify(DAPP_CATEGORY_LABELS)};
 const DEFAULT_LOGO_BASE_URL = ${JSON.stringify(defaultBase)};
 
 ${eip712RuntimeJs()}
@@ -1046,10 +1038,6 @@ function getContract(chainId, address) {
   );
 }
 
-function getDappCategories() {
-  return dappCategories;
-}
-
 function getPopularDapps() {
   return popularDapps;
 }
@@ -1210,7 +1198,6 @@ function createAssets(options) {
     getContract: (chainId, address) => present(getContract(chainId, address)),
     getDapps: () => present(getDapps()),
     getDapp: (slug) => present(getDapp(slug)),
-    getDappCategories: () => present(getDappCategories()),
     getPopularDapps: () => present(getPopularDapps()),
   };
 }
@@ -1221,8 +1208,6 @@ module.exports = {
   CONTRACT_CHAIN_IDS,
   CONTRACT_CATEGORIES,
   CONTRACT_CATEGORY_LABELS,
-  DAPP_CATEGORIES,
-  DAPP_CATEGORY_LABELS,
   EIP712_DOMAIN_SALT,
   PROVIDER_LISTING_PRIMARY_TYPE,
   PROVIDER_LISTING_TYPES,
@@ -1323,21 +1308,6 @@ export type ContractCategory =
 export declare const CONTRACT_CATEGORIES: readonly ContractCategory[];
 /** Display names. Use these instead of hardcoding category strings. */
 export declare const CONTRACT_CATEGORY_LABELS: Record<ContractCategory, string>;
-
-export type DappCategory =
-%%DAPP_CATEGORY_UNION%%
-
-/** Browser chip ids, in chip order. Separate from contract categories. */
-export declare const DAPP_CATEGORIES: readonly DappCategory[];
-/** Display names for those chips. marketplaces is NFT marketplaces only. */
-export declare const DAPP_CATEGORY_LABELS: Record<DappCategory, string>;
-
-export interface DappCategoryGroup {
-  id: DappCategory;
-  label: string;
-  /** Hand-ordered slugs. A slug may appear in more than one group. */
-  dapps: string[];
-}
 
 /** One curated dapp. Fields match data/dapps/<slug>/info.json. */
 export interface Dapp {
@@ -1486,11 +1456,6 @@ export interface Assets {
   getDapps(): Dapp[];
   /** One dapp by its data/dapps directory slug (case-insensitive), or null. */
   getDapp(slug: string): Dapp | null;
-  /**
-   * Browser chips from data/dapps/categories.json, in curated order.
-   * Chip membership is separate from getDapps().
-   */
-  getDappCategories(): DappCategoryGroup[];
   /** Slugs from data/dapps/popular.json, in the order shown (at most 10). */
   getPopularDapps(): string[];
 }
@@ -1636,14 +1601,8 @@ function buildPackageUnlocked(): void {
     }
   }
 
-  const categoriesSrc = path.join(process.cwd(), "data", "dapps", "categories.json");
-  if (!fs.existsSync(categoriesSrc)) {
-    throw new Error("data/dapps/categories.json missing");
-  }
   const { records: dappRecords, slugs: dappSlugs } = loadDapps();
-  const categoriesBody = fs.readFileSync(categoriesSrc);
   fs.mkdirSync(path.join(distDir, "dapps"), { recursive: true });
-  fs.writeFileSync(path.join(distDir, "dapps", "categories.json"), categoriesBody);
   fs.writeFileSync(
     path.join(distDir, "dapps", "popular.json"),
     fs.readFileSync(path.join(process.cwd(), "data", "dapps", "popular.json")),
@@ -1653,7 +1612,6 @@ function buildPackageUnlocked(): void {
     path.join(distDir, "dapps", "dapps.json"),
     `${JSON.stringify(dappRecords, null, 2)}\n`,
   );
-  console.info("📦 dapps/categories.json");
   console.info(`📦 dapps/dapps.json (${dappRecords.length} dapps)`);
 
   fs.writeFileSync(
@@ -1667,13 +1625,7 @@ function buildPackageUnlocked(): void {
   const categoryUnion = CONTRACT_CATEGORIES.map(
     (category) => `  | ${JSON.stringify(category)}`,
   ).join("\n");
-  const dappCategoryUnion = DAPP_CATEGORIES.map(
-    (category) => `  | ${JSON.stringify(category)}`,
-  ).join("\n");
-  const indexDts = INDEX_DTS.replace("%%CONTRACT_CATEGORY_UNION%%", `${categoryUnion};`).replace(
-    "%%DAPP_CATEGORY_UNION%%",
-    `${dappCategoryUnion};`,
-  );
+  const indexDts = INDEX_DTS.replace("%%CONTRACT_CATEGORY_UNION%%", `${categoryUnion};`);
   fs.writeFileSync(path.join(distDir, "index.d.ts"), `${indexDts}\n${eip712Declarations()}`);
   const signatureCount = writeSignatureSidecar(distDir);
   const indexSource = fs.readFileSync(path.join(distDir, "index.js"), "utf8");

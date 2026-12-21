@@ -16,12 +16,6 @@ interface LogoRecord {
   symbol?: string;
 }
 
-interface DappChip {
-  id: string;
-  label: string;
-  dapps: string[];
-}
-
 interface DappRecord {
   title: string;
   description: string;
@@ -43,7 +37,6 @@ interface Assets {
   getContracts: (chainId?: string) => LogoRecord[];
   getDapps: () => DappRecord[];
   getDapp: (slug: string) => DappRecord | null;
-  getDappCategories: () => DappChip[];
   getPopularDapps: () => string[];
 }
 
@@ -52,7 +45,6 @@ const GETTERS = [
   "getContract",
   "getContracts",
   "getDapp",
-  "getDappCategories",
   "getDapps",
   "getListedProviders",
   "getListedValidators",
@@ -192,19 +184,11 @@ describe("createAssets", { concurrency: false }, () => {
     assert.equal(assets.getDapp("sparkdex-ai")?.logoURL, `${prefix}${spark.logoURL}`);
     assert.equal(assets.getDapp("SparkDEX-AI")?.logoHash, spark.logoHash);
     assert.equal(assets.getDapp("missing-dapp"), null);
-    const categories = readDistJson<DappChip[]>("dapps/categories.json");
-    assert.deepEqual(assets.getDappCategories(), categories);
+    assert.equal("getDappCategories" in assets, false);
     assert.deepEqual(assets.getPopularDapps(), readDistJson<string[]>("dapps/popular.json"));
     for (const slug of assets.getPopularDapps()) {
       assert.ok(assets.getDapp(slug), `popular dapp ${slug} is in the catalog`);
     }
-    const dex = categories.find((chip) => chip.id === "dex");
-    assert.ok(dex);
-    assert.ok(dex.dapps.includes("sparkdex-ai"));
-    assert.equal(
-      dex.dapps.some((slug) => slug.includes("://")),
-      false,
-    );
   });
 
   test("omitted baseURL uses jsDelivr for this package version", () => {

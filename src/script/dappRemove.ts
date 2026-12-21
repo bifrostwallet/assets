@@ -2,7 +2,7 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import type { DappInfo } from "../config.js";
 import { dappSlugFromUrl, toRelativePath } from "../convert.js";
-import { removePopularDapp } from "../dappCategories.js";
+import { removePopularDapp } from "../dappPopular.js";
 import { getValidatedInput, rl } from "../input.js";
 import { isMain } from "../isMain.js";
 
@@ -98,9 +98,6 @@ async function removeDapp(): Promise<void> {
     if (removePopularDapp(slug)) {
       console.info(`Removed ${slug} from data/dapps/popular.json.`);
     }
-    console.info(
-      `Remove ${slug} from data/dapps/categories.json by hand. That file is not updated here.`,
-    );
   } catch (error) {
     console.error(
       `❌ Error removing dapp: ${error instanceof Error ? error.message : String(error)}`,
