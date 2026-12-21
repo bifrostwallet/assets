@@ -4,5 +4,5 @@
   "contractName": "Core FXRP Vault",
   "category": "vault",
   "description": "Lends FXRP on Mystic, a Morpho lending market, mostly to borrowers who post stXRP as collateral. A large withdrawal may wait until borrowers repay.",
-  "curator": "Clearstar Labs"
+  "curator": "clearstar-xyz"
 }

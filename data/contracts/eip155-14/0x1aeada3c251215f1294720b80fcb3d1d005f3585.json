@@ -4,5 +4,5 @@
   "contractName": "Core WFLR Vault",
   "category": "vault",
   "description": "Lends WFLR on Mystic, a Morpho lending market, mostly to borrowers who post stFLR or FXRP as collateral. A large withdrawal may wait until borrowers repay.",
-  "curator": "Clearstar Labs"
+  "curator": "clearstar-xyz"
 }

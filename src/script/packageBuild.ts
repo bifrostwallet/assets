@@ -475,9 +475,15 @@ function assertCatalogLogoHashes(distDir: string): number {
       const parsed: unknown = JSON.parse(fs.readFileSync(fullPath, "utf8"));
       for (const item of publishedRecords(parsed)) {
         if (!item || typeof item !== "object" || !("logoURL" in item)) continue;
-        const record = item as { logoURL?: unknown; logoHash?: unknown };
+        const record = item as {
+          logoURL?: unknown;
+          logoHash?: unknown;
+          curator?: { logoURL?: unknown; logoHash?: unknown };
+        };
         const label = path.relative(distDir, fullPath);
         add(record.logoURL, record.logoHash, label);
+        if (record.curator)
+          add(record.curator.logoURL, record.curator.logoHash, `${label} curator`);
       }
     }
   };
@@ -1362,7 +1368,15 @@ export interface ContractInfo {
   /** Vaults only. What the vault does with deposits, in one or two sentences. */
   description?: string;
   /** Vaults only. Who chooses where the vault's deposits go, when that is not the project. */
-  curator?: string;
+  curator?: {
+    /** Project slug. */
+    project: string;
+    name: string;
+    /** Absolute logo URL for the baseURL passed to createAssets. */
+    logoURL: string;
+    /** SHA-256 of that logo. */
+    logoHash: string;
+  };
   /** Absolute logo URL for the baseURL passed to createAssets. */
   logoURL: string;
   /** SHA-256 of that logo file, resolved at package build. */

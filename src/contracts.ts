@@ -16,7 +16,7 @@ import { isValidXrplAccountAddress, XRPL_MAINNET_CHAIN_PATH } from "./xrplToken.
  *   data/contracts/xrpl-0/<r-address>.json      XRPL accounts, exact case
  *       address, optional project slug, contractName, category
  *       optional requiresDestinationTag (XRPL only)
- *       optional description and curator (vaults only)
+ *       optional description and curator project slug (vaults only)
  *   data/contracts/projects/<slug>/info.json    display name only
  *   data/contracts/projects/<slug>/logo.webp    shared mark
  *   data/contracts/eip155-14/<address>/logo.webp
@@ -96,7 +96,7 @@ export type ContractInfo = {
   /** Vaults only. What the vault does with deposits, in one or two sentences. */
   description?: string;
   /** Vaults only. Who chooses where the vault's deposits go, when that is not the project. */
-  curator?: string;
+  curator?: ContractCurator;
   /** Relative path of the logo that won (own file, otherwise the project logo). */
   logoURL: string;
   /** SHA-256 of that logo file. */
@@ -104,6 +104,16 @@ export type ContractInfo = {
 };
 
 /** Fields stored in per-address JSON. `project` is optional. */
+/** A vault's curator, resolved from its project slug like `projectName` and the contract logo. */
+export type ContractCurator = {
+  /** Project slug (`data/contracts/projects/<slug>/`). */
+  project: string;
+  name: string;
+  /** Relative path of that project's logo. */
+  logoURL: string;
+  logoHash: string;
+};
+
 export const CONTRACT_FILE_KEYS = [
   "address",
   "project",
@@ -286,6 +296,15 @@ export function resolveContractLogo(
   return { logoURL: sharedURL, logoHash: sharedHash };
 }
 
+/** A curator is a project: its name and logo come from `data/contracts/projects/<slug>/`. */
+function resolveCurator(slug: string): ContractCurator | null {
+  const name = loadProjectName(slug);
+  const logoURL = projectLogoURL(slug);
+  const logoHash = hashLogo(logoURL);
+  if (name === null || !isValidName(name) || logoHash === null) return null;
+  return { project: slug, name, logoURL, logoHash };
+}
+
 function logoImageErrors(label: string, filePath: string): string[] {
   if (!isFile(filePath)) return [`${label}: logo.webp is missing`];
   const bytes = fs.readFileSync(filePath);
@@ -397,11 +416,16 @@ export function validateContractRecord(
     const value = record[key];
     if (category !== "vault") {
       errors.push(`${label}: ${key} is for vaults only`);
-    } else if (
-      typeof value !== "string" ||
-      !(key === "description" ? isValidDescription(value) : isValidName(value))
-    ) {
-      errors.push(`${label}: ${key} is invalid`);
+    } else if (key === "description") {
+      if (typeof value !== "string" || !isValidDescription(value)) {
+        errors.push(`${label}: description is invalid`);
+      }
+    } else if (typeof value !== "string" || !SLUG_RE.test(value)) {
+      errors.push(`${label}: curator must be a project slug`);
+    } else if (value === project) {
+      errors.push(`${label}: curator is the project, so leave it out`);
+    } else if (resolveCurator(value) === null) {
+      errors.push(`${label}: unknown curator project ${value}`);
     }
   }
   if (errors.length > 0) return errors;
@@ -472,10 +496,18 @@ export function denormalizeContract(chainPath: string, value: unknown): Contract
     category: stored.category,
     requiresDestinationTag: stored.requiresDestinationTag,
     description: stored.description,
-    curator: stored.curator,
+    curator: stored.curator === undefined ? undefined : curatorOf(chainPath, stored),
     logoURL: logo.logoURL,
     logoHash: logo.logoHash,
   });
+}
+
+function curatorOf(chainPath: string, stored: StoredContract): ContractCurator {
+  const curator = stored.curator === undefined ? null : resolveCurator(stored.curator);
+  if (curator === null) {
+    throw new Error(`Unknown curator ${stored.curator} for ${chainPath}/${stored.address}`);
+  }
+  return curator;
 }
 
 function loadContractChain(chainPath: string): ContractInfo[] {
