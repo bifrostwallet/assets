@@ -17,6 +17,7 @@ import {
   validateContractCatalog,
   validateContractRecord,
 } from "../src/contracts.js";
+import { sha256Hex } from "../src/convert.js";
 import buildPackage, { holdPackageDist } from "../src/script/packageBuild.js";
 import type { EvmToken } from "../src/tokens.js";
 import type { XrplToken } from "../src/xrplToken.js";
@@ -394,7 +395,7 @@ describe("contract catalog", { concurrency: false }, () => {
     assert.equal(CONTRACT_CATEGORY_LABELS.exchange, "Exchange");
   });
 
-  test("description and curator are vault-only text that every listed vault has", () => {
+  test("a vault has a description and may name a curator project, resolved to its name and logo", () => {
     const vault = {
       address: UPSHIFT_FXRP_VAULT,
       project: "app-upshift-finance",
@@ -405,12 +406,40 @@ describe("contract catalog", { concurrency: false }, () => {
     const described = {
       ...vault,
       description: "Lends FXRP to borrowers on Flare.",
-      curator: "Clearstar Labs",
+      curator: "clearstar-xyz",
     };
     assert.deepEqual(validateContractRecord(described, ctx), []);
     const resolved = denormalizeContract("eip155-14", described);
     assert.equal(resolved.description, described.description);
-    assert.equal(resolved.curator, "Clearstar Labs");
+    assert.deepEqual(resolved.curator, {
+      project: "clearstar-xyz",
+      name: "Clearstar Labs",
+      logoURL: "contracts/projects/clearstar-xyz/logo.webp",
+      logoHash: sha256Hex(
+        fs.readFileSync(
+          path.join(process.cwd(), "data", "contracts", "projects", "clearstar-xyz", "logo.webp"),
+        ),
+      ),
+    });
+    assert.equal("curator" in denormalizeContract("eip155-14", vault), false);
+    for (const [curator, message] of [
+      ["Clearstar Labs", "curator must be a project slug"],
+      ["", "curator must be a project slug"],
+      [42, "curator must be a project slug"],
+      ["no-such-project", "unknown curator project no-such-project"],
+      ["app-upshift-finance", "curator is the project, so leave it out"],
+    ] as const) {
+      assert.ok(
+        validateContractRecord({ ...described, curator }, ctx).some((error) =>
+          error.includes(message),
+        ),
+        `curator=${String(curator)}`,
+      );
+    }
+    assert.throws(
+      () => denormalizeContract("eip155-14", { ...described, curator: "no-such-project" }),
+      /Unknown curator no-such-project/,
+    );
     assert.deepEqual(
       Object.keys(resolved).filter((key) => key === "description" || key === "curator"),
       ["description", "curator"],
@@ -425,8 +454,6 @@ describe("contract catalog", { concurrency: false }, () => {
       ["description", "short"],
       ["description", " Leading space is not allowed here."],
       ["description", 42],
-      ["curator", ""],
-      ["curator", "A".repeat(33)],
     ] as const) {
       assert.ok(
         validateContractRecord({ ...vault, [key]: value }, ctx).some((error) =>
@@ -922,8 +949,23 @@ describe("published package lookups", { concurrency: false }, () => {
     assert.match(declarations, /feeOnTransfer\?: true;/);
     assert.match(declarations, /requiresDestinationTag\?: true;/);
     assert.match(declarations, /description\?: string;/);
-    assert.match(declarations, /curator\?: string;/);
-    assert.equal(assets.getContract("eip155:14", UPSHIFT_FXRP_VAULT)?.curator, "Clearstar Labs");
+    assert.match(declarations, /curator\?: \{/);
+    const curator = assets.getContract("eip155:14", UPSHIFT_FXRP_VAULT)?.curator;
+    assert.equal(curator?.name, "Clearstar Labs");
+    assert.equal(curator?.project, "clearstar-xyz");
+    assert.equal(curator?.logoURL, `${PACKAGE_BASE}contracts/projects/clearstar-xyz/logo.webp`);
+    const require = createRequire(path.join(process.cwd(), "package.json"));
+    const versioned = (
+      require(path.join(process.cwd(), "dist", "index.js")) as {
+        createAssets: (options: { baseURL: string; versionedLogos: boolean }) => PackageAssets;
+      }
+    )
+      .createAssets({ baseURL: PACKAGE_BASE, versionedLogos: true })
+      .getContract("eip155:14", UPSHIFT_FXRP_VAULT)?.curator;
+    assert.equal(
+      versioned?.logoURL,
+      `${PACKAGE_BASE}contracts/projects/clearstar-xyz/logo.webp?v=${versioned?.logoHash.slice(0, 8)}`,
+    );
     assert.match(declarations, /"exchange"/);
     assert.match(declarations, /"burn"/);
     assert.equal(

@@ -4,5 +4,5 @@
   "contractName": "FXRP Vault",
   "category": "vault",
   "description": "Puts FXRP to work in lending, carry trades and liquidity pools on Flare and other networks. Withdrawals are paid from a queue once the waiting period ends.",
-  "curator": "Clearstar Labs"
+  "curator": "clearstar-xyz"
 }
