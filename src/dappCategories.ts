@@ -120,6 +120,39 @@ export function dappCategoryErrors(categories: unknown, slugs: readonly string[]
   return errors;
 }
 
+export const POPULAR_DAPPS_MAX = 10;
+
+export function popularDappsPath(root = process.cwd()): string {
+  return path.join(root, "data", "dapps", "popular.json");
+}
+
+export function readPopularDapps(root = process.cwd()): unknown {
+  return JSON.parse(fs.readFileSync(popularDappsPath(root), "utf8"));
+}
+
+/** Errors for popular.json: dapp slugs in shown order, at most POPULAR_DAPPS_MAX, none repeated. */
+export function popularDappErrors(popular: unknown, slugs: readonly string[]): string[] {
+  if (!Array.isArray(popular)) {
+    return ["popular.json must be an array"];
+  }
+  const errors: string[] = [];
+  if (popular.length > POPULAR_DAPPS_MAX) {
+    errors.push(`popular.json lists ${popular.length} dapps, at most ${POPULAR_DAPPS_MAX}`);
+  }
+  const knownSlugs = new Set(slugs);
+  const seen = new Set<string>();
+  for (const slug of popular) {
+    if (typeof slug !== "string" || slug.length === 0) {
+      errors.push("popular.json has a non-string slug");
+      continue;
+    }
+    if (seen.has(slug)) errors.push(`slug ${slug} repeats in popular.json`);
+    seen.add(slug);
+    if (!knownSlugs.has(slug)) errors.push(`slug ${slug} in popular.json does not exist`);
+  }
+  return errors;
+}
+
 /** Read data/dapps/categories.json and check it against the dapp folders. */
 export function validateDappCategories(root = process.cwd()): string[] {
   let categories: unknown;

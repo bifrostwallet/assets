@@ -37,6 +37,7 @@ function writeCategories(
     path.join(root, "data", "dapps", "categories.json"),
     `${JSON.stringify(categories, null, 2)}\n`,
   );
+  fs.writeFileSync(path.join(root, "data", "dapps", "popular.json"), "[]\n");
 }
 
 function writeDapp(

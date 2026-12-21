@@ -851,6 +851,7 @@ ${contractRequires}};
 
 /** Hand-ordered browser chips. Not the dapp catalog. */
 const dappCategories = require("./dapps/categories.json");
+const popularDapps = require("./dapps/popular.json");
 const dappRecords = require("./dapps/dapps.json");
 const dappSlugs = ${JSON.stringify(dappSlugs)};
 
@@ -1043,6 +1044,10 @@ function getDappCategories() {
   return dappCategories;
 }
 
+function getPopularDapps() {
+  return popularDapps;
+}
+
 function getDapps() {
   return dappRecords;
 }
@@ -1200,6 +1205,7 @@ function createAssets(options) {
     getDapps: () => present(getDapps()),
     getDapp: (slug) => present(getDapp(slug)),
     getDappCategories: () => present(getDappCategories()),
+    getPopularDapps: () => present(getPopularDapps()),
   };
 }
 
@@ -1471,6 +1477,8 @@ export interface Assets {
    * Chip membership is separate from getDapps().
    */
   getDappCategories(): DappCategoryGroup[];
+  /** Slugs from data/dapps/popular.json, in the order shown (at most 10). */
+  getPopularDapps(): string[];
 }
 
 /** Catalog getters with logo URLs joined to baseURL. baseURL is optional. */
@@ -1622,6 +1630,11 @@ function buildPackageUnlocked(): void {
   const categoriesBody = fs.readFileSync(categoriesSrc);
   fs.mkdirSync(path.join(distDir, "dapps"), { recursive: true });
   fs.writeFileSync(path.join(distDir, "dapps", "categories.json"), categoriesBody);
+  fs.writeFileSync(
+    path.join(distDir, "dapps", "popular.json"),
+    fs.readFileSync(path.join(process.cwd(), "data", "dapps", "popular.json")),
+  );
+  console.info("📦 dapps/popular.json");
   fs.writeFileSync(
     path.join(distDir, "dapps", "dapps.json"),
     `${JSON.stringify(dappRecords, null, 2)}\n`,
