@@ -221,42 +221,7 @@ export const SIGNED_PROVIDER_INFO_KEYS = PROVIDER_INFO_KEYS.filter(
 );
 
 /**
- * Browser chips for the dapp browser, in chip order.
- * Separate from contract categories. Membership is the hand-edited
- * `data/dapps/categories.json`, not a field on each dapp.
- */
-export const DAPP_CATEGORIES = [
-  "dex",
-  "lending",
-  "yield",
-  "staking",
-  "bridges",
-  "marketplaces",
-  "social",
-  "games",
-  "explorers",
-  "other",
-] as const;
-
-export type DappCategory = (typeof DAPP_CATEGORIES)[number];
-
-/** Display names for {@link DAPP_CATEGORIES}. `marketplaces` is NFT marketplaces only. */
-export const DAPP_CATEGORY_LABELS: Record<DappCategory, string> = {
-  dex: "DEX",
-  lending: "Lending",
-  yield: "Yield",
-  staking: "Staking",
-  bridges: "Bridges",
-  marketplaces: "Marketplaces",
-  social: "Social",
-  games: "Games",
-  explorers: "Explorers",
-  other: "Other",
-};
-
-/**
  * Interface defining the structure of curated dapp bookmark information.
- * Browser chips are not stored here.
  */
 export interface DappInfo {
   /** Display name. */

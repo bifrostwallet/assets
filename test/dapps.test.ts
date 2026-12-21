@@ -5,26 +5,15 @@ import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
 import { describe, test } from "node:test";
-import {
-  DAPP_CATEGORIES,
-  DAPP_CATEGORY_LABELS,
-  DAPP_CHAIN_IDS,
-  DAPP_INFO_KEYS,
-  type DappCategory,
-  type DappInfo,
-} from "../src/config.js";
+import { DAPP_CHAIN_IDS, DAPP_INFO_KEYS, type DappInfo } from "../src/config.js";
 import { dappSlugFromUrl } from "../src/convert.js";
+import { convertDappLogoPng } from "../src/dappLogo.js";
 import {
-  type DappCategoryGroup,
-  dappCategoryErrors,
   POPULAR_DAPPS_MAX,
   popularDappErrors,
-  readDappCategories,
   readPopularDapps,
   removePopularDapp,
-  validateDappCategories,
-} from "../src/dappCategories.js";
-import { convertDappLogoPng } from "../src/dappLogo.js";
+} from "../src/dappPopular.js";
 import { isValidDescription, isValidImage, isValidName, isValidURL } from "../src/validate.js";
 
 // Tests run from dist/test; process.cwd() is the repo root under `./yarn test`.
@@ -205,120 +194,6 @@ describe("curated dapps", () => {
       const check = isValidImage(logoPath);
       assert.equal(check.isValid, true, `${slug}: ${check.errors.join("; ")}`);
     }
-  });
-
-  test("categories.json is the hand-ordered browser chip list", () => {
-    const categories = readDappCategories() as DappCategoryGroup[];
-    assert.deepEqual(
-      categories.map((group) => group.id),
-      [...DAPP_CATEGORIES],
-    );
-    assert.deepEqual(
-      categories.map((group) => group.label),
-      DAPP_CATEGORIES.map((id) => DAPP_CATEGORY_LABELS[id]),
-    );
-    assert.deepEqual(
-      categories.map((group) => group.dapps),
-      [
-        [
-          "sparkdex-ai",
-          "enosys-global",
-          "blazeswap-xyz",
-          "app-flamix-trade",
-          "xpmarket-com",
-          "xmagnetic-org",
-        ],
-        ["kinetic-market", "morpho-org", "enosys-global", "app-mysticfinance-xyz"],
-        ["spectra-finance", "enosys-global", "app-upshift-finance", "vaults-clearpool-finance"],
-        ["firelight-finance", "au-cc", "portal-flare-network", "sceptre-fi"],
-        ["layerzero-network", "stargate-finance", "usdt0-to", "bridge-usdc-com"],
-        [],
-        [],
-        [],
-        [
-          "flare-explorer-flare-network",
-          "songbird-explorer-flare-network",
-          "flare-systems-explorer-flare-network",
-          "songbird-systems-explorer-flare-network",
-          "flaremetrics-io",
-          "xrpscan-com",
-          "bithomp-com",
-          "livenet-xrpl-org",
-          "etherscan-io",
-          "bscscan-com",
-          "polygonscan-com",
-          "arbiscan-io",
-          "optimistic-etherscan-io",
-          "basescan-org",
-          "xdcscan-com",
-          "hyperevmscan-io",
-          "mempool-space",
-          "litecoinspace-org",
-          "blockchair-com",
-        ],
-        [
-          "nortso-xyz",
-          "tsoatlas-xyz",
-          "oracle-daemon-com",
-          "au-cc",
-          "bifrostwallet-com",
-          "xrptoolkit-com",
-          "flare-network",
-          "fsa-flare-network",
-        ],
-      ],
-    );
-    for (const group of categories) {
-      assert.deepEqual(Object.keys(group).sort(), ["dapps", "id", "label"]);
-    }
-  });
-
-  test("category validation passes when every dapp is on a chip", () => {
-    assert.deepEqual(validateDappCategories(), []);
-  });
-});
-
-function chips(overrides: Partial<Record<DappCategory, string[]>> = {}): DappCategoryGroup[] {
-  return DAPP_CATEGORIES.map((id) => ({
-    id,
-    label: DAPP_CATEGORY_LABELS[id],
-    dapps: overrides[id] ?? [],
-  }));
-}
-
-describe("dapp category rules", () => {
-  test("fails when a slug is missing, unknown, repeated, or the id is not allowed", () => {
-    assert.deepEqual(dappCategoryErrors(chips(), []), []);
-
-    const missing = dappCategoryErrors(chips({ dex: ["sparkdex-ai"] }), ["sparkdex-ai", "au-cc"]);
-    assert.deepEqual(missing, ["dapp au-cc is in no category"]);
-
-    const unknown = dappCategoryErrors(chips({ dex: ["missing-dapp"] }), []);
-    assert.deepEqual(unknown, ["slug missing-dapp in dex does not exist"]);
-
-    const repeated = dappCategoryErrors(chips({ dex: ["sparkdex-ai", "sparkdex-ai"] }), [
-      "sparkdex-ai",
-    ]);
-    assert.deepEqual(repeated, ["slug sparkdex-ai repeats within dex"]);
-
-    const badId = chips();
-    badId[1] = { id: "nft" as DappCategory, label: "NFT", dapps: [] };
-    const bad = dappCategoryErrors(badId, []);
-    assert.ok(bad.some((error) => error.includes("not an allowed category")));
-
-    const swapped = chips();
-    const dex = swapped[0];
-    swapped[0] = swapped[1];
-    swapped[1] = dex;
-    const swappedErrors = dappCategoryErrors(swapped, []);
-    assert.ok(swappedErrors.some((error) => error === "categories[0] id must be dex"));
-
-    const filtered = chips();
-    (filtered[0] as DappCategoryGroup & { network?: string }).network = "eip155:14";
-    const extra = dappCategoryErrors(filtered, []);
-    assert.ok(extra.some((error) => error.includes("keys must be id, label, dapps")));
-
-    assert.deepEqual(dappCategoryErrors({}, []), ["categories.json must be an array"]);
   });
 });
 

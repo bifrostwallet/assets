@@ -3,13 +3,9 @@ import { isMain } from "../isMain.js";
 
 /**
  * Fail when the dapp catalog is wrong. Contract logos are checked separately.
- * A dapp that is in no browser chip is printed as a warning and does not fail.
  */
 function checkDapps(): void {
-  const { errors, warnings } = checkDappCatalog();
-  for (const warning of warnings) {
-    console.warn(`⚠️ ${warning}`);
-  }
+  const { errors } = checkDappCatalog();
   if (errors.length > 0) {
     console.error(`❌ Dapp catalog invalid (${errors.length}):`);
     for (const error of errors) {
