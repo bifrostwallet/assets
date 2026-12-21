@@ -130,6 +130,17 @@ export function readPopularDapps(root = process.cwd()): unknown {
   return JSON.parse(fs.readFileSync(popularDappsPath(root), "utf8"));
 }
 
+/** Drop a slug from popular.json. Returns whether it was listed there. */
+export function removePopularDapp(slug: string, root = process.cwd()): boolean {
+  const popular = readPopularDapps(root);
+  if (!Array.isArray(popular) || !popular.includes(slug)) {
+    return false;
+  }
+  const kept = popular.filter((entry) => entry !== slug);
+  fs.writeFileSync(popularDappsPath(root), `${JSON.stringify(kept)}\n`);
+  return true;
+}
+
 /** Errors for popular.json: dapp slugs in shown order, at most POPULAR_DAPPS_MAX, none repeated. */
 export function popularDappErrors(popular: unknown, slugs: readonly string[]): string[] {
   if (!Array.isArray(popular)) {

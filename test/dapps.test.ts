@@ -21,6 +21,7 @@ import {
   popularDappErrors,
   readDappCategories,
   readPopularDapps,
+  removePopularDapp,
   validateDappCategories,
 } from "../src/dappCategories.js";
 import { convertDappLogoPng } from "../src/dappLogo.js";
@@ -381,5 +382,17 @@ describe("popular dapps", () => {
       .filter((entry) => entry.isDirectory())
       .map((entry) => entry.name);
     assert.deepEqual(popularDappErrors(readPopularDapps(), slugs), []);
+  });
+
+  test("remove:dapp drops a removed dapp from popular.json", () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "popular-"));
+    fs.mkdirSync(path.join(root, "data", "dapps"), { recursive: true });
+    const file = path.join(root, "data", "dapps", "popular.json");
+    fs.writeFileSync(file, '["au-cc", "sparkdex-ai"]\n');
+
+    assert.equal(removePopularDapp("sparkdex-ai", root), true);
+    assert.deepEqual(JSON.parse(fs.readFileSync(file, "utf8")), ["au-cc"]);
+    assert.equal(removePopularDapp("sparkdex-ai", root), false);
+    fs.rmSync(root, { recursive: true, force: true });
   });
 });
