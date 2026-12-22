@@ -125,7 +125,7 @@ Curators add one EVM token with the chain directory and the contract address:
 ./yarn add:token eip155-14 0x06fb7579e28e1ca55afa52272296a89a879d690a 0x<pool or holder>
 ```
 
-The command reads that token's name, symbol, and decimals from the chain's `*_NODE_URL`. It trims both strings, keeps internal spaces and `.`, and refuses an empty value, a bytes32 `name()` or `symbol()`, or a symbol already used on that chain. The logo comes from CoinGecko and is stored as 128×128 WebP at most 24 KB (`cwebp` from libwebp, same as dapp logos). It writes `info.json` and `logo.webp` for that address only, and leaves the rest of the catalog unread on-chain.
+The command reads that token's name, symbol, and decimals from the chain's `*_NODE_URL`. It trims both strings, keeps internal spaces and `.`, and refuses an empty value, a bytes32 `name()` or `symbol()`, or a symbol already used on that chain. It also refuses a contract whose `balanceOf()` cannot be read: a token must report balances to be listed. The logo comes from CoinGecko and is stored as 128×128 WebP at most 24 KB (`cwebp` from libwebp, same as dapp logos). It writes `info.json` and `logo.webp` for that address only, and leaves the rest of the catalog unread on-chain.
 
 After writing the token, `add:token` downloads CoinGecko's coin list once and prints every token on that chain whose `coingeckoId` is `null` or marked `coingeckoOverride`, where CoinGecko now lists that contract under an id the catalog does not use. It changes nothing: edit `coingeckoId` by hand when a suggestion is right, and drop `coingeckoOverride` when the token gets its own id. If CoinGecko cannot be reached, it warns and the token is still added. Pass `--skip-id-check` to skip this step, for example on every token but the last when adding several at once.
 
@@ -137,7 +137,7 @@ To remove a token, run `./yarn remove:token <chain> <address>`. It refuses when 
 ./yarn check:tokens -- --skip-onchain
 ```
 
-`./yarn check:tokens` rejects a new duplicate EVM symbol. Symbols that were already duplicated stay allowed.
+`./yarn check:tokens` rejects a new duplicate EVM symbol. Symbols that were already duplicated stay allowed. For each chain whose `*_NODE_URL` is set, it also fails on a token whose `symbol()` or `balanceOf()` cannot be read. A token that no longer reports a balance is removed, or its address corrected.
 
 ## Dapps
 

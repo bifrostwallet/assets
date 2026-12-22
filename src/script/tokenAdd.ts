@@ -10,7 +10,12 @@ import {
   rpcUrlForChain,
   supportedTokenRpcChains,
 } from "../evmRpc.js";
-import { checkTransferFee, rpcTransferFeeChain, type TransferFeeChain } from "../feeOnTransfer.js";
+import {
+  checkTransferFee,
+  PROBE_RECIPIENT,
+  rpcTransferFeeChain,
+  type TransferFeeChain,
+} from "../feeOnTransfer.js";
 import { isMain } from "../isMain.js";
 import { fetchTokenLogo } from "../tokenLogo.js";
 import { assertCuratedName, assertCuratedSymbol, TokenMetadataError } from "../tokenSymbols.js";
@@ -22,9 +27,10 @@ import { isValidEvmAddress } from "../validate.js";
  *
  *   ./yarn add:token eip155-1 0x1f9840a85d5af5bf1d1762f925bdaddc4201f984
  *
- * Reads name, symbol, and decimals for that contract only, and simulates a
- * transfer from a recent holder to mark fee-on-transfer tokens. Logos come from
- * CoinGecko, then Trust Wallet. Does not scan the rest of the catalog on-chain.
+ * Reads name, symbol, and decimals for that contract only, refuses a token
+ * whose balance cannot be read, and simulates a transfer from a recent holder
+ * to mark fee-on-transfer tokens. Logos come from CoinGecko, then Trust
+ * Wallet. Does not scan the rest of the catalog on-chain.
  * Afterwards it lists tokens on that chain whose missing or stand-in CoinGecko
  * id CoinGecko could now replace, without changing them.
  */
@@ -76,6 +82,15 @@ function assertNewSymbol(chainPath: string, symbol: string, existing: readonly S
   throw new Error(
     `A token with symbol ${JSON.stringify(symbol)} already exists on ${chainPath}: ${where}.`,
   );
+}
+
+async function assertReadableBalance(chain: TransferFeeChain, token: Hex): Promise<void> {
+  try {
+    await chain.balanceOf(token, PROBE_RECIPIENT);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    throw new TokenMetadataError(`Could not read balanceOf(): ${message.split("\n")[0]}`);
+  }
 }
 
 export async function addToken(input: AddTokenInput): Promise<EvmToken> {
@@ -146,6 +161,7 @@ export async function addToken(input: AddTokenInput): Promise<EvmToken> {
   const feeChain = input.transferFeeChain
     ? input.transferFeeChain({ chainId, rpcUrl })
     : rpcTransferFeeChain(chainId, rpcUrl);
+  await assertReadableBalance(feeChain, address);
   const holderInput = input.holder?.trim();
   if (holderInput !== undefined && holderInput !== "" && !isValidEvmAddress(holderInput)) {
     throw new Error(`Invalid holder address ${JSON.stringify(holderInput)}.`);
