@@ -4,7 +4,10 @@
   "logoURL": "providers/eip155-14/0x661a71e863c887e68aa8c9348e8aa60e48a868ad/logo.webp",
   "logoHash": "f196456249495e2451a509d0f7792910fd7095f9e6a8e9b1d42a44445ffebb23",
   "websiteURL": "https://www.useyourspark.com",
-  "links": {},
+  "links": {
+    "x": "https://x.com/useyourspark",
+    "telegram": "https://t.me/useyourspark"
+  },
   "identityAddress": "0x661a71e863c887e68aa8c9348e8aa60e48a868ad",
   "delegationAddress": "0xa288054b230dcbb8689ac229d6dbd7df39203181",
   "signingPolicyAddress": "0x0c88a5cd336a2b2a81f16e09a23582300489f4de",
@@ -12,6 +15,7 @@
   "submitSignaturesAddress": "0xc9852851b353900647246edcb8162227dadf8373",
   "publicKey": "0x0cfa9f1092d8f1fc832c09290f7487a64ba5e6af06ffda2995332629b6cc4cd214a7f03ec75504640b019bd34a18f647edd49a14adda989cebc2f7d742f67a9a",
   "validators": ["NodeID-MzMscku8ayAd2pBEmH8xWiAXBwtPgS2S5"],
+  "acknowledgedResponsibilities": true,
   "listed": true,
   "managementGroup": true,
   "domainLinked": true,
