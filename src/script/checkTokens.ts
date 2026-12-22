@@ -4,6 +4,7 @@ import * as path from "node:path";
 import { createPublicClient, type Hex, http, type PublicClient } from "viem";
 import { ASSET_LOGO_REQUIREMENTS } from "../config.js";
 import { chainIdFromPath, rpcUrlForChain } from "../evmRpc.js";
+import { PROBE_RECIPIENT } from "../feeOnTransfer.js";
 import { isMain } from "../isMain.js";
 import { duplicateSymbolErrors, listEvmSymbolUses } from "../tokenSymbols.js";
 import {
@@ -27,10 +28,12 @@ import {
  * Token catalog audit:
  * 1. Schema / coingeckoId field presence
  * 2. Logo file + published size rules (outliers reported, not fatal)
- * 3. On-chain name / symbol / decimals vs curated (when RPC env is set)
+ * 3. On-chain name / symbol / decimals vs curated, and a readable balance
+ *    (when RPC env is set)
  *
  * Never mutates data. A symbol mismatch, a symbol read that still fails
- * after retries, and a symbol() that is not an ABI string exit non-zero.
+ * after retries, a symbol() that is not an ABI string, and a balance that
+ * cannot be read exit non-zero.
  * Name and decimals mismatches stay advisory.
  * symbol() is read as a string only. bytes32 symbols are not supported.
  * This pass reads chain state only when a `*_NODE_URL` is already set; CI
@@ -67,6 +70,13 @@ const ERC20_ABI = [
     inputs: [],
     outputs: [{ type: "uint8" }],
   },
+  {
+    type: "function",
+    name: "balanceOf",
+    stateMutability: "view",
+    inputs: [{ type: "address" }],
+    outputs: [{ type: "uint256" }],
+  },
 ] as const;
 
 type Mismatch = {
@@ -87,6 +97,7 @@ type CheckReport = {
   onchainRpcErrors: string[];
   /** symbol() reads that failed. These fail the process. */
   symbolReadErrors: string[];
+  balanceReadErrors: string[];
   mismatches: Mismatch[];
   duplicateSymbols: string[];
   aggregateErrors: string[];
@@ -314,6 +325,7 @@ async function checkTokens(): Promise<void> {
     onchainChecked: 0,
     onchainRpcErrors: [],
     symbolReadErrors: [],
+    balanceReadErrors: [],
     mismatches: [],
     duplicateSymbols: [],
     aggregateErrors: [],
@@ -371,7 +383,7 @@ async function checkTokens(): Promise<void> {
     rejectTokenAllJson(chainPath, report);
   }
 
-  await mapPool(onchainJobs, 4, async ({ chainPath, chainId, info, address, client }) => {
+  await mapPool(onchainJobs, 4, async ({ chainPath, info, address, client }) => {
     const contract = address as Hex;
     try {
       const symbol = await withRpcRetry(() => readSymbol(client, contract));
@@ -395,6 +407,20 @@ async function checkTokens(): Promise<void> {
       } else {
         report.onchainRpcErrors.push(`${chainPath}/${address}: ${message}`);
       }
+    }
+
+    try {
+      await withRpcRetry(() =>
+        client.readContract({
+          address: contract,
+          abi: ERC20_ABI,
+          functionName: "balanceOf",
+          args: [PROBE_RECIPIENT],
+        }),
+      );
+    } catch (error) {
+      const message = (error instanceof Error ? error.message : String(error)).split("\n")[0];
+      report.balanceReadErrors.push(`${chainPath}/${address}: ${message}`);
     }
 
     try {
@@ -443,6 +469,7 @@ async function checkTokens(): Promise<void> {
   );
   console.info(`On-chain RPC errors: ${report.onchainRpcErrors.length}`);
   console.info(`Symbol read errors: ${report.symbolReadErrors.length}`);
+  console.info(`Balance read errors: ${report.balanceReadErrors.length}`);
   console.info(`Metadata mismatches: ${report.mismatches.length}`);
   const symbolMismatches = report.mismatches.filter((row) => row.field === "symbol");
   console.info(`Duplicate symbol violations: ${report.duplicateSymbols.length}`);
@@ -483,6 +510,13 @@ async function checkTokens(): Promise<void> {
     for (const line of report.symbolReadErrors) {
       console.error(`  ${line}`);
     }
+  }
+  if (report.balanceReadErrors.length > 0) {
+    console.error("\nBalance reads failed:");
+    for (const line of report.balanceReadErrors) {
+      console.error(`  ${line}`);
+    }
+    process.exitCode = 1;
   }
   console.info(`\nReport: ${reportPath}`);
 

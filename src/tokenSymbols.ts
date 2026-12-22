@@ -63,10 +63,6 @@ export const GRANDFATHERED_DUPLICATE_SYMBOLS: Readonly<
       "0xa62cc35625b0c8dc1faea39d33625bb4c15bd71c",
       "0xbe9375c6a420d2eeb258962efb95551a5b722803",
     ],
-    UBSN: [
-      "0x2859021ee7f2cb10162e67f33af2d22764b31aff",
-      "0x86efc496dca70bcfd92d19194290e8457a375773",
-    ],
     USDP: [
       "0x1456688345527be1f37e9e627da0837d6f08c925",
       "0x8e870d67f660d95d5be530380d0ec0bd388289e1",

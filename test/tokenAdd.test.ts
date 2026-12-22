@@ -366,6 +366,31 @@ describe("add:token", () => {
     fs.rmSync(root, { recursive: true, force: true });
   });
 
+  test("refuses a token whose balance cannot be read, also with a holder", async () => {
+    const root = catalogFixture();
+    const input = {
+      chain: CHAIN,
+      address: ADDED,
+      root,
+      env: { ETHEREUM_NODE_URL: "http://rpc.test/unreadable" },
+      fetchImpl: (async () => {
+        throw new Error("no logo may be fetched");
+      }) as typeof fetch,
+      readMetadata: metadata(),
+      transferFeeChain: () => ({
+        ...NO_FEE,
+        balanceOf: async () => {
+          throw new Error('The contract function "balanceOf" reverted.\nContract Call: …');
+        },
+      }),
+    };
+    const refusal = /Could not read balanceOf\(\): The contract function "balanceOf" reverted\.$/;
+    await assert.rejects(() => addToken(input), refusal);
+    await assert.rejects(() => addToken({ ...input, holder: HOLDER }), refusal);
+    assert.equal(fs.existsSync(path.join(root, "data", "tokens", CHAIN, ADDED)), false);
+    fs.rmSync(root, { recursive: true, force: true });
+  });
+
   test("refuses a token whose transfer fee could not be checked, and checks it with a holder", async () => {
     const root = catalogFixture();
     const imageUrl = "https://images.example/quiet.png";
