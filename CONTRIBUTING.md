@@ -97,7 +97,7 @@ An operator remains `listed: true` when both of these hold:
 
 #### Listed in Bifrost Wallet
 
-To be listed in Bifrost Wallet, curators need private outreach on file and `domainLinked: true`, together with the trustworthy, resilient, independent, and available requirements above. Outreach is submitted through the listing form, encrypted in the browser and encrypted at rest, and it stays out of this repository. Curators record domain linkage and outreach after they have checked them.
+To be listed in Bifrost Wallet, curators need private outreach on file and `domainLinked: true`, together with the trustworthy, resilient, independent, and available requirements and the [node upgrade and incident rules](#node-upgrades-and-incidents) above. Outreach is submitted through the listing form, encrypted in the browser and encrypted at rest, and it stays out of this repository. Curators record domain linkage and outreach after they have checked them.
 
 #### Initial listing guidelines
 
