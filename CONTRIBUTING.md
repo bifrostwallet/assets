@@ -74,6 +74,16 @@ Participation is judged from Flare Systems Protocol data ([fsp-rewards](https://
 
 Providers whose FSP rewards are burned are delisted. So is a provider that clears its EntityManager public key, or, on Flare, has no validator registered. Curators may also delist a provider that keeps failing the advisory eligibility screen (`./yarn check:providers`). That provider can be listed again when it is healthy. An operator whose current FTSO/FSP delegation fee, or any currently validating Flare validator fee, is above 50% is delisted under [Delegation fees](#delegation-fees).
 
+#### Node upgrades and incidents
+
+This applies to every listed provider, including grandfathered ones.
+
+- Keep node software up to date. Install a required upgrade, or a release that fixes a network issue, within 72 hours of its release, or before it activates if that is sooner.
+- Restore an offline validator, or a data provider that has stopped submitting, within 72 hours.
+- Keep your contact details on file current, and reply when curators contact you about an incident.
+
+Curators may delist a provider that misses these deadlines or has repeated downtime. It can be listed again once it is upgraded and healthy.
+
 #### Delegation fees
 
 This cap is Bifrost's own listing recommendation. It is not a Flare or Songbird protocol rule. The protocols allow a higher delegation fee.
@@ -87,7 +97,7 @@ An operator remains `listed: true` when both of these hold:
 
 #### Listed in Bifrost Wallet
 
-To be listed in Bifrost Wallet, curators need private outreach on file and `domainLinked: true`, together with the trustworthy, resilient, independent, and available requirements above. Outreach is submitted through the listing form, encrypted in the browser and encrypted at rest, and it stays out of this repository. Curators record domain linkage and outreach after they have checked them.
+To be listed in Bifrost Wallet, curators need private outreach on file and `domainLinked: true`, together with the trustworthy, resilient, independent, and available requirements and the [node upgrade and incident rules](#node-upgrades-and-incidents) above. Outreach is submitted through the listing form, encrypted in the browser and encrypted at rest, and it stays out of this repository. Curators record domain linkage and outreach after they have checked them.
 
 #### Initial listing guidelines
 
