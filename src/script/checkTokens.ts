@@ -4,7 +4,7 @@ import * as path from "node:path";
 import { createPublicClient, type Hex, http, type PublicClient } from "viem";
 import { ASSET_LOGO_REQUIREMENTS } from "../config.js";
 import { chainIdFromPath, rpcUrlForChain } from "../evmRpc.js";
-import { PROBE_RECIPIENT } from "../feeOnTransfer.js";
+import { PROBE_RECIPIENT, readBalance } from "../feeOnTransfer.js";
 import { isMain } from "../isMain.js";
 import { duplicateSymbolErrors, listEvmSymbolUses } from "../tokenSymbols.js";
 import {
@@ -69,13 +69,6 @@ const ERC20_ABI = [
     stateMutability: "view",
     inputs: [],
     outputs: [{ type: "uint8" }],
-  },
-  {
-    type: "function",
-    name: "balanceOf",
-    stateMutability: "view",
-    inputs: [{ type: "address" }],
-    outputs: [{ type: "uint256" }],
   },
 ] as const;
 
@@ -162,7 +155,7 @@ function sleep(ms: number): Promise<void> {
 }
 
 /** Reverts and a non-string symbol() are deterministic. Timeouts, rate limits, and an empty symbol are not. */
-function isRetryableRpcError(error: unknown): boolean {
+export function isRetryableRpcError(error: unknown): boolean {
   if (isUnsupportedSymbolError(error)) return false;
   const message = error instanceof Error ? error.message : String(error);
   return !/revert|returned no data|out of gas/i.test(message);
@@ -410,14 +403,7 @@ async function checkTokens(): Promise<void> {
     }
 
     try {
-      await withRpcRetry(() =>
-        client.readContract({
-          address: contract,
-          abi: ERC20_ABI,
-          functionName: "balanceOf",
-          args: [PROBE_RECIPIENT],
-        }),
-      );
+      await withRpcRetry(() => readBalance(client, contract, PROBE_RECIPIENT));
     } catch (error) {
       const message = (error instanceof Error ? error.message : String(error)).split("\n")[0];
       report.balanceReadErrors.push(`${chainPath}/${address}: ${message}`);
