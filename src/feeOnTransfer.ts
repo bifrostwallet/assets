@@ -205,7 +205,10 @@ export async function readBalance(
     data: encodeFunctionData({ abi: ERC20, functionName: "balanceOf", args: [holder] }),
     gas: BALANCE_READ_GAS,
   });
-  return decodeFunctionResult({ abi: ERC20, functionName: "balanceOf", data: data ?? "0x" });
+  if (data === undefined || data === "0x") {
+    throw new Error(`The contract function "balanceOf" returned no data ("0x") for ${token}`);
+  }
+  return decodeFunctionResult({ abi: ERC20, functionName: "balanceOf", data });
 }
 
 const TRANSFER_EVENT = parseAbiItem(

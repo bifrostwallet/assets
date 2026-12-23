@@ -10,6 +10,7 @@ import {
   TRANSFER_PROBE_CODE,
   type TransferFeeChain,
 } from "../src/feeOnTransfer.js";
+import { isRetryableRpcError } from "../src/script/checkTokens.js";
 
 const TOKEN: Hex = "0xc18f99ce6dd6278be2d3f1e738ed11623444ae33";
 const POOL: Hex = "0x48dfd679649cc18d0317cebb495987f9f99492e5";
@@ -160,9 +161,16 @@ describe("balance read", () => {
     assert.equal(sent[0].data, `0x70a08231${pad(HOLDER, { size: 32 }).slice(2)}`);
   });
 
-  test("fails for a contract that returns no balance", async () => {
-    await assert.rejects(() =>
-      readBalance({ call: async () => ({ data: undefined }) }, TOKEN, HOLDER),
-    );
+  test("fails at once, without a retry, for a contract that returns no balance", async () => {
+    for (const data of [undefined, "0x"] as const) {
+      await assert.rejects(
+        () => readBalance({ call: async () => ({ data }) }, TOKEN, HOLDER),
+        (error) => {
+          assert.match(String(error), /"balanceOf" returned no data/);
+          assert.equal(isRetryableRpcError(error), false);
+          return true;
+        },
+      );
+    }
   });
 });

@@ -155,7 +155,7 @@ function sleep(ms: number): Promise<void> {
 }
 
 /** Reverts and a non-string symbol() are deterministic. Timeouts, rate limits, and an empty symbol are not. */
-function isRetryableRpcError(error: unknown): boolean {
+export function isRetryableRpcError(error: unknown): boolean {
   if (isUnsupportedSymbolError(error)) return false;
   const message = error instanceof Error ? error.message : String(error);
   return !/revert|returned no data|out of gas/i.test(message);
