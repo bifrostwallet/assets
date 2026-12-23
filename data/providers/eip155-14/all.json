@@ -1013,11 +1013,13 @@
   },
   {
     "name": "FTSO London",
-    "description": "Let's work together to maximise your Flare Rewards. Our delegation services enable token holders to earn lucrative rewards on the Flare Network",
+    "description": "FTSO London is an independent data provider and validator on Flare and Songbird, run from London. Operating since the first Songbird trials in 2021, the team supplies price data to the Flare Time Series Oracle and helps secure the network. Our delegation service gives token holders a dependable way to take part and earn Flare rewards.",
     "logoURL": "https://cdn.jsdelivr.net/gh/bifrostwallet/assets@main/data/providers/eip155-14/0x69e79bb0de5dcd9f7201f8277957f12c0f4c142c/logo.webp",
     "logoHash": "8d3874d6e8a2ceb12ba5c9a6e33a763ed2946b5c328465ddce0dc232ea92df12",
     "websiteURL": "https://www.ftso.london",
-    "links": {},
+    "links": {
+      "x": "https://x.com/FtsoLondon"
+    },
     "identityAddress": "0x69e79bb0de5dcd9f7201f8277957f12c0f4c142c",
     "delegationAddress": "0x4429306b301a0eb573fa5758bb40aa581255c624",
     "signingPolicyAddress": "0xee5901a88174cfa546a9c86631463a8d13572642",
@@ -1025,6 +1027,7 @@
     "submitSignaturesAddress": "0x7384421d21dd61b1d7ca8b59c2527d3e4813e778",
     "publicKey": "0x1325b400c9e644f87e95070563db184a5cd92568169708aa76a2d6145a4ede0a15aebceb49c898f2cf67d0e949810275c25c2f2a8f0e9c2733427f0442e2928b",
     "validators": ["NodeID-P6nNyHc4QwyKoVSS7c9XatGp4Sityq7rM"],
+    "acknowledgedResponsibilities": true,
     "listed": true,
     "managementGroup": true,
     "domainLinked": false,
