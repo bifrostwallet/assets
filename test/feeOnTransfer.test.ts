@@ -2,9 +2,11 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { type Hex, pad, toHex } from "viem";
 import {
+  BALANCE_READ_GAS,
   checkTransferFee,
   PROBE_RECIPIENT,
   probeTransfer,
+  readBalance,
   TRANSFER_PROBE_CODE,
   type TransferFeeChain,
 } from "../src/feeOnTransfer.js";
@@ -133,5 +135,34 @@ describe("fee-on-transfer check", () => {
     };
     const check = await checkTransferFee(failing, TOKEN);
     assert.equal(check.tested, false);
+  });
+});
+
+describe("balance read", () => {
+  test("gives the token one million gas, as the wallet does", async () => {
+    const sent: Array<{ to?: Hex | null; data?: Hex; gas?: bigint }> = [];
+    const balance = await readBalance(
+      {
+        call: async (request) => {
+          sent.push(request);
+          return { data: pad(toHex(42n), { size: 32 }) };
+        },
+      },
+      TOKEN,
+      HOLDER,
+    );
+
+    assert.equal(balance, 42n);
+    assert.equal(sent.length, 1);
+    assert.equal(sent[0].to, TOKEN);
+    assert.equal(sent[0].gas, BALANCE_READ_GAS);
+    assert.equal(BALANCE_READ_GAS, 1_000_000n);
+    assert.equal(sent[0].data, `0x70a08231${pad(HOLDER, { size: 32 }).slice(2)}`);
+  });
+
+  test("fails for a contract that returns no balance", async () => {
+    await assert.rejects(() =>
+      readBalance({ call: async () => ({ data: undefined }) }, TOKEN, HOLDER),
+    );
   });
 });

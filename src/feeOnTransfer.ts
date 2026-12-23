@@ -1,4 +1,15 @@
-import { createPublicClient, type Hex, http, numberToHex, pad, parseAbi, parseAbiItem } from "viem";
+import {
+  createPublicClient,
+  decodeFunctionResult,
+  encodeFunctionData,
+  type Hex,
+  http,
+  numberToHex,
+  type PublicClient,
+  pad,
+  parseAbi,
+  parseAbiItem,
+} from "viem";
 
 const OP = {
   PUSH1: "60",
@@ -89,6 +100,12 @@ export const TRANSFER_PROBE_CODE: Hex = `0x${[
 
 export const PROBE_RECIPIENT: Hex = "0x000000000000000000000000000000000000dEaD";
 
+/**
+ * Bifrost Wallet's backend gives each token this much gas when it reads an
+ * account's balances, so a token that needs more shows a zero balance there.
+ */
+export const BALANCE_READ_GAS = 1_000_000n;
+
 export type ProbeCall = (args: { to: Hex; data: Hex; code: Hex }) => Promise<Hex | undefined>;
 
 export type TransferProbe = { sent: bigint; received: bigint };
@@ -177,6 +194,20 @@ export async function checkTransferFee(
 }
 
 const ERC20 = parseAbi(["function balanceOf(address) view returns (uint256)"]);
+
+export async function readBalance(
+  client: Pick<PublicClient, "call">,
+  token: Hex,
+  holder: Hex,
+): Promise<bigint> {
+  const { data } = await client.call({
+    to: token,
+    data: encodeFunctionData({ abi: ERC20, functionName: "balanceOf", args: [holder] }),
+    gas: BALANCE_READ_GAS,
+  });
+  return decodeFunctionResult({ abi: ERC20, functionName: "balanceOf", data: data ?? "0x" });
+}
+
 const TRANSFER_EVENT = parseAbiItem(
   "event Transfer(address indexed from, address indexed to, uint256 value)",
 );
@@ -200,13 +231,7 @@ export function rpcTransferFeeChain(chainId: number, rpcUrl: string): TransferFe
       const result = await client.call({ to, data, stateOverride: [{ address: to, code }] });
       return result.data;
     },
-    balanceOf: (token, holder) =>
-      client.readContract({
-        address: token,
-        abi: ERC20,
-        functionName: "balanceOf",
-        args: [holder],
-      }),
+    balanceOf: (token, holder) => readBalance(client, token, holder),
     async recentRecipients(token) {
       const head = await client.getBlockNumber();
       const counts = new Map<Hex, number>();
