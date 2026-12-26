@@ -4,7 +4,9 @@
   "logoURL": "providers/eip155-14/0x1a34a80deb40d2a1a6c0e2959785058a975ad900/logo.webp",
   "logoHash": "7db78198e04a6936f5f87812dba59dd2e818fd440e34386b25eb58d3dfd23e9f",
   "websiteURL": "https://lindenservices.org",
-  "links": {},
+  "links": {
+    "x": "https://x.com/LindenServices"
+  },
   "identityAddress": "0x1a34a80deb40d2a1a6c0e2959785058a975ad900",
   "delegationAddress": "0x27cb5f4eba81976617b75953053d33ef2002dadf",
   "signingPolicyAddress": "0x0aad8d0bab50599b1669a36dbf1fe4896242a093",
@@ -15,6 +17,7 @@
     "NodeID-JGAJGcDbg1kqnfwCpDiJ5VeNGkSDRxGra",
     "NodeID-KDzgUwGve1qisM4BM7VSmrJXK5UT9yB31"
   ],
+  "acknowledgedResponsibilities": true,
   "listed": true,
   "managementGroup": true,
   "domainLinked": false,

@@ -1,13 +1,16 @@
 {
   "identityAddress": "0x0e6a50e6fe42ba2299409fa77f5279e0abc07489",
-  "verificationInstructions": "To verify, recover the signer with eth_signTypedData_v4. Domain: name \"Bifrost Assets\", version \"1\", chainId of the provider network, and salt keccak256 of the UTF-8 string \"https://bifrostwallet.com\". primaryType: ProviderListing. Fields in order: name (string), description (string), websiteURL (string), logoHash (bytes32), identityAddress (address), linksJson (string), acknowledgedResponsibilities (bool), contentHash (bytes32). logoHash is the SHA-256 of logo.webp as 64 lowercase hex characters; the typed-data field is that digest with a 0x prefix. messageHash in signatures.json and contentHash are 0x plus the SHA-256 of JSON.stringify of an object whose keys, in order, are name, description, logoHash (that unprefixed hex), websiteURL, links, identityAddress, and acknowledgedResponsibilities. links includes only the keys that are set, in order github, x, discord, telegram, youtube, reddit, linkedin, tiktok. linksJson is JSON.stringify of that links object. contentHash must equal messageHash. Anything not listed is not signed and can change without a new signature.",
+  "verificationInstructions": "To verify, recover the signer with eth_signTypedData_v4. An entry's version field selects the typed data; an entry without it is version 1. Domain: name \"Bifrost Assets\", version \"1\" or \"2\" to match the entry, chainId of the provider network, and salt keccak256 of the UTF-8 string \"https://bifrostwallet.com\". primaryType: ProviderListing. Version 1 fields in order: name (string), description (string), websiteURL (string), logoHash (bytes32), identityAddress (address), linksJson (string), acknowledgedResponsibilities (bool), contentHash (bytes32). Version 2 fields are the version 1 fields followed by signedAt (string), nonce (string), sealedHash (bytes32), taken from the entry's date, nonce and sealedHash. logoHash is the SHA-256 of logo.webp as 64 lowercase hex characters; the typed-data field is that digest with a 0x prefix. messageHash in signatures.json and contentHash are 0x plus the SHA-256 of JSON.stringify of an object whose keys, in order, are name, description, logoHash (that unprefixed hex), websiteURL, links, identityAddress, and acknowledgedResponsibilities. links includes only the keys that are set, in order github, x, discord, telegram, youtube, reddit, linkedin, tiktok. linksJson is JSON.stringify of that links object. contentHash must equal messageHash. Anything not listed is not signed and can change without a new signature.",
   "signatures": [
     {
-      "signerName": "Seraphim",
+      "signerName": "Seraphim FTSO",
       "signerAddress": "0x0e6a50e6fe42ba2299409fa77f5279e0abc07489",
-      "messageHash": "0x8ab53a2975c9ed3acf9e13ffb1033649f4fa0edc07b73929cf2dfe942f0dbd31",
-      "signature": "0x2bf094804207c87fd8f0041664355bb201ea160ada9826fcb0985c5808b249af021604afef35eb581b776f6851bc918f2a0d04952f88a910a69e0e640a756f991c",
-      "date": "2026-10-18T00:26:06.465Z"
+      "messageHash": "0xd71f90a912bac6562c18c94f6d86c2f1f9ce1f5a2ccae8a5a62c3499053b8f4b",
+      "signature": "0x02e0287ac7f2d1f5333a5e6e427ba2041c2650fe153ed7449e93e55ec462417c3c6f99a742345050ae1230e04dd4f6e682d90fc7d1d8ba8187418635e9b6d8101c",
+      "date": "2026-12-23T14:04:19.567Z",
+      "version": 2,
+      "nonce": "bwn1.1798038259567.IY-yS4EnRy4-KIaSVyhlyQ.b7uI_7Qj-VP2Z0-W4Yju5YcM4fqIZF_Dz446qVdRlU8",
+      "sealedHash": "0xf0a930862edbec31cfc24285672f6a70a4a08e35774a148a08728e70b13b4a88"
     }
   ]
 }
