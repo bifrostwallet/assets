@@ -14,7 +14,7 @@
   "validators": ["NodeID-4mKZ7GYeKtdHMxhmHajDh1WVrVx1xWJxJ"],
   "listed": true,
   "managementGroup": false,
-  "domainLinked": false,
+  "domainLinked": true,
   "dualNetwork": true,
   "firstTransaction": {
     "hash": "0x442098d94978aff256a4b0158762166a18c13fe66980fb4ffa1947400513ae60",
