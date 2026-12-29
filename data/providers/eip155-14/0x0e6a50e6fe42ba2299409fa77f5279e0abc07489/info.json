@@ -1,8 +1,8 @@
 {
-  "name": "Seraphim",
+  "name": "Seraphim FTSO",
   "description": "Independent and self-funded. Part of Flare since the first Songbird airdrop, holding, delegating and following the network from the background. In 2026 we took a stronger stance in its success by running our own FTSO: every anchor feed, FDC attestations and four validators, on private nodes with an in-house algorithm.",
   "logoURL": "providers/eip155-14/0x0e6a50e6fe42ba2299409fa77f5279e0abc07489/logo.webp",
-  "logoHash": "b8809db7f62eecedebfaa98946d3d5960d1d53a4b65cf59d45401aa238cb7678",
+  "logoHash": "a3328e7cfabcf269b2e697dff39b4006aaf196a2e9b0c2e9be834fdcc68b6185",
   "websiteURL": "https://seraphimlab.ca",
   "links": {
     "x": "https://x.com/Seraphim_Lab"

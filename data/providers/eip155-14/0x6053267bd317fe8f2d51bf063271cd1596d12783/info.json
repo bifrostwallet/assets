@@ -1,10 +1,12 @@
 {
   "name": "DataVector",
-  "description": "DataVector is an Infrastructure Provider on Flare Network providing validation services and reliable data provisioning to the Flare oracle system.",
+  "description": "DataVector is a full-stack Entity and Infrastructure Provider on Flare Network, delivering validation, FTSO data provisioning, FDC, and FCC services",
   "logoURL": "providers/eip155-14/0x6053267bd317fe8f2d51bf063271cd1596d12783/logo.webp",
   "logoHash": "241b6e18ab12868c3fc9a48bfca51bba72d11e1112d060e8212ac9f71a27ab59",
   "websiteURL": "https://datavector.org",
-  "links": {},
+  "links": {
+    "x": "https://x.com/DataVector_X"
+  },
   "identityAddress": "0x6053267bd317fe8f2d51bf063271cd1596d12783",
   "delegationAddress": "0xcaa49c97318b6bb62b7f9241891d70f87fc05d35",
   "signingPolicyAddress": "0x70538a23d7a825eabf80e26dfacfd8c9d61c205d",
@@ -15,6 +17,7 @@
     "NodeID-3qpQ3cVcU8UxvmCtkwGV4ZB3RYcKoDBRn",
     "NodeID-7joNh7X4xsHBSXCpLQig22nSqU6xp41k8"
   ],
+  "acknowledgedResponsibilities": true,
   "listed": false,
   "managementGroup": false,
   "domainLinked": false,
