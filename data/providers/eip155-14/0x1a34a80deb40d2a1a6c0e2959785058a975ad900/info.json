@@ -17,7 +17,7 @@
   ],
   "listed": true,
   "managementGroup": true,
-  "domainLinked": false,
+  "domainLinked": true,
   "dualNetwork": true,
   "firstTransaction": {
     "hash": "0x87e02feceea26d7282414edc5d1b74231f624d6133fc90704b41c609cb0e8d36",

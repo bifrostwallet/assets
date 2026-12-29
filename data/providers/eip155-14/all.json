@@ -1026,7 +1026,10 @@
     "submitAddress": "0xaaa1e2a4137b3ccafc6e117eff8263e68709df4a",
     "submitSignaturesAddress": "0x7384421d21dd61b1d7ca8b59c2527d3e4813e778",
     "publicKey": "0x1325b400c9e644f87e95070563db184a5cd92568169708aa76a2d6145a4ede0a15aebceb49c898f2cf67d0e949810275c25c2f2a8f0e9c2733427f0442e2928b",
-    "validators": ["NodeID-P6nNyHc4QwyKoVSS7c9XatGp4Sityq7rM"],
+    "validators": [
+      "NodeID-EJgW8jKtwuoT7ghAjBZx6P8ThrPqxqXT9",
+      "NodeID-P6nNyHc4QwyKoVSS7c9XatGp4Sityq7rM"
+    ],
     "acknowledgedResponsibilities": true,
     "listed": true,
     "managementGroup": true,
@@ -1350,7 +1353,7 @@
     "validators": ["NodeID-4mKZ7GYeKtdHMxhmHajDh1WVrVx1xWJxJ"],
     "listed": true,
     "managementGroup": false,
-    "domainLinked": false,
+    "domainLinked": true,
     "dualNetwork": true,
     "firstTransaction": {
       "hash": "0x442098d94978aff256a4b0158762166a18c13fe66980fb4ffa1947400513ae60",
@@ -1879,7 +1882,7 @@
     ],
     "listed": true,
     "managementGroup": true,
-    "domainLinked": false,
+    "domainLinked": true,
     "dualNetwork": true,
     "firstTransaction": {
       "hash": "0x87e02feceea26d7282414edc5d1b74231f624d6133fc90704b41c609cb0e8d36",

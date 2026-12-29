@@ -13,7 +13,10 @@
   "submitAddress": "0xaaa1e2a4137b3ccafc6e117eff8263e68709df4a",
   "submitSignaturesAddress": "0x7384421d21dd61b1d7ca8b59c2527d3e4813e778",
   "publicKey": "0x1325b400c9e644f87e95070563db184a5cd92568169708aa76a2d6145a4ede0a15aebceb49c898f2cf67d0e949810275c25c2f2a8f0e9c2733427f0442e2928b",
-  "validators": ["NodeID-P6nNyHc4QwyKoVSS7c9XatGp4Sityq7rM"],
+  "validators": [
+    "NodeID-EJgW8jKtwuoT7ghAjBZx6P8ThrPqxqXT9",
+    "NodeID-P6nNyHc4QwyKoVSS7c9XatGp4Sityq7rM"
+  ],
   "acknowledgedResponsibilities": true,
   "listed": true,
   "managementGroup": true,
