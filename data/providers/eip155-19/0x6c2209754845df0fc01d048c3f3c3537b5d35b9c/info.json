@@ -14,7 +14,7 @@
   "validators": [],
   "listed": true,
   "managementGroup": true,
-  "domainLinked": false,
+  "domainLinked": true,
   "dualNetwork": true,
   "firstTransaction": {
     "hash": "0xf8d9cc44b1e22cec23f3d737a7e02b37949941a40f41c61ecaaa232644f6bb42",
